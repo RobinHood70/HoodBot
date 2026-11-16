@@ -27,8 +27,12 @@ internal sealed class OneOffJob(JobManager jobManager) : WikiJob(jobManager, Job
 				continue;
 			}
 
-			var template = sections[0].Content.FindTemplate(this.Site, "NPC Summary");
-			if (template is null)
+			if (sections[0].Content.FindTemplate(this.Site, "Creature Summary") is not null)
+			{
+				continue;
+			}
+
+			if (sections[0].Content.FindTemplate(this.Site, "NPC Summary") is not TemplateNode template)
 			{
 				this.WriteLine($"* [[{page.Title}]] does not have the template.");
 				continue;
