@@ -1,17 +1,44 @@
 ﻿namespace RobinHood70.HoodBot.Jobs;
 
 using RobinHood70.Robby;
+using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon;
+using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("One-Off Job")]
-internal sealed class OneOffJob(JobManager jobManager) : EditJob(jobManager)
+internal sealed class OneOffJob(JobManager jobManager) : WikiJob(jobManager, JobType.ReadOnly)
 {
-	#region Protected Override Methods
-	protected override string GetEditSummary(Page page) => "Remove unwanted category";
+	protected override void Main()
+	{
+		var pages = new PageCollection(this.Site);
+		pages.GetBacklinks("Template:ALT-header", BacklinksTypes.EmbeddedIn);
+		pages.GetBacklinks("Template:CON-header", BacklinksTypes.EmbeddedIn);
+		pages.GetBacklinks("Template:DES-header", BacklinksTypes.EmbeddedIn);
+		pages.GetBacklinks("Template:ILL-header", BacklinksTypes.EmbeddedIn);
+		pages.GetBacklinks("Template:MYS-header", BacklinksTypes.EmbeddedIn);
+		pages.GetBacklinks("Template:RES-header", BacklinksTypes.EmbeddedIn);
+		pages.Sort();
+		foreach (var page in pages)
+		{
+			var parser = new SiteParser(page);
+			var sections = parser.ToSections(2);
+			if (sections.FindFirst("Spells") is null)
+			{
+				continue;
+			}
 
-	protected override void LoadPages() => this.Pages.GetCategoryMembers("Online-Furnishing Images-Library-Readable Literature", CategoryMemberTypes.File, false);
+			var template = sections[0].Content.FindTemplate(this.Site, "NPC Summary");
+			if (template is null)
+			{
+				this.WriteLine($"* [[{page.Title}]] does not have the template.");
+				continue;
+			}
 
-	protected override void PageLoaded(Page page) => page.Text = page.Text.Replace("[[Category:Online-Furnishing Images-Library-Literature]]\n", string.Empty);
-
-	#endregion
+			var spells = template.Find("spell");
+			if (spells.IsNullOrWhitespace())
+			{
+				this.WriteLine($"* [[{page.Title}]] has no spell parameter or it's blank.");
+			}
+		}
+	}
 }
