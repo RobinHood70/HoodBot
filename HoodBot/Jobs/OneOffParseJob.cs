@@ -13,35 +13,27 @@ internal sealed class OneOffParseJob(JobManager jobManager) : ParsedPageJob(jobM
 
 	protected override void LoadPages()
 	{
-		var imageList = new TitleCollection(this.Site);
-		var pages = new PageCollection(this.Site);
-		pages.GetCategoryMembers("Online-Furnishings-Library-Readable Literature", CategoryMemberTypes.Page, false);
-		foreach (var page in pages)
-		{
-			var parser = new SiteParser(page);
-			if (parser.FindTemplate("Online Furnishing Summary") is not TemplateNode template)
-			{
-				this.WriteLine($"* [[{page.Title}]] does not have the template.");
-				continue;
-			}
-
-			if (template.GetValue("image") is not string image || image.Length == 0)
-			{
-				var pageName = page.Title.LabelName().Replace(':', ',');
-				image = $"ON-furnishing-{pageName}.jpg";
-			}
-
-			imageList.TryAdd("File:" + image);
-		}
-
-		this.Pages.GetTitles(imageList);
+		this.Pages.GetCategoryMembers("Tamriel Data-Book Images", CategoryMemberTypes.File, null, null, false);
+		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Armor", CategoryMemberTypes.File, null, null, false);
+		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Books", CategoryMemberTypes.File, null, null, false);
+		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Clothing", CategoryMemberTypes.File, null, null, false);
+		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Effects", CategoryMemberTypes.File, null, null, false);
+		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Ingredients", CategoryMemberTypes.File, null, null, false);
+		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Lights", CategoryMemberTypes.File, null, null, false);
+		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Miscellaneous", CategoryMemberTypes.File, null, null, false);
+		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Potions", CategoryMemberTypes.File, null, null, false);
+		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Tools", CategoryMemberTypes.File, null, null, false);
+		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Weapons", CategoryMemberTypes.File, null, null, false);
 	}
 
 	protected override void ParseText(SiteParser parser)
 	{
-		if (parser.Page.Exists)
+		foreach (var template in parser.TemplateNodes)
 		{
-			parser.AddCategoryAfter(this.Site, "Online-Furnishing Images-Library-Readable Literature", "Online-Furnishing Images-Library-Literature", true);
+			if (template.GetTitle(this.Site).PageNameEquals("Public Domain"))
+			{
+				template.SetTitle("Tamriel Data Copyright");
+			}
 		}
 	}
 	#endregion
