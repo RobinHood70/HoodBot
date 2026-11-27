@@ -1,6 +1,7 @@
 ﻿namespace RobinHood70.WallE.Clients;
 
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
@@ -142,7 +143,11 @@ public partial class SimpleClient : IMediaWikiClient, IDisposable
 	}
 
 	/// <inheritdoc/>
-	public bool DownloadFile(Uri uri, string? fileName) => this.DownloadFileAsync(uri, fileName).Result;
+	public bool DownloadFile(Uri uri, string? fileName)
+	{
+		var progress = new Progress<double>();
+		return this.DownloadFileAsync(uri, fileName, progress).Result;
+	}
 
 	/// <inheritdoc/>
 	public void ExpireAll()
@@ -242,37 +247,122 @@ public partial class SimpleClient : IMediaWikiClient, IDisposable
 
 	[LoggerMessage(LogLevel.Warning, "Could not load cookie: {cookie}")]
 	private static partial void LoadCookieFailed(ILogger logger, Cookie cookie, CookieException ce);
+
+	[LoggerMessage(LogLevel.Warning, "Could not delete file: {fileName}")]
+	private static partial void FileDeleteFailed(ILogger logger, string fileName, Exception ex);
 	#endregion
 
 	#region Private Methods
 
-	private async Task<bool> DownloadFileAsync(Uri uri, string? fileName)
+	private async Task<bool> DownloadFileAsync(Uri uri, string? fileName, IProgress<double>? progress = null)
 	{
+		// Primarily written by Google AI with minor modifications.
+		const int bufferSize = 81920;
+		const int maxRetries = 5;
+
 		ArgumentNullException.ThrowIfNull(uri);
 
-		// TODO: This was cobbled together from internet sources and analyzer suggestions. My async programming is weak, but there seems to me to be a lot of awaits here. Can any of it be optimized?
-		using var response = await this.httpClient.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, this.cancellationToken).ConfigureAwait(false);
-		if (!response.IsSuccessStatusCode)
-		{
-			return false;
-		}
+		long totalBytesDownloaded = 0;
+		long? totalFileSize = null;
+		var lastReportedPercent = -1;
+		var attempt = 0;
 
-		var responseStream = await response.Content.ReadAsStreamAsync(this.cancellationToken).ConfigureAwait(false);
-		await using (responseStream.ConfigureAwait(false))
+		// Ensure any stale file from an earlier run is cleared before starting
+		this.TryDelete(fileName);
+
+		var buffer = ArrayPool<byte>.Shared.Rent(bufferSize);
+		try
 		{
+			while (true)
 			{
-				var outStream = fileName is null
-					? Stream.Null
-					: File.OpenWrite(fileName);
-				await using (outStream.ConfigureAwait(false))
+				this.cancellationToken.ThrowIfCancellationRequested();
+
+				try
 				{
-					await responseStream.CopyToAsync(outStream, this.cancellationToken).ConfigureAwait(false);
+					using HttpRequestMessage request = new(HttpMethod.Get, uri);
+
+					// Resume from where we left off if a previous attempt failed partway
+					if (totalBytesDownloaded > 0)
+					{
+						request.Headers.Range = new RangeHeaderValue(totalBytesDownloaded, null);
+					}
+
+					using var response = await this.httpClient.SendAsync(
+						request,
+						HttpCompletionOption.ResponseHeadersRead,
+						this.cancellationToken).ConfigureAwait(false);
+
+					// If the server ignored the Range header and returned 200 OK instead of 206 Partial Content,
+					// restart from byte 0 so we don't append duplicate data.
+					if (totalBytesDownloaded > 0 && response.StatusCode == HttpStatusCode.OK)
+					{
+						totalBytesDownloaded = 0;
+						this.TryDelete(fileName);
+					}
+
+					response.EnsureSuccessStatusCode();
+
+					totalFileSize ??= response.Content.Headers.ContentRange?.Length
+									  ?? response.Content.Headers.ContentLength;
+
+					var contentStream = await response.Content
+						.ReadAsStreamAsync(this.cancellationToken)
+						.ConfigureAwait(false);
+
+					await using (contentStream.ConfigureAwait(false))
+					{
+						var fileMode = totalBytesDownloaded > 0 ? FileMode.Append : FileMode.Create;
+						var fileStream = string.IsNullOrWhiteSpace(fileName)
+							? Stream.Null
+							: new FileStream(fileName, fileMode, FileAccess.Write, FileShare.None, bufferSize, true);
+						await using (fileStream.ConfigureAwait(false))
+						{
+							int bytesRead;
+							while ((bytesRead = await contentStream
+								.ReadAsync(buffer, this.cancellationToken)
+								.ConfigureAwait(false)) > 0)
+							{
+								await fileStream
+									.WriteAsync(buffer.AsMemory(0, bytesRead), this.cancellationToken)
+									.ConfigureAwait(false);
+
+								totalBytesDownloaded += bytesRead;
+								attempt = 0; // Reset retry counter once data is flowing again
+
+								if (totalFileSize is > 0 && progress is not null)
+								{
+									var currentPercent = (int)((double)totalBytesDownloaded / totalFileSize.Value * 100);
+									if (currentPercent != lastReportedPercent)
+									{
+										lastReportedPercent = currentPercent;
+										progress.Report(currentPercent);
+									}
+								}
+							}
+						}
+					}
+
+					// Download completed cleanly
+					this.SaveCookies();
+					return true;
+				}
+				catch (HttpRequestException) when (attempt < maxRetries)
+				{
+					attempt++;
+					await Task.Delay(TimeSpan.FromSeconds(Math.Pow(2, attempt)), this.cancellationToken)
+						.ConfigureAwait(false);
 				}
 			}
 		}
-
-		this.SaveCookies();
-		return true;
+		catch
+		{
+			this.TryDelete(fileName);
+			throw;
+		}
+		finally
+		{
+			ArrayPool<byte>.Shared.Return(buffer);
+		}
 	}
 
 	private void LoadCookies()
@@ -331,6 +421,23 @@ public partial class SimpleClient : IMediaWikiClient, IDisposable
 		{
 			this.previousHash = hash;
 			File.WriteAllText(this.cookiesLocation, jsonCookies);
+		}
+	}
+
+	private void TryDelete(string? fileName)
+	{
+		if (string.IsNullOrWhiteSpace(fileName))
+		{
+			return;
+		}
+
+		try
+		{
+			File.Delete(fileName);
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			FileDeleteFailed(this.logger, fileName, ex);
 		}
 	}
 	#endregion
