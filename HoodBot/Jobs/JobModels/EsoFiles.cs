@@ -72,6 +72,29 @@ public static class EsoFiles
 		return Globals.GetHash(stream, HashType.Sha1);
 	}
 
+	public static IReadOnlyDictionary<string, HashSet<string>> CalculateHashes()
+	{
+		var allIcons = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+		var iconDirectory = LocalPath(EsoFileTypes.Icons);
+		var offset = iconDirectory.Length;
+		if (Directory.Exists(iconDirectory))
+		{
+			foreach (var file in Directory.EnumerateFiles(iconDirectory, "*.*", SearchOption.AllDirectories))
+			{
+				var checksum = CalculateHash(file);
+				if (!allIcons.TryGetValue(checksum, out var list))
+				{
+					list = new HashSet<string>(1, StringComparer.Ordinal);
+					allIcons.Add(checksum, list);
+				}
+
+				list.Add(file[offset..]);
+			}
+		}
+
+		return allIcons;
+	}
+
 	public static string? DownloadEsoFile(this WikiJob job, EsoFileTypes fileType)
 	{
 		var version = EsoLog.LatestDBUpdate(string.Empty);
@@ -131,29 +154,6 @@ public static class EsoFiles
 		}
 
 		return retval;
-	}
-
-	public static IReadOnlyDictionary<string, HashSet<string>> GetIconChecksums()
-	{
-		var allIcons = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
-		var iconDirectory = LocalPath(EsoFileTypes.Icons);
-		if (Directory.Exists(iconDirectory))
-		{
-			foreach (var file in Directory.EnumerateFiles(iconDirectory, "*.*", SearchOption.AllDirectories))
-			{
-				var fileData = File.ReadAllBytes(file);
-				var checksum = Globals.GetHash(fileData, HashType.Sha1);
-				if (!allIcons.TryGetValue(checksum, out var list))
-				{
-					list = new HashSet<string>(1, StringComparer.Ordinal);
-					allIcons.Add(checksum, list);
-				}
-
-				list.Add(file[iconDirectory.Length..]);
-			}
-		}
-
-		return allIcons;
 	}
 
 	public static ReadOnlyDictionary<string, Title> GetOriginalFiles(UespSite site)

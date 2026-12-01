@@ -53,7 +53,7 @@ public class EsoMatchIcons : EditJob
 		this.GetItems();
 
 		this.StatusWriteLine("Calculating image checksums");
-		this.allIcons = EsoFiles.GetIconChecksums();
+		this.allIcons = EsoFiles.CalculateHashes();
 
 		this.StatusWriteLine("Getting image info from wiki");
 		this.GetLicenseTemplates();
