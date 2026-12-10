@@ -1,5 +1,7 @@
 ﻿namespace RobinHood70.HoodBot.Jobs;
 
+using System.Collections.Generic;
+using System.Diagnostics;
 using RobinHood70.Robby;
 using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon;
@@ -11,28 +13,23 @@ internal sealed class OneOffParseJob(JobManager jobManager) : ParsedPageJob(jobM
 	#region Protected Override Methods
 	protected override string GetEditSummary(Page page) => "Renommer les modèles pour plus d'uniformité";
 
-	protected override void LoadPages()
-	{
-		this.Pages.GetCategoryMembers("Tamriel Data-Book Images", CategoryMemberTypes.File, null, null, false);
-		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Armor", CategoryMemberTypes.File, null, null, false);
-		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Books", CategoryMemberTypes.File, null, null, false);
-		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Clothing", CategoryMemberTypes.File, null, null, false);
-		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Effects", CategoryMemberTypes.File, null, null, false);
-		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Ingredients", CategoryMemberTypes.File, null, null, false);
-		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Lights", CategoryMemberTypes.File, null, null, false);
-		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Miscellaneous", CategoryMemberTypes.File, null, null, false);
-		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Potions", CategoryMemberTypes.File, null, null, false);
-		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Tools", CategoryMemberTypes.File, null, null, false);
-		this.Pages.GetCategoryMembers("Tamriel Data-Icons-Weapons", CategoryMemberTypes.File, null, null, false);
-	}
+	protected override void LoadPages() => this.Pages.GetBacklinks("Template:Online File", BacklinksTypes.EmbeddedIn, true, CommonCode.Filter.Exclude, MediaWikiNamespaces.File);
 
 	protected override void ParseText(SiteParser parser)
 	{
-		foreach (var template in parser.TemplateNodes)
+		Debug.WriteLine(parser.Title);
+		foreach (var template in parser.FindTemplates("Online File"))
 		{
-			if (template.GetTitle(this.Site).PageNameEquals("Public Domain"))
+			var clustered = template.ParameterCluster(2);
+			foreach (var paramSet in clustered)
 			{
-				template.SetTitle("Tamriel Data Copyright");
+				var strings = new List<string>();
+				foreach (var param in paramSet)
+				{
+					strings.Add(param.ToRaw());
+				}
+
+				Debug.WriteLine($"{string.Join('\t', strings)}");
 			}
 		}
 	}
