@@ -25,6 +25,7 @@
 		<Content Include="Design Notes.txt" />
 	</ItemGroup>
 	<ItemGroup>
+	  <PackageReference Include="CommonCode" Version="1.0.0" />
 	  <PackageReference Include="Meziantou.Analyzer" Version="3.0.294">
 	    <PrivateAssets>all</PrivateAssets>
 	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -38,11 +39,6 @@
 	</ItemGroup>
 	<ItemGroup>
 	  <ProjectReference Include="..\WikiCommon\WikiCommon.csproj" />
-	</ItemGroup>
-	<ItemGroup>
-	  <Reference Include="CommonCode">
-	    <HintPath>..\CommonCode.dll</HintPath>
-	  </Reference>
 	</ItemGroup>
 	<ItemGroup>
 		<Compile Update="Properties\EveMessages.Designer.cs">

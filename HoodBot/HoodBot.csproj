@@ -33,6 +33,7 @@
 	  <Resource Include="Assets\HoodBot.ico" />
 	</ItemGroup>
 	<ItemGroup>
+	  <PackageReference Include="CommonCode" Version="1.0.0" />
 	  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 	  <PackageReference Include="IPAddressRange" Version="6.3.0" />
 	  <PackageReference Include="Meziantou.Analyzer" Version="3.0.294">
@@ -54,11 +55,6 @@
 		<ProjectReference Include="..\HoodBotPlugins\HoodBotPlugins.csproj" />
 		<ProjectReference Include="..\Robby\Robby.csproj" />
 		<ProjectReference Include="..\WallE\WallE.csproj" />
-	</ItemGroup>
-	<ItemGroup>
-		<Reference Include="CommonCode">
-			<HintPath>..\CommonCode.dll</HintPath>
-		</Reference>
 	</ItemGroup>
 	<ItemGroup>
 		<Resource Include="Assets\HoodBot.png" />
