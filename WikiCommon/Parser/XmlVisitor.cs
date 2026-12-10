@@ -250,7 +250,7 @@ public class XmlVisitor(bool prettyPrint) : IWikiNodeVisitor
 				this.builder.Append('\n');
 			}
 
-			this.builder.Append(new string('\t', this.indent));
+			this.builder.Append('\t', this.indent);
 		}
 	}
 	#endregion
