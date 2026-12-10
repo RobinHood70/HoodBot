@@ -3,23 +3,21 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
 using System.Text.RegularExpressions;
 using RobinHood70.CommonCode;
 using RobinHood70.HoodBot.Design;
 using RobinHood70.HoodBot.Jobs.JobModels;
 using RobinHood70.Robby;
-using RobinHood70.Robby.Design;
 using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
-[method: JobInfo("Convert to Online File")]
+[method: JobInfo("Convert to Online File", "ESO")]
 public class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 {
 	#region Private Constants
-	private const string AchievementsQuery = "SELECT name FROM achievements";
-	private const string CollectiblesQuery = "SELECT id, name FROM collectibles";
+	private const string AchievementsQuery = "SELECT name FROM achievements WHERE icon != '/esoui/art/icons/icon_missing.dds'";
+	private const string CollectiblesQuery = "SELECT id, name FROM collectibles WHERE icon != '/esoui/art/icons/icon_missing.dds'";
 	#endregion
 
 	#region Static Fields
@@ -29,7 +27,7 @@ public class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 		"{{int:license-header}}"
 	};
 
-	private static readonly Dictionary<long, string> NameOverrides = new()
+	private static readonly Dictionary<long, string?> NameOverrides = new()
 	{
 		[248] = "Treasure Hunter (costume)",
 		[1155] = "Arachnimunculus",
@@ -40,6 +38,7 @@ public class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 		[1457] = "Totem Eyes",
 		[1461] = "Factotum (personality)",
 		[1480] = "Factotum (polymorph)",
+		[4528] = "Ashlander Helm",
 		[4671] = "Tsunny",
 		[4745] = "Totem-Tusk",
 		[4746] = "Pudgelocks",
@@ -65,6 +64,11 @@ public class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 		[11390] = "Sharp-as-Night (houseguest)",
 		[11197] = "Siggride",
 		[11441] = "Nylak",
+		[12235] = null,
+		[12236] = null,
+		[14019] = "Blacksmith (personality)",
+		[14789] = "U50 PTS Premium Tome",
+		[14790] = "U50 PTS Premium Tome Bonuses",
 	};
 
 	private static readonly HashSet<string> SummaryNames = new(StringComparer.OrdinalIgnoreCase)
@@ -121,12 +125,26 @@ public class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 			var name = (string)row["name"];
 			if (NameOverrides.TryGetValue(id, out var newName))
 			{
+				if (newName is null)
+				{
+					continue;
+				}
+
+				if (name.OrdinalEquals(newName))
+				{
+					Debug.WriteLine(id.ToStringInvariant() + " no longer necessary");
+				}
+
 				name = newName;
 			}
 
-			this.collectiblesLookup.Add(name, id);
+			if (!this.collectiblesLookup.TryAdd(name, id))
+			{
+				Debug.WriteLine("Duplicate found for collectible: " + name);
+			}
 		}
 
+		/*
 		var titles = new TitleCollection(this.Site);
 		foreach (var fileName in File.ReadLines(@"D:\Data\HoodBot\OriginalFile.txt"))
 		{
@@ -135,9 +153,10 @@ public class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 				titles.Add(TitleFactory.FromValidated(this.Site[MediaWikiNamespaces.File], fileName));
 			}
 		}
+		*/
 
 		//// string[] fileNames = ["ON-icon-achievecat-Blackwood.png"];
-		this.Pages.GetTitles(titles);
+		this.Pages.GetNamespace(MediaWikiNamespaces.File, Filter.Exclude, "ON-icon-furnishing-");
 	}
 
 	protected override void PageLoaded(Page page)
@@ -176,7 +195,7 @@ public class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 
 			if (fileSplit.Count == 1 || ValidDirs.Contains(fileSplit[0]))
 			{
-				newName = "esoui/art/icons/" + string.Join('/', fileSplit);
+				newName = "icons/" + string.Join('/', fileSplit);
 			}
 			else
 			{
@@ -321,6 +340,7 @@ public class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 			case LinkNode:
 			case ParameterNode:
 			case TagNode:
+			case TextNode:
 				break;
 			default:
 				throw new InvalidOperationException("Unknown node type encountered.");
