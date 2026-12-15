@@ -562,7 +562,7 @@ public static class Extensions
 	/// <param name="template">The template to work on.</param>
 	/// <param name="addMissing">Set to <see langword="true"/> if missing parameters (e.g., <c>{{Template|1=First|3=Missing2}}</c>) should be inserted as <see langword="null"/> values.</param>
 	/// <returns>A read-only dictionary of the parameters.</returns>
-	public static IReadOnlyDictionary<int, ParameterNode> GetNumericParametersSorted(this TemplateNode template, bool addMissing)
+	public static SortedDictionary<int, ParameterNode> GetNumericParametersSorted(this TemplateNode template, bool addMissing)
 	{
 		SortedDictionary<int, ParameterNode> retval = [];
 		var highest = 0;
@@ -927,13 +927,33 @@ public static class Extensions
 	/// <summary>Sets a new Title value. preserving whitespace.</summary>
 	/// <param name="template">The template.</param>
 	/// <param name="newTitle">The new title.</param>
-	public static void SetTitle(this TemplateNode template, string newTitle)
+	public static void SetTitle(this TemplateNode template, string newTitle) => SetTitle(template, newTitle, ParameterFormat.Copy);
+
+	/// <summary>Sets a new Title value. preserving whitespace.</summary>
+	/// <param name="template">The template.</param>
+	/// <param name="newTitle">The new title.</param>
+	/// <param name="format">The format for the title, treating it as though it were an anonymous parameter.</param>
+	public static void SetTitle(this TemplateNode template, string newTitle, ParameterFormat format)
 	{
 		ArgumentNullException.ThrowIfNull(template);
 		newTitle ??= string.Empty;
-		var embedded = EmbeddedValue.FindWhitespace(template.TitleNodes.ToValue());
+
+		var formattedTitle = format switch
+		{
+			ParameterFormat.Copy when EmbeddedValue.FindWhitespace(template.TitleNodes.ToValue()) is var embedded
+				=> embedded.Before + newTitle + embedded.After,
+			ParameterFormat.PackedTrail when EmbeddedValue.FindWhitespace(template.TitleNodes.ToValue()) is var embedded
+				=> embedded.Before + newTitle.TrimEnd(),
+			ParameterFormat.Packed
+				=> newTitle.Trim(),
+			ParameterFormat.OnePerLine
+				=> newTitle.Trim() + '\n',
+			ParameterFormat.Verbatim or _
+				=> newTitle,
+		};
+
 		template.TitleNodes.Clear();
-		template.TitleNodes.AddText(embedded.Before + newTitle + embedded.After);
+		template.TitleNodes.AddText(formattedTitle);
 	}
 
 	/// <summary>Sorts parameters in the order specified.</summary>
