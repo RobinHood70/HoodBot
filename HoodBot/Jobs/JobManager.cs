@@ -122,39 +122,41 @@ public class JobManager : IDisposable
 #if DEBUG
 		ArgumentNullException.ThrowIfNull(sender);
 		ArgumentNullException.ThrowIfNull(eventArgs);
-		if (!sender.EditingEnabled)
+		if (sender.EditingEnabled)
 		{
-			Debug.WriteLine($"{eventArgs.MethodName} (sender: {eventArgs.RealSender})");
-			foreach (var parameter in eventArgs.Parameters)
-			{
-				Debug.Write($"  {parameter.Key} = ");
-				if (parameter.Value is string)
-				{
-					Debug.WriteLine(parameter.Value);
-				}
-				else if (parameter.Value is IEnumerable enumerable)
-				{
-					var first = true;
-					foreach (var parameterValue in enumerable)
-					{
-						if (first)
-						{
-							first = false;
-						}
-						else
-						{
-							Debug.Write(", ");
-						}
+			return;
+		}
 
-						Debug.Write(parameterValue.ToString());
+		Debug.WriteLine($"{eventArgs.MethodName} (sender: {eventArgs.RealSender})");
+		foreach (var parameter in eventArgs.Parameters)
+		{
+			Debug.Write($"  {parameter.Key} = ");
+			if (parameter.Value is string)
+			{
+				Debug.WriteLine(parameter.Value);
+			}
+			else if (parameter.Value is IEnumerable enumerable)
+			{
+				var first = true;
+				foreach (var parameterValue in enumerable)
+				{
+					if (first)
+					{
+						first = false;
+					}
+					else
+					{
+						Debug.Write(", ");
 					}
 
-					Debug.WriteLine(string.Empty);
+					Debug.Write(parameterValue.ToString());
 				}
-				else
-				{
-					Debug.WriteLine(parameter.Value?.ToString());
-				}
+
+				Debug.WriteLine(string.Empty);
+			}
+			else
+			{
+				Debug.WriteLine(parameter.Value?.ToString());
 			}
 		}
 #endif
