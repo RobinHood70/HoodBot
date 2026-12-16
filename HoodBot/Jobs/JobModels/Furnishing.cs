@@ -89,7 +89,11 @@ public sealed class Furnishing(long id, string? behavior, string? bindType, stri
 
 	public static long GetKey(long keyIn, bool collectible) => collectible ? keyIn << 32 : keyIn;
 
-	public static string IconName(string itemName) => $"ON-icon-furnishing-{itemName.Replace(':', ',')}.png";
+	public static string IconName(string itemName)
+	{
+		itemName = itemName.Replace(':', ',');
+		return $"ON-icon-furnishing-{itemName}.png";
+	}
 
 	public static string ImageName(string itemName) => $"ON-furnishing-{itemName.Replace(':', ',')}.jpg";
 
