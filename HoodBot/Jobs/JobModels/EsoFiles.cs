@@ -1,12 +1,15 @@
 ﻿namespace RobinHood70.HoodBot.Jobs.JobModels;
 
 using System;
+using System.Buffers;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Threading.Tasks;
 using RobinHood70.CommonCode;
 using RobinHood70.HoodBot.Uesp;
 using RobinHood70.Robby;
@@ -68,31 +71,65 @@ public static class EsoFiles
 	#region Public Methods
 	public static string CalculateHash(string fileName)
 	{
-		using var stream = File.OpenRead(fileName);
+		using var stream = new FileStream(
+				fileName,
+				FileMode.Open,
+				FileAccess.Read,
+				FileShare.Read,
+				bufferSize: 65536,
+				FileOptions.SequentialScan);
 		return Globals.GetHash(stream, HashType.Sha1);
 	}
 
-	public static IReadOnlyDictionary<string, HashSet<string>> CalculateHashes()
+	public static IReadOnlyDictionary<string, IReadOnlyCollection<string>> CalculateHashes(EsoFileTypes fileType)
 	{
-		var allIcons = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
-		var iconDirectory = LocalPath(EsoFileTypes.Icons);
-		var offset = iconDirectory.Length;
-		if (Directory.Exists(iconDirectory))
+		var directory = LocalPath(fileType);
+		if (!Directory.Exists(directory))
 		{
-			foreach (var file in Directory.EnumerateFiles(iconDirectory, "*.*", SearchOption.AllDirectories))
-			{
-				var checksum = CalculateHash(file);
-				if (!allIcons.TryGetValue(checksum, out var list))
-				{
-					list = new HashSet<string>(1, StringComparer.Ordinal);
-					allIcons.Add(checksum, list);
-				}
-
-				list.Add(file[offset..]);
-			}
+			throw new DirectoryNotFoundException("Directory not found: " + directory);
 		}
 
-		return allIcons;
+		var searchPattern = fileType switch
+		{
+			EsoFileTypes.Books or EsoFileTypes.Quests => "*.txt",
+			EsoFileTypes.Lang => "*.*",
+			EsoFileTypes.Maps => "*.jpg",
+			EsoFileTypes.Collectibles or EsoFileTypes.CrownCrates or EsoFileTypes.GameUIArt
+				or EsoFileTypes.Icons or EsoFileTypes.LoadScreens or EsoFileTypes.SplitIcons
+				or EsoFileTypes.Store or EsoFileTypes.TreasureMaps or EsoFileTypes.TreeIcons
+				or EsoFileTypes.Tribute or EsoFileTypes.Tutorial => "*.png",
+			_ => throw new ArgumentOutOfRangeException(nameof(fileType), fileType, null),
+		};
+
+		return CalculateHashes(directory, searchPattern);
+	}
+
+	public static IReadOnlyDictionary<string, IReadOnlyCollection<string>> CalculateHashes(string directory, string searchPattern)
+	{
+		var retval = new ConcurrentDictionary<string, List<string>>(StringComparer.Ordinal);
+		var offset = EsoUIArtFolder.Length + 1;
+
+		Parallel.ForEach(
+			source: Directory.EnumerateFiles(directory, searchPattern, SearchOption.AllDirectories),
+			localInit: static () => ArrayPool<byte>.Shared.Rent(65536),
+			body: (file, _, buffer) =>
+			{
+				var checksum = CalculateHash(file);
+				var formattedName = FormatIconPath(file.AsSpan(offset));
+				var set = retval.GetOrAdd(checksum, static _ => new List<string>(1));
+				lock (set)
+				{
+					set.Add(formattedName);
+				}
+
+				return buffer;
+			},
+			localFinally: static buffer => ArrayPool<byte>.Shared.Return(buffer));
+
+		return retval.ToDictionary(
+			static kvp => kvp.Key,
+			static kvp => (IReadOnlyCollection<string>)kvp.Value,
+			StringComparer.Ordinal);
 	}
 
 	public static string? DownloadEsoFile(this WikiJob job, EsoFileTypes fileType)
@@ -245,6 +282,28 @@ public static class EsoFiles
 		}
 
 		csv.Save();
+	}
+	#endregion
+
+	#region Private Methods
+	private static void CopyAndNormalizeSeparators(Span<char> span, ReadOnlySpan<char> src)
+	{
+		src.CopyTo(span);
+		if (Path.DirectorySeparatorChar != '/')
+		{
+			span.Replace(Path.DirectorySeparatorChar, '/');
+		}
+	}
+
+	private static string FormatIconPath(ReadOnlySpan<char> relativePath)
+	{
+		var lastDot = relativePath.LastIndexOf('.');
+		if (lastDot != -1)
+		{
+			relativePath = relativePath[..lastDot];
+		}
+
+		return string.Create(relativePath.Length, relativePath, CopyAndNormalizeSeparators);
 	}
 	#endregion
 }

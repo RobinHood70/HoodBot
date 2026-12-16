@@ -28,7 +28,7 @@ public class EsoMatchIcons : EditJob
 	#region Fields
 	private readonly HashSet<Title> licenseTemplates = [];
 	private readonly Dictionary<string, List<ItemInfo>> allItems = new(StringComparer.Ordinal);
-	private IReadOnlyDictionary<string, HashSet<string>>? allIcons;
+	private IReadOnlyDictionary<string, IReadOnlyCollection<string>>? allIcons;
 	#endregion
 
 	#region Constructors
@@ -53,7 +53,7 @@ public class EsoMatchIcons : EditJob
 		this.GetItems();
 
 		this.StatusWriteLine("Calculating image checksums");
-		this.allIcons = EsoFiles.CalculateHashes();
+		this.allIcons = EsoFiles.CalculateHashes(EsoFileTypes.Icons);
 
 		this.StatusWriteLine("Getting image info from wiki");
 		this.GetLicenseTemplates();
