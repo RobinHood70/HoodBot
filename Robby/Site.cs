@@ -868,6 +868,14 @@ public partial class Site : IMessageSource
 		};
 
 		var disabledResult = new UploadOutput(UploadStatus.Aborted, fileName);
+		if (!this.EditingEnabled)
+		{
+			// If editing is disabled, create a fake page so we can see page text that would have been uploaded.
+			var fakePage = this.CreatePage(TitleFactory.FromUnvalidated(this[MediaWikiNamespaces.File], destinationName), $"<!-- Uploading {fileName} -->\n{pageText ?? string.Empty}");
+			PageTextChangeArgs changeArgs = new(fakePage, nameof(this.Upload), editSummary, false, true, ignoreWarnings);
+			_ = this.PublishPageTextChange(changeArgs, () => ChangeStatus.EditingDisabled);
+		}
+
 		return this.PublishChange(disabledResult, this, parameters, ChangeFunc);
 
 		ChangeValue<UploadOutput> ChangeFunc()
@@ -877,7 +885,7 @@ public partial class Site : IMessageSource
 				return new ChangeValue<UploadOutput>(ChangeStatus.Failure, new UploadOutput(UploadStatus.Aborted, fileName));
 			}
 
-			using FileStream upload = new(fileName, FileMode.Open, FileAccess.Read, FileShare.Read);
+			using FileStream upload = new(fileName, FileMode.Open, FileAccess.Read, FileShare.Read, 65536, FileOptions.SequentialScan);
 			UploadInput uploadInput = new(destinationName, upload)
 			{
 				Comment = editSummary,
