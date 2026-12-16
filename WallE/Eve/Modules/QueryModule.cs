@@ -21,7 +21,6 @@ public abstract class QueryModule<TInput, TOutput> : IQueryModule
 	#endregion
 
 	#region Fields
-	private readonly int maxItems;
 	private readonly int requestedLimit;
 	private readonly IPageSetGenerator? pageSetGenerator;
 	#endregion
@@ -36,16 +35,17 @@ public abstract class QueryModule<TInput, TOutput> : IQueryModule
 		this.Input = input;
 		if (input is ILimitableInput limitable)
 		{
-			this.maxItems = limitable.MaxItems;
+			this.ItemsRemaining = limitable.MaxItems == 0
+				? int.MaxValue
+				: limitable.MaxItems;
 			this.requestedLimit = limitable.Limit; // (limitable.Limit == 0 || limitable.MaxItems < limitable.Limit) ? this.maxItems : limitable.Limit;
 		}
 		else
 		{
-			this.maxItems = 0;
+			this.ItemsRemaining = int.MaxValue;
 			this.requestedLimit = 0;
 		}
 
-		this.SetItemsRemaining(0);
 		this.pageSetGenerator = pageSetGenerator;
 	}
 	#endregion
@@ -56,6 +56,8 @@ public abstract class QueryModule<TInput, TOutput> : IQueryModule
 	public TInput Input { get; }
 
 	public int ModuleLimit { get; set; } = int.MaxValue;
+
+	public string? Offset { get; set; }
 
 	// Unlike Action modules, Query modules cannot return results directly during their Submit phase, so we store them here until the client requests them. Setter is protected so that Prop modules can set current page as needed.
 	[DisallowNull]
@@ -118,6 +120,7 @@ public abstract class QueryModule<TInput, TOutput> : IQueryModule
 
 		request.Prefix = this.FullPrefix;
 		this.BuildRequestLocal(request, this.Input);
+		//// @OFFSET request.AddIfNotNull(this.ContinueName, this.Offset);
 		request.Prefix = string.Empty;
 	}
 
@@ -155,10 +158,6 @@ public abstract class QueryModule<TInput, TOutput> : IQueryModule
 
 		return false;
 	}
-	#endregion
-
-	#region Protected Methods
-	protected void SetItemsRemaining(int listCount) => this.ItemsRemaining = this.maxItems == 0 ? int.MaxValue : this.maxItems - listCount;
 	#endregion
 
 	#region Protected Abstract Methods

@@ -13,7 +13,6 @@ internal sealed class ContinueModule1 : ContinueModule
 	#endregion
 
 	#region Fields
-	private readonly HashSet<string> modules = new(StringComparer.Ordinal);
 
 	private string? currentGeneratorValue;
 	private string? savedGeneratorValue;
@@ -23,6 +22,8 @@ internal sealed class ContinueModule1 : ContinueModule
 	public override int MinimumVersion => 109;
 
 	public override string Name => ContinueName;
+
+	public HashSet<string> Modules { get; } = new(StringComparer.Ordinal);
 	#endregion
 
 	#region Public Override Methods
@@ -58,7 +59,7 @@ internal sealed class ContinueModule1 : ContinueModule
 		this.BatchComplete = true;
 		this.Continues = true;
 		this.ContinueEntries.Clear();
-		this.modules.Clear();
+		this.Modules.Clear();
 		foreach (var module in result.Children<JProperty>())
 		{
 			foreach (var param in module.Value.Children<JProperty>())
@@ -74,7 +75,7 @@ internal sealed class ContinueModule1 : ContinueModule
 						this.BatchComplete = false;
 					}
 
-					this.modules.Add(module.Name);
+					this.Modules.Add(module.Name);
 					this.ContinueEntries[param.Name] = (string?)param.Value;
 				}
 			}
@@ -96,7 +97,7 @@ internal sealed class ContinueModule1 : ContinueModule
 		if (pageSet is ActionQueryPageSet query)
 		{
 			query.InactiveModules.Clear();
-			query.InactiveModules.UnionWith(this.modules);
+			query.InactiveModules.UnionWith(this.Modules);
 		}
 	}
 	#endregion
