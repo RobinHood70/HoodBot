@@ -31,7 +31,9 @@ internal static class FurnishingFactory
 	private static readonly Dictionary<long, string> NameExceptions = new()
 	{
 		// Capitalization is still mostly algorithmic. This list contains exceptions to the rules Dave implemented in ESOLog.
+		[120368] = "The Adabal-a",
 		[208358] = "Handbook for New Homeowners",
+		[7386 << 32] = "On Your Mark ...",
 	};
 
 	private static readonly Dictionary<long, string> PageNameExceptions = new()
