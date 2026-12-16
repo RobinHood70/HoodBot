@@ -55,6 +55,8 @@ public sealed class SimpleClientRetryHandler : DelegatingHandler
 			{
 				case HttpStatusCode.OK:
 					break;
+				case > HttpStatusCode.OK and < HttpStatusCode.Ambiguous:
+					return retval;
 				case HttpStatusCode.MovedPermanently: // Not sure how we're getting this, with auto-redirection enabled, but we are.
 				case HttpStatusCode.BadRequest:
 				case HttpStatusCode.Forbidden:
@@ -63,7 +65,7 @@ public sealed class SimpleClientRetryHandler : DelegatingHandler
 				case HttpStatusCode.RequestUriTooLong:
 				case HttpStatusCode.ServiceUnavailable: // Theoretically we could get a response, but if it's too busy or temporarily down, stop bugging it.
 				case HttpStatusCode.Unauthorized:
-				case > HttpStatusCode.OK and < HttpStatusCode.Ambiguous:
+					// These are all unrecoverable errors, so just return the response.
 					return retval;
 				default:
 					break;
