@@ -36,45 +36,6 @@ internal static class EsoSpace
 	#endregion
 
 	#region Public Methods
-	public static void AddToOnlineFile(TemplateNode template, string linkType, string linkValue) =>
-		AddToOnlineFile(template, (linkType, linkValue));
-
-	public static void AddToOnlineFile(TemplateNode template, params (string Type, string Value)[] links) =>
-		AddToOnlineFile(template, (IList<(string Type, string Value)>)links);
-
-	public static void AddToOnlineFile(TemplateNode template, IList<(string Type, string Value)> links)
-	{
-		// CONSIDER: This is kludgy - it clears and reinserts the entire parameter list every time to ensure correct format and sorting. Might want to rewrite as separate routines that get the SortedSet (or even revert to a list), clear the anonymous parameters, and update from list. That way, caller can optimize flow as needed.
-		ArgumentNullException.ThrowIfNull(template);
-		if (links is null || links.Count == 0)
-		{
-			return;
-		}
-
-		var anons = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
-		foreach (var cluster in template.ParameterCluster(2))
-		{
-			var key = cluster[0].GetRaw();
-			var value = cluster[1].GetRaw();
-			anons.Add(key + '\t' + value);
-		}
-
-		for (var i = template.Parameters.Count - 1; i >= 0; i--)
-		{
-			if (template.Parameters[i].Anonymous)
-			{
-				template.Parameters.RemoveAt(i);
-			}
-		}
-
-		foreach (var item in anons)
-		{
-			var split = item.Split('\t');
-			template.Add(split[0], ParameterFormat.Packed);
-			template.Add(split[1], ParameterFormat.OnePerLine);
-		}
-	}
-
 	public static TemplateNode FindOrCreateOnlineFile(SiteParser parser, params string[] originalFileNames)
 	{
 		ArgumentNullException.ThrowIfNull(parser);
