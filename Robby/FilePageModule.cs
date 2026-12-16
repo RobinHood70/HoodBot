@@ -25,8 +25,6 @@ public sealed class FilePageModule
 	public FilePageModule(IEnumerable<ImageInfoResult> imageInfos)
 	{
 		ArgumentNullException.ThrowIfNull(imageInfos);
-		this.fileRevisions.Clear();
-		var latest = DateTime.MinValue;
 		foreach (var imageInfo in imageInfos)
 		{
 			foreach (var imageInfoEntry in imageInfo)
@@ -43,18 +41,20 @@ public sealed class FilePageModule
 					timestamp: imageInfoEntry.Timestamp,
 					uri: imageInfoEntry.Uri == null ? null : new Uri(imageInfoEntry.Uri));
 				this.fileRevisions.Add(fileRevision);
-
-				if (fileRevision.Timestamp > latest)
-				{
-					this.LatestFileRevision = fileRevision;
-					latest = fileRevision.Timestamp.Value;
-				}
 			}
 		}
+
+		this.fileRevisions.Sort((x, y) => Nullable.Compare(y.Timestamp, x.Timestamp));
 	}
 	#endregion
 
 	#region Public Properties
+
+	/// <summary>Gets the latest file revision.</summary>
+	/// <value>The latest file revision.</value>
+	public FileRevision? EarliestFileRevision => this.fileRevisions.Count == 0
+		? null
+		: this.fileRevisions[^1];
 
 	/// <summary>Gets the list of file revisions.</summary>
 	/// <value>The file revisions.</value>
@@ -62,7 +62,9 @@ public sealed class FilePageModule
 
 	/// <summary>Gets the latest file revision.</summary>
 	/// <value>The latest file revision.</value>
-	public FileRevision? LatestFileRevision { get; }
+	public FileRevision? LatestFileRevision => this.fileRevisions.Count == 0
+		? null
+		: this.fileRevisions[0];
 	#endregion
 
 	#region Public Static Methods
