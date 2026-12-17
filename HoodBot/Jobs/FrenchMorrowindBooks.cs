@@ -98,17 +98,17 @@ internal sealed class FrenchMorrowindBooks : CreateOrUpdateJob<FrenchMorrowindBo
 
 	protected override TitleDictionary<Book> GetNewItems() => [];
 
-	protected override string GetNewPageText(Title title, Book book) =>
+	protected override string GetNewPageText(Title title, Book item) =>
 		"{{" + TemplateName + '\n' +
 		"}}\n" +
-		this.Wikify(book.Text, title) +
+		this.Wikify(item.Text, title) +
 		"\n{{Fin de livre}}";
 
-	protected override void ItemPageLoaded(SiteParser parser, Book book)
+	protected override void ItemPageLoaded(SiteParser parser, Book item)
 	{
 		var template = parser.FindTemplate(TemplateName) ?? throw new InvalidOperationException(TemplateName + " template not found.");
 		var index = 1;
-		foreach (var id in book.EditorIds)
+		foreach (var id in item.EditorIds)
 		{
 			var name = index == 1
 				? "id"
@@ -128,15 +128,15 @@ internal sealed class FrenchMorrowindBooks : CreateOrUpdateJob<FrenchMorrowindBo
 
 		// var ns = this.nsInfo[book.Namespace];
 		// template.AddIfNotExists(ns.Id, "1", ParameterFormat.OnePerLine);
-		template.AddIfNotExists("value", book.Value.ToStringInvariant(), ParameterFormat.OnePerLine);
-		template.AddIfNotExists("weight", book.Weight.ToStringInvariant(), ParameterFormat.OnePerLine);
+		template.AddIfNotExists("value", item.Value.ToStringInvariant(), ParameterFormat.OnePerLine);
+		template.AddIfNotExists("weight", item.Weight.ToStringInvariant(), ParameterFormat.OnePerLine);
 		template.AddIfNotExists("lorename", "none", ParameterFormat.OnePerLine);
-		if (book.Skill is ushort skill)
+		if (item.Skill is ushort skill)
 		{
 			template.AddIfNotExists("skill", Skills[skill], ParameterFormat.OnePerLine);
 		}
 
-		if (book.IsScroll)
+		if (item.IsScroll)
 		{
 			template.AddIfNotExists("scroll", "1", ParameterFormat.OnePerLine);
 		}

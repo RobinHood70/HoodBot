@@ -90,7 +90,7 @@ internal sealed class SFArmor : CreateOrUpdateJob<List<SFItem>>
 			""";
 	}
 
-	protected override void ItemPageLoaded(SiteParser parser, List<SFItem> list)
+	protected override void ItemPageLoaded(SiteParser parser, List<SFItem> item)
 	{
 		// Currently designed for insert only, no updating. Template code has to be duplicated here as well as on NewPageText so that it passes validity checks but also handles insertion correctly.
 		var insertPos = parser.IndexOf<TemplateNode>(t => t.GetTitle(parser.Site).PageNameEquals("Item Summary"));
@@ -99,18 +99,18 @@ internal sealed class SFArmor : CreateOrUpdateJob<List<SFItem>>
 			throw new InvalidOperationException("Item Summary template not found on page.");
 		}
 
-		foreach (var item in list)
+		foreach (var sfItem in item)
 		{
-			if (FindMatchingTemplate(parser, item) is TemplateNode template)
+			if (FindMatchingTemplate(parser, sfItem) is TemplateNode template)
 			{
-				template.Update("objectid", item.FormId);
-				template.Update("weight", item.Weight.ToStringInvariant());
-				template.Update("value", item.Value.ToStringInvariant());
+				template.Update("objectid", sfItem.FormId);
+				template.Update("weight", sfItem.Weight.ToStringInvariant());
+				template.Update("value", sfItem.Value.ToStringInvariant());
 			}
 			else
 			{
 				var sb = new StringBuilder();
-				BuildTemplate(sb, item);
+				BuildTemplate(sb, sfItem);
 				var newNodes = parser.Parse(sb.ToString());
 				parser.InsertRange(insertPos, newNodes);
 				insertPos += newNodes.Count;

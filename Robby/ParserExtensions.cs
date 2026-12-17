@@ -1,4 +1,5 @@
 ﻿namespace RobinHood70.Robby;
+
 using System;
 using RobinHood70.Robby.Design;
 using RobinHood70.WikiCommon.Parser;

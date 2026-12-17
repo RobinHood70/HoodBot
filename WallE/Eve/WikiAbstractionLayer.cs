@@ -1170,11 +1170,10 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 	public RollbackResult Rollback(RollbackInput input)
 	{
 		ArgumentNullException.ThrowIfNull(input);
-		input.Token ??= CheckToken(
-				input.Title == null
-				? this.TokenManager.RollbackToken(input.PageId)
-				: this.TokenManager.RollbackToken(input.Title),
-				TokensInput.Rollback);
+		var token = input.Title == null
+			? this.TokenManager.RollbackToken(input.PageId)
+			: this.TokenManager.RollbackToken(input.Title);
+		input.Token ??= CheckToken(token, TokensInput.Rollback);
 		return this.SubmitValueAction(new ActionRollback(this), input);
 	}
 

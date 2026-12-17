@@ -66,17 +66,17 @@ public class RelinkCollectibles : MovePagesJob
 		this.PopulateFromCollections(collectionPages);
 	}
 
-	protected override void UpdateLinkNode(Page page, LinkNode node, bool isRedirectTarget)
+	protected override void UpdateLinkNode(Page page, LinkNode link, bool isRedirectTarget)
 	{
 		ArgumentNullException.ThrowIfNull(page);
-		ArgumentNullException.ThrowIfNull(node);
-		var from = SiteLink.FromLinkNode(this.Site, node);
+		ArgumentNullException.ThrowIfNull(link);
+		var from = SiteLink.FromLinkNode(this.Site, link);
 		if (this.LinkUpdateMatch(from) is Title to)
 		{
 			var toLink = this.GetToLink(page, isRedirectTarget, from, to);
 			if (!from.FullEquals(toLink))
 			{
-				toLink.UpdateLinkNode(node);
+				toLink.UpdateLinkNode(link);
 			}
 		}
 
@@ -88,7 +88,7 @@ public class RelinkCollectibles : MovePagesJob
 				var toLink = this.GetToLink(page, isRedirectTarget, from, TitleFactory.FromValidated(this.Site[MediaWikiNamespaces.Media], toMedia.PageName));
 				if (!from.FullEquals(toLink))
 				{
-					toLink.UpdateLinkNode(node);
+					toLink.UpdateLinkNode(link);
 				}
 			}
 		}

@@ -54,8 +54,8 @@ public class IeDiff : IDiffViewer
 			return;
 		}
 
-		var ptr = new IntPtr(ie.HWND);
-		if (ptr == IntPtr.Zero)
+		var ptr = new nint(ie.HWND);
+		if (ptr == nint.Zero)
 		{
 			throw new InvalidOperationException();
 		}

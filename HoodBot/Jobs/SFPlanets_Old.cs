@@ -259,8 +259,7 @@ internal sealed class SFPlanets_Old : CreateOrUpdateJob<SFPlanets_Old.Planet>
 	#endregion
 
 	#region Internal Records
-	internal sealed record Planet(string Name, string StarName, string Orbits, string Type, double? Gravity, string Temperature,
-		string Atmosphere, string Magnetosphere, string Water, ICollection<string> Traits, ICollection<string> Biomes, int Primary)
+	internal sealed record Planet(string Name, string StarName, string Orbits, string Type, double? Gravity, string Temperature, string Atmosphere, string Magnetosphere, string Water, ICollection<string> Traits, ICollection<string> Biomes, int Primary)
 	{
 		public string? Fauna { get; set; }
 

@@ -569,12 +569,14 @@ internal sealed class BladesFamilies(JobManager jobManager) : WikiJob(jobManager
 		#endregion
 
 		#region Public Methods
-		public string Build() => this.Variants.Count == 0 ? string.Empty : new StringBuilder()
-			.Append(this.Name)
-			.Append("  |lvl=")
-			.AppendJoin(", ", this.Variants)
-			.AppendLine()
-			.ToString();
+		public string Build() => this.Variants.Count == 0
+			? string.Empty
+			: new StringBuilder()
+				.Append(this.Name)
+				.Append("  |lvl=")
+				.AppendJoin(", ", this.Variants)
+				.AppendLine()
+				.ToString();
 		#endregion
 
 		#region Public Override Methods

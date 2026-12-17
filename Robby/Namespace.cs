@@ -152,10 +152,14 @@ public sealed class Namespace : IEquatable<Namespace>
 	/// <exception cref="InvalidOperationException">Thrown when the Site values don't match.</exception>
 	/// <remarks>This is not implemented as an IComparer because less-than/greater-than semantics only really apply in the context of sorting. The Comparer is made public primarily for the convenience of other sorting methods.</remarks>
 	public static int Compare(Namespace? x, Namespace? y) => x is null
-		? y is null ? 0 : -1
-		: y is null ? 1 : x.Site == y.Site
-			? x.Id.CompareTo(y.Id)
-			: throw new InvalidOperationException(Resources.SiteMismatch);
+		? y is null
+			? 0
+			: -1
+		: y is null
+			? 1
+			: x.Site == y.Site
+				? x.Id.CompareTo(y.Id)
+				: throw new InvalidOperationException(Resources.SiteMismatch);
 	#endregion
 
 	#region Public Methods

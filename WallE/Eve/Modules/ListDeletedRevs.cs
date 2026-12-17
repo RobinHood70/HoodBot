@@ -50,10 +50,10 @@ internal sealed class ListDeletedRevs(WikiAbstractionLayer wal, ListDeletedRevis
 	protected override DeletedRevisionsItem? GetItem(JToken result) => result == null
 		? null
 		: new DeletedRevisionsItem(
-		ns: (int)result.MustHave("ns"),
-		title: result.MustHaveString("title"),
-		pageId: (long)result.MustHave("pageid"),
-		revisions: result.GetRevisions(),
-		token: (string?)result["token"]);
+			ns: (int)result.MustHave("ns"),
+			title: result.MustHaveString("title"),
+			pageId: (long)result.MustHave("pageid"),
+			revisions: result.GetRevisions(),
+			token: (string?)result["token"]);
 	#endregion
 }

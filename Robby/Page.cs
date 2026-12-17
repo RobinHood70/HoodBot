@@ -146,10 +146,12 @@ public class Page : ITitle
 	/// <value>The edit path.</value>
 	public Uri? EditPath
 	{
-		get => field ?? (this.Title.Site.ScriptPath is null ? null : new UriBuilder(this.Title.Site.ScriptPath)
-		{
-			Query = "title=" + Uri.EscapeDataString(this.Title.FullPageName()) + "&action=edit"
-		}.Uri);
+		get => field ?? (this.Title.Site.ScriptPath is null
+			? null
+			: new UriBuilder(this.Title.Site.ScriptPath)
+			{
+				Query = "title=" + Uri.EscapeDataString(this.Title.FullPageName()) + "&action=edit"
+			}.Uri);
 		set;
 	}
 

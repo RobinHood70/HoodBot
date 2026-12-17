@@ -100,9 +100,9 @@ internal sealed partial class SFEffects(JobManager jobManager) : CreateOrUpdateJ
 
 	protected override TitleDictionary<Effect> GetNewItems() => [];
 
-	protected override string GetNewPageText(Title title, Effect effect)
+	protected override string GetNewPageText(Title title, Effect item)
 	{
-		var siteLink = SiteLink.FromText(this.Site, effect.Link);
+		var siteLink = SiteLink.FromText(this.Site, item.Link);
 		return "#REDIRECT [[Starfield:Effects#" + siteLink.Text + "]]\n[[Category:Redirects to Broader Subjects]]\n[[Category:Starfield-Effects]]";
 	}
 

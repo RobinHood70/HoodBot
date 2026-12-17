@@ -164,14 +164,14 @@ internal sealed partial class CastlesRulings : CreateOrUpdateJob<CastlesRulings.
 
 	protected override TitleDictionary<Ruling> GetNewItems() => [];
 
-	protected override string GetNewPageText(Title title, Ruling ruling) =>
+	protected override string GetNewPageText(Title title, Ruling item) =>
 		"{{Castles Ruling\n" +
 		"|text=\n" +
 		"|conditions=\n" +
 		"|choices=\n" +
 		"}}";
 
-	protected override void ItemPageLoaded(SiteParser parser, Ruling ruling)
+	protected override void ItemPageLoaded(SiteParser parser, Ruling item)
 	{
 		this.context.Page = parser.Page;
 		var comparer = new FlatteningComparer(this.context, this.subComparer)
@@ -181,11 +181,11 @@ internal sealed partial class CastlesRulings : CreateOrUpdateJob<CastlesRulings.
 
 		var template = parser.FindTemplate(RulingTemplate) ?? throw new InvalidOperationException(RulingTemplate + " template not found.");
 
-		template.Update("text", ruling.Text, ParameterFormat.OnePerLine, comparer);
+		template.Update("text", item.Text, ParameterFormat.OnePerLine, comparer);
 
-		if (ruling.Conditions.Count > 0)
+		if (item.Conditions.Count > 0)
 		{
-			var newConditions = string.Join("<br>\n", ruling.Conditions);
+			var newConditions = string.Join("<br>\n", item.Conditions);
 			template.Update("conditions", newConditions, ParameterFormat.OnePerLine, comparer);
 		}
 
@@ -201,7 +201,7 @@ internal sealed partial class CastlesRulings : CreateOrUpdateJob<CastlesRulings.
 		}
 
 		var newNodes = new WikiNodeCollection(parser.Factory);
-		foreach (var choice in ruling.Choices)
+		foreach (var choice in item.Choices)
 		{
 			var choiceTemplate = UpdateChoiceTemplate(choice, parser, choiceDictionary, comparer);
 			newNodes.Add(choiceTemplate);

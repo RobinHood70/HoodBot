@@ -1,4 +1,5 @@
 ﻿namespace RobinHood70.WikiCommon.Parser.StackElements;
+
 internal sealed class LinkElement(WikiStack stack, int length) : OpenCloseElement(stack, '[', length)
 {
 	#region Fields
@@ -65,6 +66,6 @@ internal sealed class LinkElement(WikiStack stack, int length) : OpenCloseElemen
 		}
 
 		this.Stack.Top.CurrentPiece.Nodes.Add(node);
-		#endregion
 	}
+	#endregion
 }

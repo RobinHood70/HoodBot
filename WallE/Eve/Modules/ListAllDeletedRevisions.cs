@@ -46,12 +46,12 @@ internal sealed class ListAllDeletedRevisions(WikiAbstractionLayer wal, AllDelet
 			.Add("generatetitles", input.GenerateTitles);
 	}
 
-	protected override AllRevisionsItem? GetItem(JToken result) => result == null
+	protected override AllRevisionsItem? GetItem(JToken result) => result is null
 		? null
 		: new AllRevisionsItem(
-		ns: (int)result.MustHave("ns"),
-		title: result.MustHaveString("title"),
-		pageId: (long)result.MustHave("pageid"),
-		revisions: result.GetRevisions());
+			ns: (int)result.MustHave("ns"),
+			title: result.MustHaveString("title"),
+			pageId: (long)result.MustHave("pageid"),
+			revisions: result.GetRevisions());
 	#endregion
 }

@@ -41,11 +41,13 @@ internal sealed class MetaUserInfo(WikiAbstractionLayer wal, UserInfoInput input
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		var token = result["changeablegroups"];
-		var changeableGroups = token == null ? null : new ChangeableGroupsInfo(
-			add: token.MustHave("add").GetList<string>(),
-			addSelf: token.MustHave("add-self").GetList<string>(),
-			remove: token.MustHave("remove").GetList<string>(),
-			removeSelf: token.MustHave("remove-self").GetList<string>());
+		var changeableGroups = token is null
+			? null
+			: new ChangeableGroupsInfo(
+				add: token.MustHave("add").GetList<string>(),
+				addSelf: token.MustHave("add-self").GetList<string>(),
+				remove: token.MustHave("remove").GetList<string>(),
+				removeSelf: token.MustHave("remove-self").GetList<string>());
 
 		Dictionary<string, RateLimitsItem?> rateLimits = new(StringComparer.Ordinal);
 		if (result["ratelimits"] is JToken rateLimitsNode)

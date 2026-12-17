@@ -53,31 +53,31 @@ internal sealed class DaggerfallNpcs(JobManager jobManager) : CreateOrUpdateJob<
 		return retval;
 	}
 
-	protected override string GetNewPageText(Title title, DaggerfallNpc npc) =>
+	protected override string GetNewPageText(Title title, DaggerfallNpc item) =>
 		$$$"""
 		{{{{{TemplateName}}}
-		|id={{{npc.Id}}}
+		|id={{{item.Id}}}
 		|lorelink=
 		|city=
 		|loc=
-		|race={{{npc.Race}}}
-		|region={{{npc.Region}}}
+		|race={{{item.Race}}}
+		|region={{{item.Region}}}
 		|gender=
-		|type={{{npc.Type}}}
+		|type={{{item.Type}}}
 		|faction=
-		|sgroup={{{npc.Sgroup}}}
-		|ggroup={{{npc.Ggroup}}}
-		|parentfaction={{{npc.ParentFaction}}}
-		|ally1={{{npc.Ally1}}}
-		|ally2={{{npc.Ally2}}}
-		|enemy1={{{npc.Enemy1}}}
-		|enemy2={{{npc.Enemy2}}}
-		|enemy3={{{npc.Enemy3}}}
-		|power={{{npc.Power}}}
-		|minf={{{npc.MinF}}}
-		|maxf={{{npc.MaxF}}}
-		|summon={{{npc.Summon}}}
-		|image=<!--DF-npc-{{{npc.Name}}}.png-->
+		|sgroup={{{item.Sgroup}}}
+		|ggroup={{{item.Ggroup}}}
+		|parentfaction={{{item.ParentFaction}}}
+		|ally1={{{item.Ally1}}}
+		|ally2={{{item.Ally2}}}
+		|enemy1={{{item.Enemy1}}}
+		|enemy2={{{item.Enemy2}}}
+		|enemy3={{{item.Enemy3}}}
+		|power={{{item.Power}}}
+		|minf={{{item.MinF}}}
+		|maxf={{{item.MaxF}}}
+		|summon={{{item.Summon}}}
+		|image=<!--DF-npc-{{{item.Name}}}.png-->
 		|imgdesc=
 		}}
 		""";

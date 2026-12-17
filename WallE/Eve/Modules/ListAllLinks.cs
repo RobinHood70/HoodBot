@@ -57,9 +57,9 @@ internal sealed class ListAllLinks : ListModule<IAllLinksInput, AllLinksItem>, I
 	{
 		ArgumentNullException.ThrowIfNull(request);
 		ArgumentNullException.ThrowIfNull(input);
-		var prop = input.LinkType == AllLinksTypes.Redirects ?
-			input.Properties :
-			input.Properties & (AllLinksProperties.Ids | AllLinksProperties.Title);
+		var prop = input.LinkType == AllLinksTypes.Redirects
+			? input.Properties
+			: input.Properties & (AllLinksProperties.Ids | AllLinksProperties.Title);
 		request
 			.AddIfNotNull("from", input.From)
 			.AddIfNotNull("to", input.To)

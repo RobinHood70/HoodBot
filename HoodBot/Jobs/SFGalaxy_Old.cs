@@ -97,7 +97,7 @@ internal sealed class SFGalaxy_Old : CreateOrUpdateJob<CsvRow>
 		"}}\n\n{{Stub|Planet}}";
 	}
 
-	protected override void ItemPageLoaded(SiteParser parser, CsvRow data) =>
+	protected override void ItemPageLoaded(SiteParser parser, CsvRow item) =>
 		_ = parser.FindTemplate("Planet Infobox") ?? throw new InvalidOperationException("Planet Infobox template not found");
 	#endregion
 }

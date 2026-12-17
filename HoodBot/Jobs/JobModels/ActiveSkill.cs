@@ -77,9 +77,9 @@ internal sealed class ActiveSkill(string name, string pageName, string skillClas
 		}
 	}
 
-	public override ChangeType GetChangeType(Skill oldVer)
+	public override ChangeType GetChangeType(Skill previous)
 	{
-		if (oldVer is not ActiveSkill oldSkill)
+		if (previous is not ActiveSkill oldSkill)
 		{
 			throw new InvalidOperationException();
 		}

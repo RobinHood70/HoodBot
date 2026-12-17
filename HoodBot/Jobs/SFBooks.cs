@@ -80,14 +80,14 @@ internal sealed class SFBooks : CreateOrUpdateJob<SFBooks.Book>
 	#endregion
 
 	#region Private Static Methods
-	protected override string GetNewPageText(Title title, Book book)
+	protected override string GetNewPageText(Title title, Book item)
 	{
 		var text =
 			"{{Trail|Items|Books}}\n" +
 			"{{Game Book\n";
-		if (!book.Title.OrdinalEquals(title.PageName))
+		if (!item.Title.OrdinalEquals(title.PageName))
 		{
-			text += "|linktitle=" + book.Title + "\n";
+			text += "|linktitle=" + item.Title + "\n";
 		}
 
 		text +=
@@ -95,17 +95,17 @@ internal sealed class SFBooks : CreateOrUpdateJob<SFBooks.Book>
 			"|author=\n" +
 			"|description=\n" +
 			"|icon=\n" +
-			$"|model={book.Model}\n" +
-			$"|id={book.FormId}\n" +
-			$"|eid={book.EditorId}\n" +
-			$"|value={book.Value}\n" +
-			$"|weight={book.Weight}\n" +
+			$"|model={item.Model}\n" +
+			$"|id={item.FormId}\n" +
+			$"|eid={item.EditorId}\n" +
+			$"|value={item.Value}\n" +
+			$"|weight={item.Weight}\n" +
 			"|questrel=\n" +
 			"|loc=\n" +
 			"|comment=\n" +
 			"|note=\n" +
 			"}}\n" +
-			book.Text + "\n" +
+			item.Text + "\n" +
 			"{{Book End}}";
 
 		return text;

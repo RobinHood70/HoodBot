@@ -30,12 +30,12 @@ public static class RobbyExtensions
 	/// <param name="other">The title to compare to.</param>
 	/// <returns><see langword="true"/> if the current title is equal to the <paramref name="other"/> parameter; otherwise, <see langword="false"/>.</returns>
 	/// <remarks>This method is named as it is to avoid any ambiguity about what is being checked, as well as to avoid the various issues associated with implementing IEquatable on unsealed types.</remarks>
-	public static bool FullEquals(this IFullTitle? title, IFullTitle? other) =>
-		title == null ? other == null :
-		other != null &&
-		title.Interwiki == other.Interwiki &&
-		title.Title == other.Title &&
-		title.Fragment.OrdinalEquals(other.Fragment);
+	public static bool FullEquals(this IFullTitle? title, IFullTitle? other) => title is null
+		? other is null
+		: other != null &&
+			title.Interwiki == other.Interwiki &&
+			title.Title == other.Title &&
+			title.Fragment.OrdinalEquals(other.Fragment);
 	#endregion
 
 	#region IReadOnlyCollection<T> Extensions

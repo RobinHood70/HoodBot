@@ -54,12 +54,12 @@ internal sealed class SFWeapons : CreateOrUpdateJob<List<CsvRow>>
 
 	protected override TitleDictionary<List<CsvRow>> GetNewItems() => [];
 
-	protected override string GetNewPageText(Title title, List<CsvRow> itemList)
+	protected override string GetNewPageText(Title title, List<CsvRow> item)
 	{
 		var sb = new StringBuilder();
-		foreach (var item in itemList)
+		foreach (var row in item)
 		{
-			BuildTemplate(sb, item);
+			BuildTemplate(sb, row);
 		}
 
 		if (sb.Length > 0)
@@ -77,7 +77,7 @@ internal sealed class SFWeapons : CreateOrUpdateJob<List<CsvRow>>
 			""";
 	}
 
-	protected override void ItemPageLoaded(SiteParser parser, List<CsvRow> list)
+	protected override void ItemPageLoaded(SiteParser parser, List<CsvRow> item)
 	{
 		// Currently designed for insert only, no updating. Template code has to be duplicated here as well as on NewPageText so that it passes validity checks but also handles insertion correctly.
 		var insertPos = parser.LastIndexOf<TemplateNode>(t => t.GetTitle(parser.Site) == "Template:Item Summary");
@@ -87,7 +87,7 @@ internal sealed class SFWeapons : CreateOrUpdateJob<List<CsvRow>>
 		}
 
 		insertPos++;
-		foreach (var row in list)
+		foreach (var row in item)
 		{
 			if (FindMatchingTemplate(parser, row) is null)
 			{
