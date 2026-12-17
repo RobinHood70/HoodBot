@@ -9,6 +9,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 using RobinHood70.CommonCode;
 using RobinHood70.HoodBot.Uesp;
@@ -78,7 +79,7 @@ public static class EsoFiles
 				FileShare.Read,
 				bufferSize: 65536,
 				FileOptions.SequentialScan);
-		return Globals.GetHash(stream, HashType.Sha1);
+		return Globals.GetHash(stream, HashAlgorithmName.SHA1);
 	}
 
 	public static IReadOnlyDictionary<string, IReadOnlyCollection<string>> CalculateHashes(EsoFileTypes fileType)
