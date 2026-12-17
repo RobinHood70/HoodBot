@@ -1,40 +1,23 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
-		<DocumentationFile>bin\WikiCommon.xml</DocumentationFile>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<Description>Common elements for the entire project</Description>
 		<RootNamespace>RobinHood70.WikiCommon</RootNamespace>
-		<RestoreProjectStyle>PackageReference</RestoreProjectStyle>
-		<EnableNETAnalyzers>true</EnableNETAnalyzers>
-		<AnalysisLevel>latest</AnalysisLevel>
-		<AnalysisMode>AllEnabledByDefault</AnalysisMode>
-		<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
-		<SignAssembly>False</SignAssembly>
-		<AssemblyOriginatorKeyFile />
-		<CsWinRTAotOptimizerEnabled>false</CsWinRTAotOptimizerEnabled>
-		<PlatformTarget>AnyCPU</PlatformTarget>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-	  <DefineConstants>DEBUG;TRACE</DefineConstants>
-	</PropertyGroup>
+
 	<Import Project="..\GlobalInfo.csproj" />
+
 	<ItemGroup>
-	  <PackageReference Include="CommonCode" Version="1.0.0" />
-	  <PackageReference Include="Meziantou.Analyzer" Version="3.0.357">
-	    <PrivateAssets>all</PrivateAssets>
-	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-	  </PackageReference>
-	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-	  <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
-	    <PrivateAssets>all</PrivateAssets>
-	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-	  </PackageReference>
+		<PackageReference Include="CommonCode" />
+		<PackageReference Include="Newtonsoft.Json" />
 	</ItemGroup>
+
 	<ItemGroup>
 		<Compile Update="Properties\GlobalMessages.Designer.cs">
-		  <DesignTime>True</DesignTime>
-		  <AutoGen>True</AutoGen>
-		  <DependentUpon>GlobalMessages.resx</DependentUpon>
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>GlobalMessages.resx</DependentUpon>
 		</Compile>
 		<Compile Update="Properties\Resources.Designer.cs">
 			<DesignTime>True</DesignTime>
@@ -42,10 +25,11 @@
 			<DependentUpon>Resources.resx</DependentUpon>
 		</Compile>
 	</ItemGroup>
+
 	<ItemGroup>
 		<EmbeddedResource Update="Properties\GlobalMessages.resx">
-		  <Generator>PublicResXFileCodeGenerator</Generator>
-		  <LastGenOutput>GlobalMessages.Designer.cs</LastGenOutput>
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>GlobalMessages.Designer.cs</LastGenOutput>
 		</EmbeddedResource>
 		<EmbeddedResource Update="Properties\Resources.resx">
 			<Generator>ResXFileCodeGenerator</Generator>

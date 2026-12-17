@@ -1,66 +1,51 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
-		<DocumentationFile>bin\WallE.XML</DocumentationFile>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<Description>Wiki Abstraction Layer - handles all low-level communications with a wiki.</Description>
 		<RootNamespace>RobinHood70.WallE</RootNamespace>
-		<RestoreProjectStyle>PackageReference</RestoreProjectStyle>
-		<EnableNETAnalyzers>true</EnableNETAnalyzers>
-		<AnalysisLevel>latest</AnalysisLevel>
-		<AnalysisMode>AllEnabledByDefault</AnalysisMode>
-		<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
-		<CsWinRTAotOptimizerEnabled>false</CsWinRTAotOptimizerEnabled>
 	</PropertyGroup>
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-	  <DefineConstants>DEBUG;TRACE</DefineConstants>
-	</PropertyGroup>
+
 	<Import Project="..\GlobalInfo.csproj" />
+
 	<ItemGroup>
 		<Compile Remove="Clients\Async\**" />
 		<EmbeddedResource Remove="Clients\Async\**" />
 		<None Remove="Clients\Async\**" />
 	</ItemGroup>
+
 	<ItemGroup>
-		<CodeAnalysisDictionary Include="..\CustomDictionary.xml" Link="CustomDictionary.xml" />
 		<Content Include="Design Notes.txt" />
 	</ItemGroup>
+
 	<ItemGroup>
-	  <PackageReference Include="CommonCode" Version="1.0.0" />
-	  <PackageReference Include="Meziantou.Analyzer" Version="3.0.357">
-	    <PrivateAssets>all</PrivateAssets>
-	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-	  </PackageReference>
-	  <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
-	  <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
-	    <PrivateAssets>all</PrivateAssets>
-	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-	  </PackageReference>
-	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="CommonCode" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+		<PackageReference Include="Newtonsoft.Json" />
 	</ItemGroup>
+
 	<ItemGroup>
-	  <ProjectReference Include="..\WikiCommon\WikiCommon.csproj" />
+		<ProjectReference Include="..\WikiCommon\WikiCommon.csproj" />
 	</ItemGroup>
+
 	<ItemGroup>
 		<Compile Update="Properties\EveMessages.Designer.cs">
 			<DesignTime>True</DesignTime>
 			<AutoGen>True</AutoGen>
 			<DependentUpon>EveMessages.resx</DependentUpon>
 		</Compile>
-	</ItemGroup>
-	<ItemGroup>
-		<EmbeddedResource Update="Properties\EveMessages.resx">
-			<Generator>ResXFileCodeGenerator</Generator>
-			<LastGenOutput>EveMessages.Designer.cs</LastGenOutput>
-		</EmbeddedResource>
-	</ItemGroup>
-	<ItemGroup>
 		<Compile Update="Properties\Messages.Designer.cs">
 			<DesignTime>True</DesignTime>
 			<AutoGen>True</AutoGen>
 			<DependentUpon>Messages.resx</DependentUpon>
 		</Compile>
 	</ItemGroup>
+
 	<ItemGroup>
+		<EmbeddedResource Update="Properties\EveMessages.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>EveMessages.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
 		<EmbeddedResource Update="Properties\Messages.resx">
 			<Generator>ResXFileCodeGenerator</Generator>
 			<LastGenOutput>Messages.Designer.cs</LastGenOutput>

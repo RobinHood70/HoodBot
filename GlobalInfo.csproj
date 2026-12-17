@@ -3,13 +3,16 @@
 		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<Authors>Robert Morley</Authors>
-		<Copyright>Copyright © Robert Morley 2019</Copyright>
+		<Copyright>Copyright © Robert Morley 2026</Copyright>
 		<LangVersion>latest</LangVersion>
 		<NeutralLanguage>en-CA</NeutralLanguage>
 		<Nullable>enable</Nullable>
 		<Product>HoodBot</Product>
+		<AnalysisMode>All</AnalysisMode>
+		<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
 	</PropertyGroup>
 	<ItemGroup>
 		<AdditionalFiles Include="..\stylecop.json" Link="stylecop.json" />
+		<CodeAnalysisDictionary Include="..\CustomDictionary.xml" Link="CustomDictionary.xml" />
 	</ItemGroup>
 </Project>
