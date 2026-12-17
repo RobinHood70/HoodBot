@@ -16,9 +16,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CommonCode" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
 		<PackageReference Include="Newtonsoft.Json" />
+		<PackageReference Include="RobinHood70.CommonCode" />
 	</ItemGroup>
 
 	<ItemGroup>

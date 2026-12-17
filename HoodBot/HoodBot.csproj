@@ -20,7 +20,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CommonCode" />
 		<PackageReference Include="CommunityToolkit.Mvvm" />
 		<PackageReference Include="IPAddressRange" />
 		<PackageReference Include="Microsoft.Extensions.Configuration" />
@@ -28,6 +27,7 @@
 		<PackageReference Include="Microsoft.Extensions.Hosting" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Console" />
 		<PackageReference Include="MySql.Data" />
+		<PackageReference Include="RobinHood70.CommonCode" />
 		<PackageReference Include="Selenium.WebDriver" />
 	</ItemGroup>
 
@@ -35,6 +35,7 @@
 		<ProjectReference Include="..\HoodBotPlugins\HoodBotPlugins.csproj" />
 		<ProjectReference Include="..\Robby\Robby.csproj" />
 		<ProjectReference Include="..\WallE\WallE.csproj" />
+		<ProjectReference Include="..\WikiCommon\WikiCommon.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

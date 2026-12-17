@@ -17,7 +17,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CommonCode" />
+	  <PackageReference Include="RobinHood70.CommonCode" />
 	</ItemGroup>
 
 	<ItemGroup>

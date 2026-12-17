@@ -6,8 +6,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CommonCode" />
 		<PackageReference Include="Newtonsoft.Json" />
+		<PackageReference Include="RobinHood70.CommonCode" />
 	</ItemGroup>
 
 	<ItemGroup>

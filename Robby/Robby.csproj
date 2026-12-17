@@ -3,13 +3,13 @@
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<RootNamespace>RobinHood70.Robby</RootNamespace>
 	</PropertyGroup>
-
 	<ItemGroup>
-		<PackageReference Include="CommonCode" />
+	  <PackageReference Include="RobinHood70.CommonCode" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\WallE\WallE.csproj" />
+		<ProjectReference Include="..\WikiCommon\WikiCommon.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

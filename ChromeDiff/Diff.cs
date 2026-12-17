@@ -6,11 +6,11 @@ using System.Diagnostics;
 using System.IO;
 using System.Text.Encodings.Web;
 using System.Threading;
-using ChromeDiff.Properties;
 using Microsoft.Win32;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Support.UI;
+using RobinHood70.ChromeDiff.Properties;
 using RobinHood70.HoodBotPlugins;
 
 [Export(typeof(IPlugin))]

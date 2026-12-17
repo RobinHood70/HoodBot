@@ -6,7 +6,6 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CommonCode" />
 		<PackageReference Include="Newtonsoft.Json" />
 		<PackageReference Include="Selenium.Support" />
 		<PackageReference Include="Selenium.WebDriver" />
