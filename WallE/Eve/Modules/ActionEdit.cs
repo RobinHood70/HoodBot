@@ -1,6 +1,7 @@
 ﻿namespace RobinHood70.WallE.Eve.Modules;
 
 using System;
+using System.Security.Cryptography;
 using Newtonsoft.Json.Linq;
 using RobinHood70.CommonCode;
 using RobinHood70.WallE.Base;
@@ -33,7 +34,7 @@ internal sealed class ActionEdit(WikiAbstractionLayer wal) : ActionModule<EditIn
 			request.Type = RequestType.PostMultipart;
 		}
 
-		var md5Text = (input.Text ?? (input.PrependText + input.AppendText)).GetHash(HashType.Md5);
+		var md5Text = (input.Text ?? (input.PrependText + input.AppendText)).GetHash(HashAlgorithmName.MD5);
 		request
 			.AddIfNotNull("title", input.Title)
 			.AddIf("pageid", input.PageId, input.Title == null)

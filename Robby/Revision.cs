@@ -1,6 +1,7 @@
 ﻿namespace RobinHood70.Robby;
 
 using System;
+using System.Security.Cryptography;
 using RobinHood70.CommonCode;
 using RobinHood70.Robby.Properties;
 using RobinHood70.WallE.Base;
@@ -45,7 +46,7 @@ public class Revision
 			if (
 				mainSlot.Content is not null &&
 				!string.IsNullOrEmpty(mainSlot.Sha1) &&
-				!mainSlot.Content.GetHash(HashType.Sha1).OrdinalEquals(mainSlot.Sha1))
+				!mainSlot.Content.GetHash(HashAlgorithmName.SHA1).OrdinalEquals(mainSlot.Sha1))
 			{
 				throw new ChecksumException(Globals.CurrentCulture(Resources.RevisionSha1Failed, revisionItem.RevisionId));
 			}

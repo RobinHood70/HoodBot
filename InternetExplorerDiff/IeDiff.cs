@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using RobinHood70.CommonCode;
@@ -89,7 +90,7 @@ public class IeDiff : IDiffViewer
 			["wpTextbox1"] = diff.Text,
 			["wpMinoredit"] = diff.IsMinor ? "1" : null,
 			["wpSummary"] = diff.EditSummary,
-			["wpAutoSummary"] = string.Empty.GetHash(HashType.Md5),
+			["wpAutoSummary"] = string.Empty.GetHash(HashAlgorithmName.MD5),
 			["wpEditToken"] = diff.EditToken,
 			["wpStarttime"] = IndexDateTime(diff.StartTimestamp),
 			["wpEdittime"] = IndexDateTime(diff.LastRevisionTimestamp ?? diff.StartTimestamp ?? DateTime.Now),

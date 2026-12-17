@@ -7,6 +7,7 @@ using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
@@ -19,7 +20,7 @@ using RobinHood70.CommonCode;
 public partial class SimpleClient : IMediaWikiClient, IDisposable
 {
 	#region Constants
-	private const HashType CookieHashType = HashType.Md5;
+	private static readonly HashAlgorithmName CookieHashType = HashAlgorithmName.MD5;
 	#endregion
 
 	#region Static Fields

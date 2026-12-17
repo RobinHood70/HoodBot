@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Security.Cryptography;
 using RobinHood70.CommonCode;
 using RobinHood70.HoodBot.Uesp;
 using RobinHood70.Robby;
@@ -134,8 +135,8 @@ internal static class EsoSpace
 		// Assumes that FileInfo with Sha1 has been downloaded for page.
 		if (filePage.Exists)
 		{
-			var stream = File.OpenRead(localFileName);
-			var hashString = Globals.GetHash(stream, HashType.Sha1);
+			using var stream = File.OpenRead(localFileName);
+			var hashString = Globals.GetHash(stream, HashAlgorithmName.SHA1);
 			var fileInfo = (FilePageModule)filePage.Custom[FilePageModule.PropertyName];
 			foreach (var fileRevision in fileInfo.FileRevisions)
 			{
