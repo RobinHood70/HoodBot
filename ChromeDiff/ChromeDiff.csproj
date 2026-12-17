@@ -1,13 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
 		<Description>Automates Chrome for on-site diffs.</Description>
 		<RootNamespace>RobinHood70.ChromeDiff</RootNamespace>
 		<OutputPath>..\HoodBot\bin\$(Configuration)\Plugins\</OutputPath>
 	</PropertyGroup>
-
-	<Import Project="..\GlobalInfo.csproj" />
 
 	<ItemGroup>
 		<PackageReference Include="CommonCode" />

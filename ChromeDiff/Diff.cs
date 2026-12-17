@@ -5,6 +5,7 @@ using System.ComponentModel.Composition;
 using System.Diagnostics;
 using System.IO;
 using System.Text.Encodings.Web;
+using System.Threading;
 using ChromeDiff.Properties;
 using Microsoft.Win32;
 using OpenQA.Selenium;

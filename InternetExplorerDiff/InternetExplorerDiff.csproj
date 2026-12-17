@@ -1,12 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
 		<Description>Automates Internet Explorer for on-site diffs.</Description>
 		<RootNamespace>RobinHood70.InternetExplorerDiff</RootNamespace>
 		<OutputPath>..\HoodBot\bin\$(Configuration)\Plugins\</OutputPath>
 	</PropertyGroup>
-
-	<Import Project="..\GlobalInfo.csproj" />
 
 	<ItemGroup>
 		<COMReference Include="SHDocVw.dll">

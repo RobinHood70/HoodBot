@@ -10,9 +10,10 @@
 		<Product>HoodBot</Product>
 		<AnalysisMode>All</AnalysisMode>
 		<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+		<TargetFramework>net10.0</TargetFramework>
 	</PropertyGroup>
 	<ItemGroup>
-		<AdditionalFiles Include="..\stylecop.json" Link="stylecop.json" />
-		<CodeAnalysisDictionary Include="..\CustomDictionary.xml" Link="CustomDictionary.xml" />
+		<AdditionalFiles Include="$(MSBuildThisFileDirectory)stylecop.json" Link="stylecop.json" />
+		<CodeAnalysisDictionary Include="$(MSBuildThisFileDirectory)CustomDictionary.xml" Link="CustomDictionary.xml" />
 	</ItemGroup>
 </Project>
