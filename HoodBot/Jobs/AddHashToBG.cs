@@ -8,7 +8,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Add hash to BG", "Maintenance")]
-public class AddHashToBG(JobManager jobManager) : ParsedPageJob(jobManager)
+internal class AddHashToBG(JobManager jobManager) : ParsedPageJob(jobManager)
 {
 	#region Protected Override Methods
 	protected override string GetEditSummary(Page page) => "Add hash to BG value";

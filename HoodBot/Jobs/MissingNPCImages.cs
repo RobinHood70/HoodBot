@@ -8,7 +8,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Missing NPC Images", "Maintenance")]
-public class MissingNPCImages(JobManager jobManager) : TemplateJob(jobManager)
+internal class MissingNPCImages(JobManager jobManager) : TemplateJob(jobManager)
 {
 	#region Fields
 	private readonly TitleCollection allFiles = new(jobManager.Site);

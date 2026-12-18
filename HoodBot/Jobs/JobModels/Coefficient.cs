@@ -6,7 +6,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 using RobinHood70.CommonCode;
 
-public enum CoefficientTypes : sbyte
+internal enum CoefficientTypes : sbyte
 {
 	HealthOld = -2,
 	Invalid = -1,
@@ -55,7 +55,7 @@ public enum CoefficientTypes : sbyte
 	HealthOrMagickaCapped = -82,
 }
 
-public enum RawTypes : sbyte
+internal enum RawTypes : sbyte
 {
 	None = 0,
 	Name = 3,

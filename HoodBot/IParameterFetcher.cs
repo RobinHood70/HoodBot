@@ -1,6 +1,6 @@
 ﻿namespace RobinHood70.HoodBot;
 
-public interface IParameterFetcher
+internal interface IParameterFetcher
 {
 	void ClearParameters();
 

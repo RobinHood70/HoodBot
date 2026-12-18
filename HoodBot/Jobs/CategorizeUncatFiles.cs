@@ -8,7 +8,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Categorize Uncategorized Files", "Maintenance")]
-public class CategorizeUncatFiles(JobManager jobManager) : ParsedPageJob(jobManager)
+internal class CategorizeUncatFiles(JobManager jobManager) : ParsedPageJob(jobManager)
 {
 	#region Static Fields
 	private static readonly char[] Dash = ['-'];

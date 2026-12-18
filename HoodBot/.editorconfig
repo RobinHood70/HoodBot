@@ -3,8 +3,31 @@
 # Code files
 [*.{cs,vb}]
 
-# MA0076: Do not use implicit culture-sensitive ToString in interpolated strings
-dotnet_diagnostic.MA0076.severity = none
-
 # MA0182: Internal type is apparently never used. If so, remove it from the assembly.
 dotnet_diagnostic.MA0182.severity = none
+
+# --- Roslyn Localization & Globalization Rules ---
+dotnet_diagnostic.CA1303.severity = none # Do not pass literals as localized parameters
+#dotnet_diagnostic.CA1304.severity = none # Specify CultureInfo
+dotnet_diagnostic.CA1305.severity = none # Specify IFormatProvider
+#dotnet_diagnostic.CA1307.severity = none # Specify StringComparison for clarity
+#dotnet_diagnostic.CA1308.severity = none # Normalize strings to uppercase
+#dotnet_diagnostic.CA1309.severity = none # Use ordinal StringComparison
+#dotnet_diagnostic.CA1310.severity = none # Specify StringComparison for correctness
+#dotnet_diagnostic.CA1311.severity = none # Specify a culture or use an invariant version
+
+# --- Meziantou.Analyzer Globalization & String Comparison Rules ---
+#dotnet_diagnostic.MA0001.severity = none # StringComparison is missing
+#dotnet_diagnostic.MA0002.severity = none # IEqualityComparer<string> or IComparer<string> is missing
+#dotnet_diagnostic.MA0006.severity = none # Use String.Equals instead of equality operator
+dotnet_diagnostic.MA0011.severity = suggestion # IFormatProvider is missing
+#dotnet_diagnostic.MA0020.severity = none # Use StringComparer.GetHashCode instead of string.GetHashCode
+#dotnet_diagnostic.MA0021.severity = none # Use StringComparer.Compare instead of string.Compare
+#dotnet_diagnostic.MA0074.severity = none # Avoid implicit culture-sensitive methods
+#dotnet_diagnostic.MA0075.severity = none # Do not use implicit culture-sensitive ToString
+#dotnet_diagnostic.MA0076.severity = none # Do not use implicit culture-sensitive ToString in interpolated strings
+#dotnet_diagnostic.MA0127.severity = none # Use String.Equals instead of is pattern
+
+[Jobs/**/*.cs]
+# CA1812: Avoid uninstantiated internal classes
+dotnet_diagnostic.CA1812.severity = none

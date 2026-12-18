@@ -1,6 +1,6 @@
 ﻿namespace RobinHood70.HoodBot.Jobs.JobModels;
 
-public sealed class GameInfo(string baseFolder, string modFolder, string modTemplateName, string modTemplate)
+internal sealed class GameInfo(string baseFolder, string modFolder, string modTemplateName, string modTemplate)
 {
 	#region Constructors
 	public GameInfo(string baseFolder, string modFolder, string modTemplateName)

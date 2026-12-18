@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 
 // Taken from https://www.wpftutorial.net/PasswordBox.html
-public static class PasswordHelper
+internal static class PasswordHelper
 {
 	#region Public Fields
 	public static readonly DependencyProperty AttachProperty =

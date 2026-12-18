@@ -4,7 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using RobinHood70.CommonCode;
 
-public sealed class TreeViewGroupedComparer : IComparer<TreeNode>, IComparer
+internal sealed class TreeViewGroupedComparer : IComparer<TreeNode>, IComparer
 {
 	#region Constructors
 	private TreeViewGroupedComparer()

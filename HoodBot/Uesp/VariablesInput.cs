@@ -3,7 +3,7 @@
 using System.Collections.Generic;
 using RobinHood70.WallE.Base;
 
-public class VariablesInput : IPropertyInput, ILimitableInput, IGeneratorInput
+internal class VariablesInput : IPropertyInput, ILimitableInput, IGeneratorInput
 {
 	#region Public Properties
 	public int Limit { get; set; }

@@ -8,7 +8,7 @@ using RobinHood70.WallE.Base;
 using RobinHood70.WallE.Eve;
 using RobinHood70.WikiCommon;
 
-public class UespSite : Site
+internal class UespSite : Site
 {
 	#region Constructors
 	public UespSite(IWikiAbstractionLayer abstractionLayer)

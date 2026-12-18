@@ -7,7 +7,7 @@ using RobinHood70.WallE.Base;
 
 #region Public Enumerations
 [Flags]
-public enum GlobalBlocksProperties
+internal enum GlobalBlocksProperties
 { // (id|address|by|timestamp|expiry|reason|range)
 	None = 0,
 	Id = 1,
@@ -22,7 +22,7 @@ public enum GlobalBlocksProperties
 }
 #endregion
 
-public sealed record GlobalBlocksInput(IEnumerable<string>? Addresses, DateTime? End, IEnumerable<long>? Ids, IPAddress? IP, GlobalBlocksProperties Properties, bool SortAscending, DateTime? Start) : ILimitableInput
+internal sealed record GlobalBlocksInput(IEnumerable<string>? Addresses, DateTime? End, IEnumerable<long>? Ids, IPAddress? IP, GlobalBlocksProperties Properties, bool SortAscending, DateTime? Start) : ILimitableInput
 {
 	#region Constructors
 	public GlobalBlocksInput()

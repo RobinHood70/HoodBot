@@ -2,7 +2,7 @@
 
 using System;
 
-public sealed class EsoSkillInputValues(int defaultArmor, int defaultDamage, int defaultHealth, int defaultLevel, int defaultMagStam)
+internal sealed class EsoSkillInputValues(int defaultArmor, int defaultDamage, int defaultHealth, int defaultLevel, int defaultMagStam)
 {
 	#region Static Properties
 	public static EsoSkillInputValues SkillBrowserDefault { get; } = new EsoSkillInputValues(11000, 2000, 20000, 66, 20000);

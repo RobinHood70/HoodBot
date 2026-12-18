@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using RobinHood70.HoodBot.Models;
 
 // Parts of this class taken from https://www.codeproject.com/Articles/28306/Working-with-Checkboxes-in-the-WPF-TreeView
-public sealed class JobNode(TreeNode? parent, JobInfo jobInfo) : TreeNode(parent, jobInfo.Name)
+internal sealed class JobNode(TreeNode? parent, JobInfo jobInfo) : TreeNode(parent, jobInfo.Name)
 {
 	#region Public Properties
 	public JobInfo JobInfo { get; } = jobInfo;

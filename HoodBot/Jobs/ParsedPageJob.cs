@@ -6,7 +6,7 @@ using RobinHood70.Robby;
 using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon.Parser;
 
-public abstract class ParsedPageJob(JobManager jobManager) : EditJob(jobManager)
+internal abstract class ParsedPageJob(JobManager jobManager) : EditJob(jobManager)
 {
 	#region Protected Abstract Methods
 	protected abstract void ParseText(SiteParser parser);

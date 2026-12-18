@@ -7,7 +7,7 @@ using RobinHood70.WallE.Eve.Modules;
 using RobinHood70.WikiCommon.RequestBuilder;
 using static RobinHood70.WallE.Eve.ParsingExtensions;
 
-public sealed class ListGlobalBlocks(WikiAbstractionLayer wal, GlobalBlocksInput input) : ListModule<GlobalBlocksInput, GlobalBlocksResult>(wal, input)
+internal sealed class ListGlobalBlocks(WikiAbstractionLayer wal, GlobalBlocksInput input) : ListModule<GlobalBlocksInput, GlobalBlocksResult>(wal, input)
 {
 	#region Public Override Properties
 	public override int MinimumVersion => 113;

@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 using RobinHood70.CommonCode;
 
 [StructLayout(LayoutKind.Auto)]
-public readonly partial struct EsoVersion : IComparable<EsoVersion>, IEquatable<EsoVersion>
+internal readonly partial struct EsoVersion : IComparable<EsoVersion>, IEquatable<EsoVersion>
 {
 	#region Public Constructors
 	public EsoVersion()

@@ -83,7 +83,7 @@ public sealed class JobInfo : IEquatable<JobInfo>
 	#region Public Methods
 	public bool Equals(JobInfo? other) => other != null && this.Constructor == other.Constructor;
 
-	public WikiJob Instantiate(JobManager jobManager)
+	internal WikiJob Instantiate(JobManager jobManager)
 	{
 		ArgumentNullException.ThrowIfNull(jobManager);
 		List<object?> objectList = [jobManager];

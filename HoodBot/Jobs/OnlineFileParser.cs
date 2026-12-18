@@ -13,7 +13,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Convert to Online File", "ESO")]
-public class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
+internal class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 {
 	#region Private Constants
 	private const string AchievementsQuery = "SELECT name FROM achievements WHERE icon != '/esoui/art/icons/icon_missing.dds'";

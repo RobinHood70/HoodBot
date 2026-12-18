@@ -5,7 +5,7 @@ using RobinHood70.CommonCode;
 using RobinHood70.Robby;
 using RobinHood70.Robby.Design;
 
-public sealed class UespNamespace : IEquatable<UespNamespace>
+internal sealed class UespNamespace : IEquatable<UespNamespace>
 {
 	#region Constructors
 	internal UespNamespace(Site site, NsinfoItem ns)

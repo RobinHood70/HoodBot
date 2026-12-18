@@ -9,7 +9,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Fix originalfile names", "ESO")]
-public class FixOriginalFiles(JobManager jobManager) : TemplateJob(jobManager)
+internal class FixOriginalFiles(JobManager jobManager) : TemplateJob(jobManager)
 {
 	// Note: this class is relatively slow, since it loads all pages with {{Online File}}. It could be made faster by only loading the originalfile variable and validating that, then loading only the pages that need fixed. This would, however, add a fair bit of complexity. Since this isn't likely to be a frequently run job, I've opted for simplicity for now.
 	#region Fields

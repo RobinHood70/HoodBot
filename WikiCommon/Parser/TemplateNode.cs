@@ -89,7 +89,7 @@ public class TemplateNode : ITitleNode, IWikiNode
 		ParameterNode retval;
 		if (name is not null && this.Find(name) is not null)
 		{
-			throw new InvalidOperationException(Globals.CurrentCulture(Properties.Resources.ParameterExists, name));
+			throw new InvalidOperationException(Globals.CurrentCulture(Resources.ParameterExists, name));
 		}
 
 		value = ParameterNode.TrimValue(value, paramFormat);

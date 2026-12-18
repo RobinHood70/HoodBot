@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using RobinHood70.CommonCode;
 
 #region Public Enumerations
-public enum FurnishingType
+internal enum FurnishingType
 {
 	None = -1,
 	TraditionalFurnishings,
@@ -15,7 +15,7 @@ public enum FurnishingType
 }
 #endregion
 
-public sealed class Furnishing(long id, string? behavior, string? bindType, string? description, string furnishingCategory, string furnishingSubcategory, FurnishingType furnishingLimitType, IReadOnlyList<string> materials, string name, string? nickName, string pageName, string? quality, string? resultItemLink, string? size, IReadOnlyList<string> skills)
+internal sealed class Furnishing(long id, string? behavior, string? bindType, string? description, string furnishingCategory, string furnishingSubcategory, FurnishingType furnishingLimitType, IReadOnlyList<string> materials, string name, string? nickName, string pageName, string? quality, string? resultItemLink, string? size, IReadOnlyList<string> skills)
 {
 	#region Static Fields
 	private static readonly Dictionary<string, FurnishingType> FurnishingTypeSynonyms = new(StringComparer.OrdinalIgnoreCase)

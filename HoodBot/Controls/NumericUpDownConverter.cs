@@ -4,7 +4,7 @@ using System;
 using System.Globalization;
 using System.Windows.Data;
 
-public sealed class NumericUpDownConverter : IValueConverter
+internal sealed class NumericUpDownConverter : IValueConverter
 {
 	public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => (double)value / 1.5;
 

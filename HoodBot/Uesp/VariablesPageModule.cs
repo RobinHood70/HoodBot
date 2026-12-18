@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 
-public class VariablesPageModule
+internal class VariablesPageModule
 {
 	#region Public Constants
 	public const string PropertyName = PropVariables.ModuleName;

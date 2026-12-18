@@ -68,7 +68,7 @@ internal sealed class SFArmor : CreateOrUpdateJob<List<SFItem>>
 		var sb = new StringBuilder();
 		foreach (var armor in item)
 		{
-			BuildTemplate(sb, armor);
+			this.BuildTemplate(sb, armor);
 		}
 
 		var firstType = item[0].Type;
@@ -110,7 +110,7 @@ internal sealed class SFArmor : CreateOrUpdateJob<List<SFItem>>
 			else
 			{
 				var sb = new StringBuilder();
-				BuildTemplate(sb, sfItem);
+				this.BuildTemplate(sb, sfItem);
 				var newNodes = parser.Parse(sb.ToString());
 				parser.InsertRange(insertPos, newNodes);
 				insertPos += newNodes.Count;
@@ -120,15 +120,15 @@ internal sealed class SFArmor : CreateOrUpdateJob<List<SFItem>>
 	#endregion
 
 	#region Private Static Methods
-	private static void BuildTemplate(StringBuilder sb, SFItem armor) => sb
+	private void BuildTemplate(StringBuilder sb, SFItem armor) => sb
 		.Append("{{Item Summary\n")
 		.Append($"|objectid={armor.FormId}\n")
 		.Append($"|editorid={armor.EditorId}\n")
 		.Append($"|type={armor.Type}\n")
 		.Append("|image=\n")
 		.Append("|imgdesc=\n")
-		.Append($"|weight={armor.Weight.ToStringInvariant()}\n")
-		.Append($"|value={armor.Value.ToStringInvariant()}\n")
+		.Append(this.Site.Culture, $"|weight={armor.Weight}\n")
+		.Append(this.Site.Culture, $"|value={armor.Value}\n")
 		.Append("|physical={{Huh}}\n")
 		.Append("|energy={{Huh}}\n")
 		.Append("|electromagnetic={{Huh}}\n")

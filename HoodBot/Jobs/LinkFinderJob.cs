@@ -10,7 +10,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
-public abstract class LinkFinderJob : ParsedPageJob
+internal abstract class LinkFinderJob : ParsedPageJob
 {
 	#region Fields
 	private readonly SortedDictionary<Title, PageLinkList> results = [];

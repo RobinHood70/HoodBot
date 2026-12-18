@@ -11,7 +11,7 @@ using RobinHood70.HoodBot.Models;
 using RobinHood70.HoodBot.Views;
 using static RobinHood70.HoodBot.Properties.Resources;
 
-public class MainWindowParameterFetcher : IParameterFetcher
+internal class MainWindowParameterFetcher : IParameterFetcher
 {
 	#region Fields
 	private readonly JobInfo job;

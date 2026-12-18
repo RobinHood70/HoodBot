@@ -11,7 +11,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Health Replacer", "ESO")]
-public class EsoHealthReplacer(JobManager jobManager) : ParsedPageJob(jobManager)
+internal class EsoHealthReplacer(JobManager jobManager) : ParsedPageJob(jobManager)
 {
 	#region Static Fields
 	private static readonly Dictionary<string, string> EsoHealthReplacements = new(StringComparer.InvariantCultureIgnoreCase)

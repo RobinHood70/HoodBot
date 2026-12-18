@@ -16,7 +16,7 @@ using RobinHood70.WikiCommon.Parser;
 
 #region Public Enumerations
 [Flags]
-public enum FollowUpActions
+internal enum FollowUpActions
 {
 	None = 0,
 	CheckLinksRemaining = 1,
@@ -36,7 +36,7 @@ public enum FollowUpActions
 	Default = CheckLinksRemaining | EmitReport | FixLinks | RetainDirectLinkText | UpdateSameNamedText,
 }
 
-public enum MoveAction
+internal enum MoveAction
 {
 	None,
 	MoveSafely,
@@ -44,7 +44,7 @@ public enum MoveAction
 }
 
 [Flags]
-public enum MoveOptions
+internal enum MoveOptions
 {
 	None = 0,
 	MoveSubPages = 1 << 1,
@@ -56,7 +56,7 @@ public enum MoveOptions
 
 /// <summary>Underlying job to move pages.</summary>
 /// <seealso cref="EditJob" />
-public abstract class MovePagesJob : EditJob
+internal abstract class MovePagesJob : EditJob
 {
 	#region Fields
 	private readonly SortedDictionary<Title, DetailedActions> actions = new(TitleComparer.Instance);

@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 
 // CONSIDER: For now, class is strictly OrdinalIgnoreCase, but could be expanded if needed.
-public sealed class PairedStringComparer : IComparer<KeyValuePair<string, string>>
+internal sealed class PairedStringComparer : IComparer<KeyValuePair<string, string>>
 {
 	#region Fields
 	private static readonly Lazy<PairedStringComparer> LazyInstance = new(() => new PairedStringComparer());

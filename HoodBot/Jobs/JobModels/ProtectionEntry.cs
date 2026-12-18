@@ -3,7 +3,7 @@
 using System;
 using RobinHood70.WallE.Base;
 
-public sealed class ProtectionEntry
+internal sealed class ProtectionEntry
 {
 	public ProtectionEntry(ProtectionsItem item)
 	{

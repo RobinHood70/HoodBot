@@ -21,7 +21,7 @@ using RobinHood70.WallE.Base;
 using RobinHood70.WallE.Clients;
 using RobinHood70.WallE.Eve;
 
-public class JobManager : IDisposable
+internal class JobManager : IDisposable
 {
 	#region Fields
 	private bool disposedValue;

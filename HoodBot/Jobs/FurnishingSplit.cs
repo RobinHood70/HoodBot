@@ -11,7 +11,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon;
 
 [method: JobInfo("Furnishing Split")]
-public class FurnishingSplit(JobManager jobManager) : ParsedPageJob(jobManager)
+internal class FurnishingSplit(JobManager jobManager) : ParsedPageJob(jobManager)
 {
 	#region Constants
 	private const string FurnishingPrefix = "ON-item-furnishing-";

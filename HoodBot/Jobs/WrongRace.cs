@@ -8,7 +8,6 @@ using RobinHood70.Robby;
 using RobinHood70.Robby.Design;
 using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon;
-using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Wrong Race")]
 internal sealed class WrongRace(JobManager jobManager) : WikiJob(jobManager, JobType.ReadOnly)

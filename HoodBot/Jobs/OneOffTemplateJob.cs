@@ -1,13 +1,12 @@
 ﻿namespace RobinHood70.HoodBot.Jobs;
 
-using System.Collections.Generic;
 using RobinHood70.CommonCode;
 using RobinHood70.Robby;
 using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("One-Off Template Job")]
-public class OneOffTemplateJob(JobManager jobManager) : TemplateJob(jobManager)
+internal class OneOffTemplateJob(JobManager jobManager) : TemplateJob(jobManager)
 {
 	#region Public Override Properties
 	public override string LogDetails => "Update " + this.TemplateName;

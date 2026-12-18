@@ -6,7 +6,7 @@ using RobinHood70.Robby;
 using RobinHood70.Robby.Design;
 
 [Obsolete("Appears to be unused")]
-public class JsonTitleConverter(Site site) : JsonConverter<Title>
+internal class JsonTitleConverter(Site site) : JsonConverter<Title>
 {
 	#region Public Override Methods
 	public override Title ReadJson(JsonReader reader, Type objectType, Title? existingValue, bool hasExistingValue, JsonSerializer serializer)

@@ -6,9 +6,8 @@ using RobinHood70.CommonCode;
 using RobinHood70.HoodBot.Uesp;
 using RobinHood70.Robby;
 using RobinHood70.Robby.Parser;
-using RobinHood70.WikiCommon.Parser;
 
-[method: JobInfo("Check Article Headers", "Maintenance|")]
+[method: JobInfo("Check Article Headers", "", "Maintenance")]
 internal sealed class CheckArticleHeaders(JobManager jobManager) : WikiJob(jobManager, JobType.ReadOnly)
 {
 	#region Static Fields

@@ -10,7 +10,7 @@ using RobinHood70.Robby;
 using RobinHood70.Robby.Design;
 
 #region Public Enumerations
-public enum JobType
+internal enum JobType
 {
 	ReadOnly,
 	UnloggedWrite,
@@ -18,7 +18,7 @@ public enum JobType
 }
 #endregion
 
-public abstract class WikiJob : IMessageSource
+internal abstract class WikiJob : IMessageSource
 {
 	#region Fields
 	private readonly string logName;

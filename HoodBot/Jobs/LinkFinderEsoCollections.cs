@@ -4,7 +4,7 @@ using RobinHood70.HoodBot.Uesp;
 using RobinHood70.Robby;
 
 [method: JobInfo("Collections Link Finder", "ESO")]
-public class LinkFinderEsoCollections(JobManager jobManager) : LinkFinderJob(jobManager, true)
+internal class LinkFinderEsoCollections(JobManager jobManager) : LinkFinderJob(jobManager, true)
 {
 	#region Protected Override Methods
 	protected override void LoadPages()

@@ -4,7 +4,7 @@ using System;
 using static System.Environment;
 
 [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false, Inherited = true)]
-public sealed class JobParameterFileAttribute : JobParameterAttribute
+internal sealed class JobParameterFileAttribute : JobParameterAttribute
 {
 	/// <summary>Gets or sets a value indicating whether to ignore the value in InitialFolder in favour of whatever folder the application specifies (or none).</summary>
 	/// <value><see langword="true"/> if the application should specify the initial folder; otherwise, <see langword="false"/>.</value>

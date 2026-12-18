@@ -5,6 +5,7 @@ using System.IO;
 using System.Net;
 using RobinHood70.Robby;
 using RobinHood70.WallE.Clients;
+using RobinHood70.WallE.Design;
 using RobinHood70.WallE.Eve;
 
 [method: JobInfo("Interwiki Versions", "External")]
@@ -72,9 +73,21 @@ internal sealed class InterwikiVersions(JobManager jobManager) : WikiJob(jobMana
 		{
 			return $"May be a wiki, but if so, API is blocked";
 		}
-		catch (Exception e)
+		catch (System.Net.Http.HttpRequestException e)
 		{
-			return $"Unknown error querying {capabilities.SiteName}: {e.Message}";
+			return $"Http error querying {capabilities.SiteName}: {e.Message}";
+		}
+		catch (WikiException e)
+		{
+			return $"WikiException querying {capabilities.SiteName}: {e.Message}";
+		}
+		catch (InvalidOperationException e)
+		{
+			return $"Invalid operation querying {capabilities.SiteName}: {e.Message}";
+		}
+		catch (UriFormatException e)
+		{
+			return $"URI format error querying {capabilities.SiteName}: {e.Message} {uri}";
 		}
 	}
 	#endregion

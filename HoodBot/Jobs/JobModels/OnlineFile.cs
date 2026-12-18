@@ -7,7 +7,7 @@ using RobinHood70.Robby;
 using RobinHood70.WikiCommon.Parser;
 
 // Saved here for now as likely to be of use in various classes in the future.
-public sealed class OnlineFile
+internal sealed class OnlineFile
 {
 	#region Public Properties
 	public DateTime? CreationTime { get; private set; }

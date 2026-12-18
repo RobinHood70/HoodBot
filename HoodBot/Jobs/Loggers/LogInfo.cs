@@ -4,7 +4,7 @@
 /// <remarks>Initializes a new instance of the <see cref="LogInfo"/> class.</remarks>
 /// <param name="title">The title for the log entry.</param>
 /// <param name="details">The details for the log entry (typically, job parameters or notes).</param>
-public class LogInfo(string title, string details)
+internal class LogInfo(string title, string details)
 {
 	#region Public Properties
 

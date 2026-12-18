@@ -1,6 +1,6 @@
 ﻿namespace RobinHood70.HoodBot.Jobs.JobModels;
 
-public class Synergy(string skill, string text, string synergyLink)
+internal class Synergy(string skill, string text, string synergyLink)
 {
 	#region Public Properties
 	public string Skill { get; } = skill;

@@ -8,7 +8,7 @@ using RobinHood70.Robby;
 using RobinHood70.Robby.Design;
 using RobinHood70.Robby.Parser;
 
-public abstract class CreateOrUpdateJob<T>(JobManager jobManager) : EditJob(jobManager)
+internal abstract class CreateOrUpdateJob<T>(JobManager jobManager) : EditJob(jobManager)
 	where T : notnull
 {
 	#region Fields

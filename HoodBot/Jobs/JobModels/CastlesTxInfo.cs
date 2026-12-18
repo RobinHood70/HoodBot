@@ -131,7 +131,7 @@ internal sealed class CastlesTxInfo
 	#endregion
 
 	#region public Enumerations
-	public enum Capitalization
+	internal enum Capitalization
 	{
 		None,
 		FirstWord,

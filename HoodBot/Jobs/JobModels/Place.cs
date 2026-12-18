@@ -7,7 +7,7 @@ using RobinHood70.HoodBot.Uesp;
 using RobinHood70.Robby;
 
 #region Public Enumerations
-public enum PlaceType
+internal enum PlaceType
 {
 	Unknown,
 	City,

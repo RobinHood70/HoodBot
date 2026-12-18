@@ -15,7 +15,7 @@ using RobinHood70.Robby;
 using RobinHood70.Robby.Design;
 using RobinHood70.WikiCommon;
 
-public class EsoQuests : EditJob
+internal class EsoQuests : EditJob
 {
 	#region Constants
 	private const string QuestQuery =

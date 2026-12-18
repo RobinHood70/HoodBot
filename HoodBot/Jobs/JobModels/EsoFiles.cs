@@ -18,7 +18,7 @@ using RobinHood70.Robby.Design;
 using RobinHood70.WikiCommon;
 
 #region Public Enumerations
-public enum EsoFileTypes
+internal enum EsoFileTypes
 {
 	Books,
 	Collectibles,
@@ -38,7 +38,7 @@ public enum EsoFileTypes
 }
 #endregion
 
-public static class EsoFiles
+internal static class EsoFiles
 {
 	#region Private Constants
 	private const string FileVersionsName = "FileVersions.csv";

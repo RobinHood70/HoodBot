@@ -5,7 +5,7 @@ using RobinHood70.Robby;
 
 /// <summary>Implements the <see cref="ResultHandler" /> class and saves results to a new section of a user's talk page.</summary>
 /// <seealso cref="ResultHandler" />
-public class UserTalkResultHandler : ResultHandler
+internal class UserTalkResultHandler : ResultHandler
 {
 	#region Fields
 	private readonly string botTalkSummary;

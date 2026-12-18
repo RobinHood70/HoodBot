@@ -1,6 +1,6 @@
 ﻿namespace RobinHood70.HoodBot.Uesp;
 
-public static class UespNamespaces
+internal static class UespNamespaces
 {
 	#region Public Constants
 	public const int Media = -2;

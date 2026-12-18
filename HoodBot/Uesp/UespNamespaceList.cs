@@ -9,7 +9,7 @@ using RobinHood70.Robby;
 using RobinHood70.WallE.Eve;
 
 // TODO: Expand to add all namespaces and allow all namespace names (including aliases) as a lookup value.
-public class UespNamespaceList : IReadOnlyDictionary<string, UespNamespace>
+internal class UespNamespaceList : IReadOnlyDictionary<string, UespNamespace>
 {
 	#region Fields
 	private readonly Dictionary<int, List<UespNamespace>> byNs = [];

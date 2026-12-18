@@ -6,7 +6,7 @@ using RobinHood70.Robby;
 using RobinHood70.Robby.Design;
 using RobinHood70.WikiCommon.Parser;
 
-public static class UespFunctions
+internal static class UespFunctions
 {
 	#region Fields
 	private static readonly Dictionary<string, string> IconAbbreviations = new(StringComparer.Ordinal)

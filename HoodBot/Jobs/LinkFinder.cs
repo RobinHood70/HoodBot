@@ -3,7 +3,7 @@
 using System;
 using RobinHood70.Robby.Design;
 
-public class LinkFinder : LinkFinderJob
+internal class LinkFinder : LinkFinderJob
 {
 	#region Constructors
 	[JobInfo("Link Finder")]

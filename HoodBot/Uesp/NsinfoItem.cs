@@ -1,6 +1,6 @@
 ﻿namespace RobinHood70.HoodBot.Uesp;
 
-public sealed class NsinfoItem(string baseName, string category, string full, string icon, string iconUrl, string id, bool isGamespace, bool isModspace, bool isPseudospace, string mainPage, string modName, string modParent, string name, int nsId, string pageName, string parent, string trail)
+internal sealed class NsinfoItem(string baseName, string category, string full, string icon, string iconUrl, string id, bool isGamespace, bool isModspace, bool isPseudospace, string mainPage, string modName, string modParent, string name, int nsId, string pageName, string parent, string trail)
 {
 	#region Public Properties
 	public string Base { get; } = baseName;

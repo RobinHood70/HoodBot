@@ -4,7 +4,7 @@ using System;
 using RobinHood70.CommonCode;
 
 [Flags]
-public enum ReplacementActions
+internal enum ReplacementActions
 {
 	None = 0,
 	Move = 1,
@@ -14,7 +14,7 @@ public enum ReplacementActions
 	NeedsEdited = Edit | Propose
 }
 
-public sealed class DetailedActions(ReplacementActions actions, string? reason)
+internal sealed class DetailedActions(ReplacementActions actions, string? reason)
 {
 	#region Public Properties
 	public ReplacementActions Actions { get; private set; } = actions;

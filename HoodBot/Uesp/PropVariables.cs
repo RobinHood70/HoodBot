@@ -8,7 +8,7 @@ using RobinHood70.WallE.Eve.Modules;
 using RobinHood70.WikiCommon.RequestBuilder;
 using static RobinHood70.WallE.Eve.ParsingExtensions;
 
-public class PropVariables(WikiAbstractionLayer wal, VariablesInput input, IPageSetGenerator? pageSetGenerator) : PropListModule<VariablesInput, VariablesResult, VariableItem>(wal, input, pageSetGenerator), IGeneratorModule
+internal class PropVariables(WikiAbstractionLayer wal, VariablesInput input, IPageSetGenerator? pageSetGenerator) : PropListModule<VariablesInput, VariablesResult, VariableItem>(wal, input, pageSetGenerator), IGeneratorModule
 {
 	#region Public Constants
 	public const string ModuleName = "metavars";

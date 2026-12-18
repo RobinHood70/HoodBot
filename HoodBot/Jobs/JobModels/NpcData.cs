@@ -7,7 +7,7 @@ using RobinHood70.CommonCode;
 using RobinHood70.Robby;
 
 #region Public Enumerations
-public enum Gender
+internal enum Gender
 {
 	None = -1,
 	NotApplicable = 0,
@@ -15,7 +15,7 @@ public enum Gender
 	Male = 2
 }
 
-public enum PickpocketDifficulty
+internal enum PickpocketDifficulty
 {
 	NotApplicable = -1,
 	Unknown,

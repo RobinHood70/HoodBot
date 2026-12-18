@@ -2,37 +2,13 @@
 
 using System;
 using System.Collections.Generic;
-using RobinHood70.CommonCode;
 
 [AttributeUsage(AttributeTargets.Constructor)]
-public sealed class JobInfoAttribute : Attribute
+internal sealed class JobInfoAttribute(string name, params string[] groups) : Attribute
 {
-	#region Constructors
-	public JobInfoAttribute(string name)
-		: this(name, null)
-	{
-	}
-
-	public JobInfoAttribute(string name, string? groupsText)
-	{
-		this.Name = name;
-		List<string> groups = [];
-		if (!string.IsNullOrWhiteSpace(groupsText))
-		{
-			var groupSplit = groupsText.Split(TextArrays.Pipe);
-			foreach (var group in groupSplit)
-			{
-				groups.Add(group.Trim());
-			}
-		}
-
-		this.Groups = groups;
-	}
-	#endregion
-
 	#region Public Properties
-	public IReadOnlyList<string> Groups { get; }
+	public IReadOnlyList<string> Groups { get; } = groups;
 
-	public string Name { get; }
+	public string Name { get; } = name;
 	#endregion
 }

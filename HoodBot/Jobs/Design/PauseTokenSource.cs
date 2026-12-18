@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 
 // Taken from: https://blogs.msdn.microsoft.com/pfxteam/2013/01/13/cooperatively-pausing-async-methods/
-public class PauseTokenSource
+internal class PauseTokenSource
 {
 	internal static readonly Task CompletedTask = Task.FromResult(true);
 	private volatile TaskCompletionSource<bool>? paused;

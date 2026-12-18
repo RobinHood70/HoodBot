@@ -9,7 +9,7 @@ using RobinHood70.Robby.Design;
 using RobinHood70.WallE.Base;
 using RobinHood70.WallE.Design;
 
-public abstract class EditJob(JobManager jobManager) : WikiJob(jobManager, JobType.Write)
+internal abstract class EditJob(JobManager jobManager) : WikiJob(jobManager, JobType.Write)
 {
 	#region Protected Properties
 	protected Tristate CreateOnly { get; set; } = Tristate.Unknown;

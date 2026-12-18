@@ -8,7 +8,7 @@ using RobinHood70.HoodBot.Properties;
 
 /// <summary>Interface for objects which handle job results.</summary>
 /// <remarks>Initializes a new instance of the <see cref="ResultHandler"/> class.</remarks>
-public abstract class ResultHandler
+internal abstract class ResultHandler
 {
 	#region Fields
 	#endregion

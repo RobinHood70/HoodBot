@@ -4,7 +4,7 @@ using System.Globalization;
 using RobinHood70.CommonCode;
 using RobinHood70.HoodBot.Uesp;
 
-public class SFItem
+internal class SFItem
 {
 	#region Constructors
 	public SFItem(CsvRow row, string type)

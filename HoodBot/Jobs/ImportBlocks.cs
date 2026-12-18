@@ -11,6 +11,7 @@ using RobinHood70.HoodBot.Wikimedia;
 using RobinHood70.Robby;
 using RobinHood70.WallE.Base;
 using RobinHood70.WallE.Clients;
+using RobinHood70.WallE.Design;
 using RobinHood70.WallE.Eve;
 using RobinHood70.WikiCommon;
 
@@ -337,10 +338,11 @@ internal sealed class ImportBlocks(JobManager jobManager) : WikiJob(jobManager, 
 			var user = new User(site, block.Address);
 			try
 			{
-				var result = user.Block(reason, BlockFlags.AnonymousOnly | BlockFlags.NoCreate, block.Expiry, true);
+				_ = user.Block(reason, BlockFlags.AnonymousOnly | BlockFlags.NoCreate, block.Expiry, true);
 			}
-			catch
+			catch (WikiException ex)
 			{
+				this.StatusWriteLine($"Could not block {block.Address}: {ex.Info ?? ex.Message}");
 			}
 
 			this.Progress++;

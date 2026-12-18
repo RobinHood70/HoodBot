@@ -1,6 +1,6 @@
 ﻿namespace RobinHood70.HoodBot.Uesp;
 
-public static class StarfieldNamespaces
+internal static class StarfieldNamespaces
 {
 	#region Public Constants
 	public const int Media = -2;

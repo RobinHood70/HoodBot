@@ -332,7 +332,7 @@ public sealed class WikiStack
 				break;
 			case '{':
 			case '[':
-				var countFound = WikiStack.Span(this.Text, found, this.Index);
+				var countFound = Span(this.Text, found, this.Index);
 				if (countFound >= 2)
 				{
 					StackElement element = found == '['
@@ -396,7 +396,7 @@ public sealed class WikiStack
 			return false;
 		}
 
-		var wsStart = this.Index - WikiStack.SpanReverse(this.Text, HeaderElement.CommentWhiteSpace, this.Index);
+		var wsStart = this.Index - SpanReverse(this.Text, HeaderElement.CommentWhiteSpace, this.Index);
 		var wsEnd = wsStart;
 		(wsEnd, var comments) = this.GetComments(endPos + 3, wsEnd);
 
@@ -409,7 +409,7 @@ public sealed class WikiStack
 			if (wsLength > 0 && piece.Nodes[^1] is TextNode last)
 			{
 				var lastValue = last.Text;
-				if (WikiStack.SpanReverse(lastValue, HeaderElement.CommentWhiteSpace, lastValue.Length) == wsLength)
+				if (SpanReverse(lastValue, HeaderElement.CommentWhiteSpace, lastValue.Length) == wsLength)
 				{
 					last.Text = lastValue[..^wsLength];
 				}
@@ -561,7 +561,7 @@ public sealed class WikiStack
 
 	private void ParseLineStart()
 	{
-		var equalsCount = WikiStack.Span(this.Text, '=', this.Index, 6);
+		var equalsCount = Span(this.Text, '=', this.Index, 6);
 
 		// Using LastIndexOf instead of Contains as a very minor optimization, since we know the = is added to the SearchString last for a PairedElement. Even if that changes in the future, this won't break, it just won't be quite as optimal.
 		if (equalsCount > 1 || (equalsCount == 1 && this.Top.SearchString.LastIndexOf('=') == -1))

@@ -11,7 +11,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Update Mount IDs", "ESO")]
-public class UpdateMounts(JobManager jobManager) : EditJob(jobManager)
+internal class UpdateMounts(JobManager jobManager) : EditJob(jobManager)
 {
 	#region Fields
 	private readonly SortedList<string, int> ids = new(StringComparer.OrdinalIgnoreCase);

@@ -3,7 +3,7 @@
 using RobinHood70.Robby;
 using RobinHood70.WikiCommon.Parser;
 
-public class MerFinder : LinkFinderJob
+internal class MerFinder : LinkFinderJob
 {
 	#region Constructors
 	[JobInfo("Mer Finder")]

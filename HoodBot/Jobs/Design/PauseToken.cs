@@ -3,7 +3,7 @@
 using System;
 using System.Threading.Tasks;
 
-public readonly struct PauseToken(PauseTokenSource source) : IEquatable<PauseToken>
+internal readonly struct PauseToken(PauseTokenSource source) : IEquatable<PauseToken>
 {
 	#region Fields
 	private readonly PauseTokenSource source = source;

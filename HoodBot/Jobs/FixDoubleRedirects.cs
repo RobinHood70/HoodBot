@@ -5,7 +5,7 @@ using RobinHood70.Robby;
 using RobinHood70.Robby.Design;
 using RobinHood70.Robby.Parser;
 
-public class FixDoubleRedirects : ParsedPageJob
+internal class FixDoubleRedirects : ParsedPageJob
 {
 	#region Fields
 	private readonly Dictionary<Title, SiteLink> lookup = [];

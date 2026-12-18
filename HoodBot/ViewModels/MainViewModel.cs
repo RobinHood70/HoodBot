@@ -224,7 +224,8 @@ public partial class MainViewModel : ObservableRecipient
 		this.ClearStatus();
 
 		// This is re-initialized every time so that one cancellation doesn't auto-cancel anything you start after it. I don't believe this is necessary for pausing, though.
-		this.canceller = new();
+		using CancellationTokenSource cts = new();
+		this.canceller = cts;
 
 		using var jobManager = new JobManager(wikiInfo.WikiInfo, this.EditingEnabled, this.pauser, this.canceller);
 		try
@@ -251,6 +252,7 @@ public partial class MainViewModel : ObservableRecipient
 		}
 		finally
 		{
+			this.canceller = null;
 			jobManager.PagePreview -= this.SitePagePreview;
 			jobManager.StatusUpdated -= this.JobManager_StatusUpdated;
 			jobManager.ProgressUpdated -= this.JobManager_ProgressUpdated;

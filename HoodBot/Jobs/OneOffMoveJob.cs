@@ -4,7 +4,7 @@ using RobinHood70.Robby;
 using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
-public class OneOffMoveJob : MovePagesJob
+internal class OneOffMoveJob : MovePagesJob
 {
 	#region Fields
 	private readonly TitleCollection sortKeyRemoved;

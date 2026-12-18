@@ -10,8 +10,8 @@ using RobinHood70.HoodBot.Uesp;
 using RobinHood70.Robby;
 using RobinHood70.Robby.Design;
 
-[method: JobInfo("Create Effects", "Blades|")]
-public class BladesEffects(JobManager jobManager) : EditJob(jobManager)
+[method: JobInfo("Create Effects", "", "Blades")]
+internal class BladesEffects(JobManager jobManager) : EditJob(jobManager)
 {
 	#region Static Fields
 	private static readonly HashSet<string> IgnoreList = new(StringComparer.Ordinal)

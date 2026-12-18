@@ -10,9 +10,9 @@ using RobinHood70.Robby.Design;
 using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
-public delegate void ParameterReplacer(Page page, TemplateNode template);
+internal delegate void ParameterReplacer(Page page, TemplateNode template);
 
-public sealed class ParameterReplacers
+internal sealed class ParameterReplacers
 {
 	#region Fields
 	private readonly Site site;

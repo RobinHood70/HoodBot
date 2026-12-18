@@ -6,7 +6,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Template Job")]
-public abstract class TemplateJob(JobManager jobManager) : ParsedPageJob(jobManager)
+internal abstract class TemplateJob(JobManager jobManager) : ParsedPageJob(jobManager)
 {
 	#region Protected Abstract Properties
 	protected abstract string TemplateName { get; }
