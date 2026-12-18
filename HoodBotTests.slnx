@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="CustomDictionary.xml" />
+    <File Path="GlobalInfo.csproj" />
+    <File Path="LICENSE" />
+    <File Path="SavedSearches.txt" />
+    <File Path="SharedKey.pfx" />
+    <File Path="stylecop.json" />
+  </Folder>
+  <Project Path="HoodBot/HoodBot.csproj" />
+  <Project Path="HoodBotPlugins/HoodBotPlugins.csproj" />
+  <Project Path="HoodBotTestProject/HoodBotTestProject.csproj" />
+  <Project Path="InternetExplorerDiff/InternetExplorerDiff.csproj" />
+  <Project Path="Robby/Robby.csproj" />
+  <Project Path="WallE/WallE.csproj" />
+  <Project Path="WikiCommon/WikiCommon.csproj" />
+</Solution>

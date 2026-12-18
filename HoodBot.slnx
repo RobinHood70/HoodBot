@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="CustomDictionary.xml" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="LICENSE" />
+    <File Path="nuget.config" />
+    <File Path="SavedSearches.txt" />
+    <File Path="SharedKey.pfx" />
+    <File Path="stylecop.json" />
+  </Folder>
+  <Project Path="ChromeDiff/ChromeDiff.csproj" />
+  <Project Path="HoodBot/HoodBot.csproj" />
+  <Project Path="HoodBotPlugins/HoodBotPlugins.csproj" />
+  <Project Path="InternetExplorerDiff/InternetExplorerDiff.csproj" />
+  <Project Path="Robby/Robby.csproj" />
+  <Project Path="WallE/WallE.csproj" />
+  <Project Path="WikiCommon/WikiCommon.csproj" />
+</Solution>
