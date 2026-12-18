@@ -14,7 +14,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
-#region Public Enums
+#region Public Enumerations
 [Flags]
 public enum FollowUpActions
 {
@@ -822,7 +822,7 @@ public abstract class MovePagesJob : EditJob
 	{
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(template);
-		var title = TitleFactory.FromTitleNode(this.Site, template).Title;
+		var title = TitleFactory.FromTemplateNode(this.Site, template).Title;
 		if (this.LinkUpdates.TryGetValue(title, out var to))
 		{
 			var nameText = to.Namespace == MediaWikiNamespaces.Template
