@@ -56,13 +56,13 @@ internal sealed class HeaderElement : StackElement
 		var stack = this.Stack;
 		var text = stack.Text;
 		var piece = this.CurrentPiece;
-		var searchStart = stack.Index - text.SpanReverse(CommentWhiteSpace, stack.Index);
+		var searchStart = stack.Index - WikiStack.SpanReverse(text, CommentWhiteSpace, stack.Index);
 		if (searchStart > 0 && searchStart - 1 == piece.CommentEnd)
 		{
-			searchStart = piece.VisualEnd - text.SpanReverse(CommentWhiteSpace, searchStart);
+			searchStart = piece.VisualEnd - WikiStack.SpanReverse(text, CommentWhiteSpace, searchStart);
 		}
 
-		var equalsLength = text.SpanReverse('=', searchStart);
+		var equalsLength = WikiStack.SpanReverse(text, '=', searchStart);
 		if (equalsLength > 0)
 		{
 			var endPos = searchStart - equalsLength;

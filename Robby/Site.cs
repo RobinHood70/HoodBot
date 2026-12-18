@@ -1049,7 +1049,7 @@ public partial class Site : IMessageSource
 	/// <param name="text">The text to parse.</param>
 	/// <returns>A <see cref="FullTitle"/> object with the parsed redirect.</returns>
 	public virtual FullTitle? GetRedirectFromText(string text) => this.GetRedirectLink(text) is LinkNode linkNode
-		? TitleFactory.FromTitleNode(this, linkNode).ToFullTitle()
+		? TitleFactory.FromLinkNode(this, linkNode).ToFullTitle()
 		: null;
 
 	/// <summary>Gets the redirect target from the page text as a <see cref="LinkNode"/>.</summary>

@@ -60,6 +60,15 @@ public class LinkNode : ITitleNode, IWikiNode
 	/// <summary>Accepts a visitor to process the node.</summary>
 	/// <param name="visitor">The visiting class.</param>
 	public void Accept(IWikiNodeVisitor visitor) => visitor?.Visit(this);
+
+	/// <summary>Parses the title and returns the trimmed value.</summary>
+	/// <returns>The title.</returns>
+	public string GetTitleText()
+	{
+		var retval = this.TitleNodes.ToValue();
+		retval = WikiTextUtilities.DecodeAndNormalize(retval);
+		return retval.Trim();
+	}
 	#endregion
 
 	#region Public Override Methods

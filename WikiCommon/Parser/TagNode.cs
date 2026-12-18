@@ -1,5 +1,7 @@
 ﻿namespace RobinHood70.WikiCommon.Parser;
 
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using RobinHood70.CommonCode;
 
 /// <summary>Represents an unparsed tag, such as pre or nowiki.</summary>
@@ -10,6 +12,10 @@ using RobinHood70.CommonCode;
 /// <param name="close">The close.</param>
 public class TagNode(string name, string? attributes, string? innerText, string? close) : IWikiNode
 {
+	#region Static Fields
+	private static readonly Regex AttribRegex = new(@"\b(?<key>\w+)\s*=?\s*(""(?<value>[^""]*)""|'(?<value>[^']*)'|(?<value>\w+))", RegexOptions.ExplicitCapture, Globals.DefaultRegexTimeout);
+	#endregion
+
 	#region Public Properties
 
 	/// <summary>Gets or sets the tag's attributes.</summary>
@@ -43,6 +49,28 @@ public class TagNode(string name, string? attributes, string? innerText, string?
 	/// <summary>Accepts a visitor to process the node.</summary>
 	/// <param name="visitor">The visiting class.</param>
 	public void Accept(IWikiNodeVisitor visitor) => visitor?.Visit(this);
+
+	/// <summary>Gets the attributes from a tag.</summary>
+	/// <param name="tag">The tag to examine.</param>
+	/// <returns>The list of attributes on the specified tag. Name-only tags will be returned as [name] = null.</returns>
+	/// <remarks>This is a very simple Regex-based solution that should cover the vast majority of tags. For complete HTML compliance, you'll need to use another method.</remarks>
+	public IReadOnlyList<KeyValuePair<string, string?>> GetAttributeList()
+	{
+		if (string.IsNullOrEmpty(this.Attributes))
+		{
+			return [];
+		}
+
+		var attribs = new List<KeyValuePair<string, string?>>();
+		foreach (var match in AttribRegex.Matches(this.Attributes) as IReadOnlyList<Match>)
+		{
+			var valueGroup = match.Groups["value"];
+			var value = valueGroup.Success ? valueGroup.Value : null;
+			attribs.Add(new KeyValuePair<string, string?>(match.Groups["key"].Value, value));
+		}
+
+		return attribs;
+	}
 	#endregion
 
 	#region Public Override Methods

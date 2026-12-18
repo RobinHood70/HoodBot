@@ -72,7 +72,7 @@ internal sealed class TemplateElement(WikiStack stack, int braceLength) : OpenCl
 
 	private int ParseClose()
 	{
-		var count = this.Stack.Text.Span('}', this.Stack.Index, this.Length);
+		var count = WikiStack.Span(this.Stack.Text, '}', this.Stack.Index, this.Length);
 		if (count < 2)
 		{
 			this.CurrentPiece.AddLiteral(this.Stack.Factory, new string('}', count));

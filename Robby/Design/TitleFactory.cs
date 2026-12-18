@@ -253,6 +253,17 @@ public sealed class TitleFactory : ILinkTitle, IFullTitle, ITitle
 			: throw new InvalidOperationException("Namespace validation failed.");
 	}
 
+	/// <summary>Initializes a new instance of the <see cref="FullTitle"/> class.</summary>
+	/// <param name="site">The site the title is from.</param>
+	/// <param name="title">The <see cref="LinkNode"/> to parse.</param>
+	/// <returns>A new FullTitle based on the provided values.</returns>
+	public static TitleFactory FromLinkNode(Site site, LinkNode title)
+	{
+		ArgumentNullException.ThrowIfNull(site);
+		ArgumentNullException.ThrowIfNull(title);
+		return FromUnvalidated(site[MediaWikiNamespaces.Main], title.GetTitleText());
+	}
+
 	/// <summary>Shortcut method to create a <see cref="Title"/> from a template name.</summary>
 	/// <param name="site">The site the template is from.</param>
 	/// <param name="templateName">The template name.</param>
@@ -265,9 +276,9 @@ public sealed class TitleFactory : ILinkTitle, IFullTitle, ITitle
 
 	/// <summary>Initializes a new instance of the <see cref="FullTitle"/> class.</summary>
 	/// <param name="site">The site the title is from.</param>
-	/// <param name="title">The <see cref="ITitleNode"/> to parse.</param>
+	/// <param name="title">The <see cref="TemplateNode"/> to parse.</param>
 	/// <returns>A new FullTitle based on the provided values.</returns>
-	public static TitleFactory FromTitleNode(Site site, ITitleNode title)
+	public static TitleFactory FromTemplateNode(Site site, TemplateNode title)
 	{
 		ArgumentNullException.ThrowIfNull(site);
 		ArgumentNullException.ThrowIfNull(title);

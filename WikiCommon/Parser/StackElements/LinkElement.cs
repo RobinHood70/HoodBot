@@ -37,7 +37,7 @@ internal sealed class LinkElement(WikiStack stack, int length) : OpenCloseElemen
 	#region Private Methods
 	private void ParseClose()
 	{
-		var count = this.Stack.Text.Span(']', this.Stack.Index, this.Length);
+		var count = WikiStack.Span(this.Stack.Text, ']', this.Stack.Index, this.Length);
 		if (count < 2)
 		{
 			this.CurrentPiece.AddLiteral(this.Stack.Factory, new string(']', count));

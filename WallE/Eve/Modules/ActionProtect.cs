@@ -32,7 +32,7 @@ internal sealed class ActionProtect(WikiAbstractionLayer wal) : ActionModule<Pro
 			foreach (var protection in input.Protections)
 			{
 				protections.Add(protection.Type + '=' + protection.Level);
-				var resolvedExpiry = protection.Expiry.ToMediaWiki() ?? protection.ExpiryRelative ?? "infinite"; // Only use infinite (as empty string) if both are null
+				var resolvedExpiry = Request.DateTimeToMediaWiki(protection.Expiry) ?? protection.ExpiryRelative ?? "infinite"; // Only use infinite (as empty string) if both are null
 				expiry.Add(resolvedExpiry);
 			}
 		}

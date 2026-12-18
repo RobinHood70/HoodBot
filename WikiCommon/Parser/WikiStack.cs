@@ -10,6 +10,8 @@ using RobinHood70.CommonCode;
 using RobinHood70.WikiCommon.Parser.StackElements;
 using RobinHood70.WikiCommon.Properties;
 
+#region Public Enumerations
+
 /// <summary>What to include when parsing.</summary>
 public enum InclusionType
 {
@@ -22,6 +24,7 @@ public enum InclusionType
 	/// <summary>Parse all text. Only inclusion tags themselves will be put into <see cref="IgnoreNode"/>s; all remaining text will be parsed.</summary>
 	Raw,
 }
+#endregion
 
 /// <summary>This class does the core work to parse text into a list of wiki nodes. It provides factory methods for each node type, allowing implementers to override the way nodes are created.</summary>
 public sealed class WikiStack
@@ -134,6 +137,141 @@ public sealed class WikiStack
 	private char CurrentCharacter => this.Text[this.Index];
 	#endregion
 
+	#region Public Static Extensions
+
+	/// <summary>Counts the number of consecutive characters that match the mask character.</summary>
+	/// <param name="text">The text to scan.</param>
+	/// <param name="mask">The matching character to count.</param>
+	/// <param name="offset">The zero-based offset into the string to start scanning from.</param>
+	/// <returns>The matching character count.</returns>
+	public static int Span([Localizable(false)] string text, char mask, int offset) => Span(text, new string(mask, 1), offset, text?.Length ?? 0);
+
+	/// <summary>Counts the number of consecutive characters that match the mask character.</summary>
+	/// <param name="text">The text to scan.</param>
+	/// <param name="mask">The matching character to count.</param>
+	/// <param name="offset">The zero-based offset into the string to start scanning from.</param>
+	/// <param name="limit">The maximum number of matching characters allowed.</param>
+	/// <returns>The matching character count.</returns>
+	public static int Span([Localizable(false)] string text, char mask, int offset, int limit) => Span(text, new string(mask, 1), offset, limit);
+
+	/// <summary>Counts the number of consecutive characters that match the mask character.</summary>
+	/// <param name="text">The text to scan.</param>
+	/// <param name="mask">The matching characters to count.</param>
+	/// <param name="offset">The zero-based offset into the string to start scanning from.</param>
+	/// <returns>The matching character count.</returns>
+	public static int Span([Localizable(false)] string text, string mask, int offset) => Span(text, mask, offset, text?.Length ?? 0);
+
+	/// <summary>Counts the number of consecutive characters that match the mask character.</summary>
+	/// <param name="text">The text to scan.</param>
+	/// <param name="mask">The matching characters to count.</param>
+	/// <param name="offset">The zero-based offset into the string to start scanning from.</param>
+	/// <param name="limit">The maximum number of matching characters allowed.</param>
+	/// <returns>The matching character count.</returns>
+	public static int Span([Localizable(false)] string text, string mask, int offset, int limit)
+	{
+		ArgumentNullException.ThrowIfNull(text);
+		ArgumentNullException.ThrowIfNull(mask);
+		if (offset < 0)
+		{
+			offset += text.Length;
+		}
+
+		if (offset < 0 || offset >= text.Length)
+		{
+			return 0;
+		}
+
+		if (limit < 0)
+		{
+			limit += text.Length;
+			if (limit < 0)
+			{
+				return 0;
+			}
+		}
+		else
+		{
+			limit += offset;
+		}
+
+		if (limit > text.Length)
+		{
+			limit = text.Length;
+		}
+
+		var baseOffset = offset;
+		while (offset < limit && mask.Contains(text[offset], StringComparison.Ordinal))
+		{
+			offset++;
+		}
+
+		return offset - baseOffset;
+	}
+
+	/// <summary>Counts the number of consecutive characters that match the mask character.</summary>
+	/// <param name="text">The text to scan.</param>
+	/// <param name="mask">The matching character to count.</param>
+	/// <param name="offset">The zero-based offset into the string to start scanning from.</param>
+	/// <returns>The matching character count.</returns>
+	public static int SpanReverse([Localizable(false)] string text, char mask, int offset) => SpanReverse(text, new string(mask, 1), offset, text?.Length ?? 0);
+
+	/// <summary>Counts the number of consecutive characters that match the mask character.</summary>
+	/// <param name="text">The text to scan.</param>
+	/// <param name="mask">The matching character to count.</param>
+	/// <param name="offset">The zero-based offset into the string to start scanning from.</param>
+	/// <param name="limit">The maximum number of matching characters allowed.</param>
+	/// <returns>The matching character count.</returns>
+	public static int SpanReverse([Localizable(false)] string text, char mask, int offset, int limit) => SpanReverse(text, new string(mask, 1), offset, limit);
+
+	/// <summary>Counts the number of consecutive characters that match the mask character.</summary>
+	/// <param name="text">The text to scan.</param>
+	/// <param name="mask">The matching characters to count.</param>
+	/// <param name="offset">The zero-based offset into the string to start scanning from.</param>
+	/// <returns>The matching character count.</returns>
+	public static int SpanReverse([Localizable(false)] string text, string mask, int offset) => SpanReverse(text, mask, offset, text?.Length ?? 0);
+
+	/// <summary>Counts the number of consecutive characters that match the mask character.</summary>
+	/// <param name="text">The text to scan.</param>
+	/// <param name="mask">The matching characters to count.</param>
+	/// <param name="offset">The zero-based offset into the string to start scanning from.</param>
+	/// <param name="limit">The maximum number of matching characters allowed.</param>
+	/// <returns>The matching character count.</returns>
+	public static int SpanReverse([Localizable(false)] string text, string mask, int offset, int limit)
+	{
+		ArgumentNullException.ThrowIfNull(text);
+		ArgumentNullException.ThrowIfNull(mask);
+		if (offset < 0)
+		{
+			offset += text.Length;
+		}
+
+		if (offset <= 0 || offset > text.Length)
+		{
+			return 0;
+		}
+
+		limit = limit < 0 ? -limit : offset - limit;
+		if (limit < 0)
+		{
+			limit = 0;
+		}
+		else if (limit >= offset)
+		{
+			return 0;
+		}
+
+		// Decrement offset because we're going in the reverse direction, so want to look at the character *before* the current one.
+		offset--;
+		var baseOffset = offset;
+		while (offset >= limit && mask.Contains(text[offset], StringComparison.Ordinal))
+		{
+			offset--;
+		}
+
+		return baseOffset - offset;
+	}
+	#endregion
+
 	#region Public Methods
 
 	/// <summary>Does final processing before returning the node collection.</summary>
@@ -194,7 +332,7 @@ public sealed class WikiStack
 				break;
 			case '{':
 			case '[':
-				var countFound = this.Text.Span(found, this.Index);
+				var countFound = WikiStack.Span(this.Text, found, this.Index);
 				if (countFound >= 2)
 				{
 					StackElement element = found == '['
@@ -258,7 +396,7 @@ public sealed class WikiStack
 			return false;
 		}
 
-		var wsStart = this.Index - this.Text.SpanReverse(HeaderElement.CommentWhiteSpace, this.Index);
+		var wsStart = this.Index - WikiStack.SpanReverse(this.Text, HeaderElement.CommentWhiteSpace, this.Index);
 		var wsEnd = wsStart;
 		(wsEnd, var comments) = this.GetComments(endPos + 3, wsEnd);
 
@@ -271,7 +409,7 @@ public sealed class WikiStack
 			if (wsLength > 0 && piece.Nodes[^1] is TextNode last)
 			{
 				var lastValue = last.Text;
-				if (lastValue.SpanReverse(HeaderElement.CommentWhiteSpace, lastValue.Length) == wsLength)
+				if (WikiStack.SpanReverse(lastValue, HeaderElement.CommentWhiteSpace, lastValue.Length) == wsLength)
 				{
 					last.Text = lastValue[..^wsLength];
 				}
@@ -331,7 +469,7 @@ public sealed class WikiStack
 		List<Comment> comments = [];
 		do
 		{
-			var length = this.Text.Span(HeaderElement.CommentWhiteSpace, closing);
+			var length = Span(this.Text, HeaderElement.CommentWhiteSpace, closing);
 			comments.Add(new Comment(wsEnd, closing, length));
 			wsEnd = closing + length;
 			closing = string.Compare(this.Text, wsEnd, "<!--", 0, 4, StringComparison.Ordinal) == 0
@@ -423,7 +561,7 @@ public sealed class WikiStack
 
 	private void ParseLineStart()
 	{
-		var equalsCount = this.Text.Span('=', this.Index, 6);
+		var equalsCount = WikiStack.Span(this.Text, '=', this.Index, 6);
 
 		// Using LastIndexOf instead of Contains as a very minor optimization, since we know the = is added to the SearchString last for a PairedElement. Even if that changes in the future, this won't break, it just won't be quite as optimal.
 		if (equalsCount > 1 || (equalsCount == 1 && this.Top.SearchString.LastIndexOf('=') == -1))

@@ -61,6 +61,16 @@ public class HeaderNode : IWikiNode, IParentNode
 	/// <summary>Accepts a visitor to process the node.</summary>
 	/// <param name="visitor">The visiting class.</param>
 	public void Accept(IWikiNodeVisitor visitor) => visitor?.Visit(this);
+
+	/// <summary>Gets the text inside the heading delimiters.</summary>
+	/// <param name="trim">if set to <see langword="true"/>, trims the inner text before returning it.</param>
+	/// <returns>The text inside the heading delimiters.</returns>
+	/// <remarks>This is method is provided as a temporary measure. The intent is to alter the parser itself so as to make this method unnecessary.</remarks>
+	public string GetTitle(bool trim)
+	{
+		var text = this.Title.ToRaw();
+		return trim ? text.Trim() : text;
+	}
 	#endregion
 
 	#region Public Override Methods

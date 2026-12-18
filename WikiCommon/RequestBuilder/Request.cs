@@ -3,9 +3,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using RobinHood70.CommonCode;
-using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Properties;
 
 #region Public Enumerations
@@ -68,6 +68,20 @@ public class Request : KeyedCollection<string, Parameter>
 	public Uri Uri { get; }
 	#endregion
 
+	#region Public Static Methods
+
+	/// <summary>Formats a <see cref="DateTime"/> in the standard MediaWiki format.</summary>
+	/// <param name="timestamp">The timestamp to format.</param>
+	/// <returns>A string with the date in the standard MediaWiki format.</returns>
+	public static string DateTimeToMediaWiki(DateTime timestamp) => timestamp.ToUniversalTime().ToString("yyyy'-'MM'-'dd'T'HH':'mm':'ssK", CultureInfo.InvariantCulture);
+
+	/// <summary>Formats a <see cref="DateTime"/>? in the standard MediaWiki format.</summary>
+	/// <param name="timestamp">The timestamp to format.</param>
+	/// <returns>A string with the date in the standard MediaWiki format or <see langword="null"/> if the input value was null.</returns>
+	[return: NotNullIfNotNull(nameof(timestamp))]
+	public static string? DateTimeToMediaWiki(DateTime? timestamp) => timestamp == null ? null : DateTimeToMediaWiki(timestamp.Value);
+	#endregion
+
 	#region Public Methods
 
 	/// <summary>Adds a parameter with no value.</summary>
@@ -95,7 +109,7 @@ public class Request : KeyedCollection<string, Parameter>
 	/// <param name="name">The parameter name.</param>
 	/// <param name="value">The parameter value.</param>
 	/// <returns>The current collection (fluent interface).</returns>
-	public Request Add(string name, DateTime value) => this.Add(name, value.ToMediaWiki());
+	public Request Add(string name, DateTime value) => this.Add(name, DateTimeToMediaWiki(value));
 
 	/// <summary>Adds a nullable-DateTime parameter if the value is non-null.</summary>
 	/// <param name="name">The parameter name.</param>
@@ -154,7 +168,7 @@ public class Request : KeyedCollection<string, Parameter>
 			List<string> newList = [];
 			foreach (var value in values)
 			{
-				newList.Add(value.ToMediaWiki());
+				newList.Add(DateTimeToMediaWiki(value));
 			}
 
 			this.Add(name, newList);

@@ -24,7 +24,7 @@ public static class ParserHelpers
 		ArgumentNullException.ThrowIfNull(site);
 		ArgumentNullException.ThrowIfNull(category);
 		var lastCategoryIndex = nodes.LastIndexOf<LinkNode>(link =>
-			TitleFactory.FromTitleNode(site, link).Title.Namespace == MediaWikiNamespaces.Category);
+			TitleFactory.FromLinkNode(site, link).Title.Namespace == MediaWikiNamespaces.Category);
 		if (lastCategoryIndex == -1)
 		{
 			// If this is the first category on a page, adds two LFs to separate the category from the rest of the text. If newLineBefore is true, a second LF will be added in AddCategoryInternal, so we only need to add one here.
@@ -63,7 +63,7 @@ public static class ParserHelpers
 		ArgumentNullException.ThrowIfNull(site);
 		ArgumentNullException.ThrowIfNull(category);
 		var afterCategoryIndex = nodes.LastIndexOf<LinkNode>(link =>
-			TitleFactory.FromTitleNode(site, link).Title is var title &&
+			TitleFactory.FromLinkNode(site, link).Title is var title &&
 			title.Namespace == MediaWikiNamespaces.Category &&
 			title.PageNameEquals(afterCategory));
 		if (afterCategoryIndex == -1)
@@ -117,7 +117,7 @@ public static class ParserHelpers
 		ArgumentNullException.ThrowIfNull(find);
 		return find is null
 			? null
-			: nodes.FindLink(link => TitleFactory.FromTitleNode(find.Title.Site, link).FullEquals(find));
+			: nodes.FindLink(link => TitleFactory.FromLinkNode(find.Title.Site, link).FullEquals(find));
 	}
 
 	/// <summary>Finds all links that match the provided title.</summary>
@@ -162,7 +162,7 @@ public static class ParserHelpers
 		ArgumentNullException.ThrowIfNull(find);
 		return find is null
 			? []
-			: nodes.FindLinks(link => TitleFactory.FromTitleNode(find.Title.Site, link).FullEquals(find));
+			: nodes.FindLinks(link => TitleFactory.FromLinkNode(find.Title.Site, link).FullEquals(find));
 	}
 
 	/// <summary>Finds the first template that matches the provided title.</summary>
