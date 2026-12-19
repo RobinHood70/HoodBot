@@ -15,7 +15,7 @@ using RobinHood70.WallE.Clients;
 
 // TODO: Re-examine WikiInfo vs MaxLaggableWikiInfo. Need to handle it better.
 [SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Instantiated via XAML")]
-internal class SettingsViewModel : ObservableRecipient, IEditableObject
+internal sealed class SettingsViewModel : ObservableRecipient, IEditableObject
 {
 	#region Fields
 	private readonly IMediaWikiClient client = new SimpleClient(CancellationToken.None);

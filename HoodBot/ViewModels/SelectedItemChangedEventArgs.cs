@@ -2,7 +2,7 @@
 
 using System;
 
-internal class SelectedItemChangedEventArgs : EventArgs
+internal sealed class SelectedItemChangedEventArgs : EventArgs
 {
 	public SelectedItemChangedEventArgs(TreeNode node, bool selected)
 	{
