@@ -10,7 +10,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WallE.Design;
 using RobinHood70.WikiCommon.Parser;
 
-internal class PageJobLogger : JobLogger
+internal sealed class PageJobLogger : JobLogger
 {
 	#region Static Fields
 	private static readonly InvalidOperationException BadLogPage = new(Resources.BadLogPage);

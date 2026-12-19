@@ -1473,7 +1473,7 @@ public partial class Site : IMessageSource
 		this.Version = new Version(versionFudged);
 		var path = general.ArticlePath;
 		var basePath = general.BasePage[..(general.BasePage.IndexOf(server, StringComparison.Ordinal) + server.Length)]; // Search for server in BasePage and extract everything from the start of BasePage to then. This effectively converts Server to canonical if it was protocol-relative.
-		this.BaseArticlePath = path.StartsWith('/') ? basePath + path : path;
+		this.BaseArticlePath = path.StartsWith('/', StringComparison.Ordinal) ? basePath + path : path;
 		this.MainPageName = general.MainPage;
 		if (this.MainPageName is not null)
 		{

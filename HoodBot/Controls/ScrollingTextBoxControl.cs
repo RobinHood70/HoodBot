@@ -4,7 +4,7 @@ using System;
 using System.Windows.Controls;
 
 // Taken from https://stackoverflow.com/a/21755059/502255
-internal class ScrollingTextBoxControl : TextBox
+internal sealed class ScrollingTextBoxControl : TextBox
 {
 	protected override void OnInitialized(EventArgs e)
 	{

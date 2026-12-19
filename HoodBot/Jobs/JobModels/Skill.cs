@@ -152,7 +152,7 @@ internal abstract class Skill(string name, string pageName, string skillClass, s
 	{
 		if (parameter != null)
 		{
-			var currentValue = parameter.GetValue();
+			var currentValue = parameter.GetValueText(false);
 			if (IconNameCache.TryGetValue(currentValue, out var oldValue))
 			{
 				return oldValue;

@@ -59,7 +59,7 @@ internal static class EsoSpace
 				fileParam = template.Factory.ParameterNodeFromParts("originalfile", string.Empty);
 			}
 
-			var existing = fileParam.GetValue();
+			var existing = fileParam.GetValueText(false);
 			fileNames.UnionWith(existing.Split(TextArrays.Comma));
 			fileNames.Remove(string.Empty);
 			fileParam.SetValue(string.Join(',', fileNames), ParameterFormat.OnePerLine);

@@ -8,7 +8,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Missing NPC Images", "Maintenance")]
-internal class MissingNPCImages(JobManager jobManager) : TemplateJob(jobManager)
+internal sealed class MissingNPCImages(JobManager jobManager) : TemplateJob(jobManager)
 {
 	#region Fields
 	private readonly TitleCollection allFiles = new(jobManager.Site);
@@ -36,7 +36,7 @@ internal class MissingNPCImages(JobManager jobManager) : TemplateJob(jobManager)
 	{
 		if (template.Find("image") is ParameterNode image)
 		{
-			var value = image.GetRaw();
+			var value = image.GetValueText(true);
 			if (value.Length > 0 &&
 				!value.StartsWith("<!--", StringComparison.Ordinal) &&
 				!value.OrdinalICEquals("none"))

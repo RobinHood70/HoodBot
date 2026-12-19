@@ -39,7 +39,7 @@ internal sealed class OneOffJob(JobManager jobManager) : WikiJob(jobManager, Job
 			}
 
 			var spells = template.Find("spell");
-			if (spells.IsNullOrWhitespace())
+			if (ParameterNode.IsNullOrWhitespace(spells))
 			{
 				this.WriteLine($"* [[{page.Title}]] has no spell parameter or it's blank.");
 			}

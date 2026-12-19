@@ -1,4 +1,5 @@
-﻿namespace RobinHood70.WikiCommon.Parser;
+﻿#pragma warning disable CA1307 // Use StringComparison for StartsWith() et al - comparison method I'm calling is the most optimal by far
+namespace RobinHood70.WikiCommon.Parser;
 
 using System;
 using System.Collections.Generic;

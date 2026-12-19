@@ -115,7 +115,7 @@ internal sealed class ParameterReplacers
 		var rep2 = this.replacements.TryGetValue(title2, out var replacement2);
 		var ns2 = rep2 ? replacement2.To.Namespace : null; */
 		if (param is not null &&
-			this.GetPageNameReplaceValue(ns, param.GetValue()) is string newValue)
+			this.GetPageNameReplaceValue(ns, param.GetValueText(false)) is string newValue)
 		{
 			param.SetValue(newValue, ParameterFormat.Copy);
 		}
@@ -145,7 +145,7 @@ internal sealed class ParameterReplacers
 		var nameParam = template.Find("name", "1");
 		var name = nameParam is null
 			? page.Title.PageName
-			: nameParam.GetValue();
+			: nameParam.GetValueText(false);
 		this.GenericIconWithDefault(page, template, $"ON-icon-lead-{name}.png");
 	}
 
@@ -167,12 +167,12 @@ internal sealed class ParameterReplacers
 		}
 
 		var nsParam = template.Find("ns_base", "ns_id");
-		if (this.NamespaceList.GetNsBase(nsParam?.GetValue(), page.Title) is not UespNamespace oldNs)
+		if (this.NamespaceList.GetNsBase(nsParam?.GetValueText(false), page.Title) is not UespNamespace oldNs)
 		{
 			return;
 		}
 
-		var oldTitle = link.GetValue();
+		var oldTitle = link.GetValueText(false);
 		var searchTitle = TitleFactory.FromUnvalidated(page.Site, oldNs.Full + oldTitle);
 		if (!this.globalUpdates.TryGetValue(searchTitle, out var toTitle))
 		{
@@ -223,7 +223,7 @@ internal sealed class ParameterReplacers
 		if (template.Find("sells") is ParameterNode sellsParam)
 		{
 			// Note that anything that translates to "Misc Vendors" in the template can't be handled here, as the parameter values overlap.
-			var sellsPlural = sellsParam.GetValue();
+			var sellsPlural = sellsParam.GetValueText(false);
 			sellsPlural = sellsPlural switch
 			{
 				"Armsman" => "Armsmen",
@@ -259,7 +259,7 @@ internal sealed class ParameterReplacers
 				continue;
 			}
 
-			var value = parameter.GetValue();
+			var value = parameter.GetValueText(false);
 			Title from = TitleFactory.FromUnvalidated(this.site.Namespaces[MediaWikiNamespaces.Category], "Online-Sets with " + value);
 			if (this.globalUpdates.TryGetValue(from, out var to) && from.Namespace == to.Namespace)
 			{
@@ -281,7 +281,7 @@ internal sealed class ParameterReplacers
 	{
 		ArgumentNullException.ThrowIfNull(page);
 		if (param != null
-			&& TitleFactory.FromUnvalidated(page.Site, param.GetValue()) is var from
+			&& TitleFactory.FromUnvalidated(page.Site, param.GetValueText(false)) is var from
 			&& this.globalUpdates.TryGetValue(from, out var to))
 		{
 			param.SetValue(to.Namespace.DecoratedName() + to.PageName, ParameterFormat.Copy);
@@ -338,7 +338,7 @@ internal sealed class ParameterReplacers
 		}
 
 		this.PageNameReplace(this.site[MediaWikiNamespaces.File], param);
-		if (addedDefault && param.GetRaw().OrdinalEquals(defaultValue))
+		if (addedDefault && param.GetValueText(true).OrdinalEquals(defaultValue))
 		{
 			template.Remove("icon");
 		}
@@ -353,7 +353,7 @@ internal sealed class ParameterReplacers
 	private void Icon(Page page, TemplateNode template)
 	{
 		var nsParam = template.Find("ns_base", "ns_id");
-		if (this.NamespaceList.GetNsBase(nsParam?.GetValue(), page.Title) is UespNamespace oldNs)
+		if (this.NamespaceList.GetNsBase(nsParam?.GetValueText(false), page.Title) is UespNamespace oldNs)
 		{
 			var iconName = UespFunctions.IconAbbreviation(oldNs, template);
 			var title = TitleFactory.FromUnvalidated(this.site[MediaWikiNamespaces.File], iconName);
@@ -373,10 +373,10 @@ internal sealed class ParameterReplacers
 	private void DefaultLoreFirst(Page page, TemplateNode template)
 	{
 		var nsParam = template.Find("ns_base", "ns_id");
-		var baseName = nsParam?.GetValue() ?? "Lore";
+		var baseName = nsParam?.GetValueText(false) ?? "Lore";
 		var nsBase = this.NamespaceList[baseName];
 		if (template.Find(1) is not ParameterNode pageNameParam ||
-			!this.globalUpdates.TryGetValue(nsBase.GetTitle(pageNameParam.GetValue()), out var target) ||
+			!this.globalUpdates.TryGetValue(nsBase.GetTitle(pageNameParam.GetValueText(false)), out var target) ||
 			this.NamespaceList.FromTitle(target) is not UespNamespace targetNsBase)
 		{
 			return;
@@ -424,7 +424,7 @@ internal sealed class ParameterReplacers
 	{
 		foreach (var (_, param) in template.GetNumericParameters())
 		{
-			var from = page.Title.WithPageName(param.GetValue());
+			var from = page.Title.WithPageName(param.GetValueText(false));
 			if (this.globalUpdates.TryGetValue(from, out var to) && from.Namespace == to.Namespace)
 			{
 				param.SetValue(to.PageName, ParameterFormat.Copy);

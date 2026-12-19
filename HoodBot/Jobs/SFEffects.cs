@@ -193,10 +193,10 @@ internal sealed partial class SFEffects(JobManager jobManager) : CreateOrUpdateJ
 
 		private static int EffectSorter(Effect effect1, Effect effect2)
 		{
-			var retval = effect1.Link.CompareTo(effect2.Link);
+			var retval = effect1.Link.CompareTo(effect2.Link, StringComparison.Ordinal);
 			if (retval == 0)
 			{
-				retval = effect1.EditorId.CompareTo(effect2.EditorId);
+				retval = effect1.EditorId.CompareTo(effect2.EditorId, StringComparison.Ordinal);
 			}
 
 			return retval;

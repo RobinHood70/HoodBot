@@ -9,7 +9,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Fix originalfile names", "ESO")]
-internal class FixOriginalFiles(JobManager jobManager) : TemplateJob(jobManager)
+internal sealed class FixOriginalFiles(JobManager jobManager) : TemplateJob(jobManager)
 {
 	// Note: this class is relatively slow, since it loads all pages with {{Online File}}. It could be made faster by only loading the originalfile variable and validating that, then loading only the pages that need fixed. This would, however, add a fair bit of complexity. Since this isn't likely to be a frequently run job, I've opted for simplicity for now.
 	#region Fields
@@ -66,7 +66,7 @@ internal class FixOriginalFiles(JobManager jobManager) : TemplateJob(jobManager)
 			throw new InvalidOperationException("originalfile not found: " + parser.Page.Title.PageName);
 		}
 
-		var paramValue = EsoFiles.SanitizeFileName(fileName.GetRaw());
+		var paramValue = EsoFiles.SanitizeFileName(fileName.GetValueText(true));
 		if (HasSquareBrackets(parser.Title, paramValue))
 		{
 			this.StatusWriteLine("Possibly malformed originalfile: " + parser.Title.FullPageName());

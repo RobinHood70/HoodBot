@@ -163,10 +163,10 @@ internal sealed class VariableUsage(JobManager jobManager) : WikiJob(jobManager,
 				switch (param.Name?.ToValue())
 				{
 					case null:
-						variables.Add(param.GetRaw().Trim());
+						variables.Add(param.GetValueText(true));
 						break;
 					case "set":
-						this.Set = param.GetRaw();
+						this.Set = param.GetValueText(true);
 						break;
 					case "exists":
 					case "if":

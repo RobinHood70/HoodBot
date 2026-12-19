@@ -6,7 +6,7 @@ using System.IO;
 
 /// <summary>Implements the <see cref="ResultHandler" /> class and stores results in a local file.</summary>
 /// <seealso cref="ResultHandler" />
-internal class FileResultHandler : ResultHandler
+internal sealed class FileResultHandler : ResultHandler
 {
 	#region Fields
 	private readonly string fileName;

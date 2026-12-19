@@ -170,9 +170,9 @@ internal sealed class MorrowindBooksInterlanguageLinks : ParsedPageJob
 	#region Private Static Methods
 	private static IEnumerable<string> GetIds(TemplateNode template)
 	{
-		foreach (var param in template.Parameters.Where(p => IdFields.IsMatch(p.GetName() ?? string.Empty)))
+		foreach (var param in template.Parameters.Where(p => IdFields.IsMatch(p.GetNameText() ?? string.Empty)))
 		{
-			var paramValue = param.GetValue();
+			var paramValue = param.GetValueText(false);
 			var brSplit = paramValue.Split("<br>", StringSplitOptions.TrimEntries);
 			foreach (var entry in brSplit)
 			{

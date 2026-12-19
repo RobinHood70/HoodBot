@@ -223,7 +223,7 @@ internal sealed class EsoTreasureUpdater : TemplateJob
 			return;
 		}
 
-		var idValue = idParam.GetValue();
+		var idValue = idParam.GetValueText(false);
 		if (!int.TryParse(idValue, this.Site.Culture, out var id) ||
 			!this.items.TryGetValue(id, out var item))
 		{
@@ -250,7 +250,7 @@ internal sealed class EsoTreasureUpdater : TemplateJob
 		}
 		else if (!qualityInitial.OrdinalEquals("a"))
 		{
-			var qualityValue = qualityParam.GetValue();
+			var qualityValue = qualityParam.GetValueText(false);
 			if (!qualityValue.OrdinalEquals(qualityName) && !qualityValue.OrdinalEquals(item.Quality))
 			{
 				qualityParam.SetValueNoEscape(qualityInitial, ParameterFormat.Copy);

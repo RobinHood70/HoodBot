@@ -324,7 +324,7 @@ public class WikiNodeCollection : List<IWikiNode>
 	/// <param name="headerText">Name of the header.</param>
 	/// <returns>The first header with the specified text.</returns>
 	/// <remarks>This is a temporary function until HeaderNode can be rewritten to work more like other nodes (i.e., without capturing trailing whitespace).</remarks>
-	public int IndexOfHeader(string headerText) => this.IndexOf<HeaderNode>(header => header.GetTitle(true).OrdinalEquals(headerText));
+	public int IndexOfHeader(string headerText) => this.IndexOf<HeaderNode>(header => header.GetTitleText(true).OrdinalEquals(headerText));
 
 	/// <summary>Parses the provided text to the best of its ability before adding it to the current <see cref="WikiNodeCollection"/>.</summary>
 	/// <remarks>Note that this parses <em>only</em> the text provided, so passing incomplete text for a node will result in incorrect nodes being added. For example, using AddParsed("[[Hello") and AddParsed("|Goodbye]])" will result in different nodes than using AddParsed("[[Hello|Goodbye]]").</remarks>

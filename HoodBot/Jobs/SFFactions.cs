@@ -298,7 +298,7 @@ internal sealed class SFFactions : CreateOrUpdateJob<SFFactions.Redirect>
 		var factory = WikiNodeFactory.DefaultInstance;
 		foreach (var (sectionName, list) in groupedSections)
 		{
-			list.Sort((f1, f2) => f1.EditorId.CompareTo(f2.EditorId));
+			list.Sort((f1, f2) => f1.EditorId.CompareTo(f2.EditorId, StringComparison.Ordinal));
 			var keyLetter = PageLetterMenu.GetIndexFromText(sectionName);
 			var keyTitle = TitleFactory.FromUnvalidated(this.Site, PageLetterPrefix + keyLetter);
 			var sections = existing[keyTitle];
@@ -488,7 +488,7 @@ internal sealed class SFFactions : CreateOrUpdateJob<SFFactions.Redirect>
 
 			var rankSort = y.Rank.CompareTo(x.Rank);
 			return rankSort == 0
-				? x.Name.CompareTo(y.Name)
+				? x.Name.CompareTo(y.Name, StringComparison.Ordinal)
 				: rankSort;
 		}
 	}

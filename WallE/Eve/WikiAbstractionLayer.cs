@@ -460,13 +460,14 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 		// General
 		var general = siteInfo.General;
 		var path = general.ArticlePath;
-		if (path.StartsWith('/'))
+		if (path.StartsWith('/', StringComparison.Ordinal))
 		{
 			var repl = path[..path.IndexOf("$1", StringComparison.Ordinal)];
 			var articleBaseIndex = general.BasePage.IndexOf(repl, StringComparison.Ordinal);
 			if (articleBaseIndex < 0)
 			{
-				articleBaseIndex = general.BasePage.IndexOf('/', general.BasePage.IndexOf("//", StringComparison.Ordinal) + 2);
+				var startAt = general.BasePage.IndexOf("//", StringComparison.Ordinal) + 2;
+				articleBaseIndex = general.BasePage.IndexOf('/', startAt, StringComparison.Ordinal);
 			}
 
 			path = general.BasePage[..articleBaseIndex] + path;

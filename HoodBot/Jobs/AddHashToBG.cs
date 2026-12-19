@@ -8,7 +8,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Add hash to BG", "Maintenance")]
-internal class AddHashToBG(JobManager jobManager) : ParsedPageJob(jobManager)
+internal sealed class AddHashToBG(JobManager jobManager) : ParsedPageJob(jobManager)
 {
 	#region Protected Override Methods
 	protected override string GetEditSummary(Page page) => "Add hash to BG value";
@@ -22,7 +22,7 @@ internal class AddHashToBG(JobManager jobManager) : ParsedPageJob(jobManager)
 		{
 			if (template.Parameters.Count >= 1 &&
 				template.Find(1) is ParameterNode parameter &&
-				parameter.GetValue() is string hex &&
+				parameter.GetValueText(false) is string hex &&
 				hex.Length == 6 &&
 				int.TryParse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out _))
 			{

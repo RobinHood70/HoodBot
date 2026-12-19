@@ -140,7 +140,7 @@ internal sealed class ActiveSkill(string name, string pageName, string skillClas
 			var newValue = FormatMeters(baseRank.Radius);
 			if (template.Find("radius", "area") is ParameterNode radiusParam)
 			{
-				var oldValue = radiusParam.GetValue();
+				var oldValue = radiusParam.GetValueText(false);
 				if (oldValue.OrdinalICEquals(newValue))
 				{
 					radiusParam.SetValue(newValue, ParameterFormat.Copy);

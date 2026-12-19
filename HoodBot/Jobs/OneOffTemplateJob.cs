@@ -6,7 +6,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("One-Off Template Job")]
-internal class OneOffTemplateJob(JobManager jobManager) : TemplateJob(jobManager)
+internal sealed class OneOffTemplateJob(JobManager jobManager) : TemplateJob(jobManager)
 {
 	#region Public Override Properties
 	public override string LogDetails => "Update " + this.TemplateName;

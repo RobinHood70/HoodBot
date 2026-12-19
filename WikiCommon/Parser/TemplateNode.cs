@@ -338,12 +338,12 @@ public class TemplateNode : ITitleNode, IWikiNode
 	/// <summary>Get the trimmed raw value of a parameter or <see langword="null"/> if not found.</summary>
 	/// <param name="number">The numbered parameter to search for.</param>
 	/// <returns>The trimmed raw text of the parameter value or <see langword="null"/> if not found.</returns>
-	public string? GetRaw(int number) => this.Find(number)?.GetRaw();
+	public string? GetValueText(int number, bool raw) => this.Find(number)?.GetValueText(raw);
 
 	/// <summary>Get the trimmed raw value of a parameter or <see langword="null"/> if not found.</summary>
 	/// <param name="name">The name of the parameter to search for.</param>
 	/// <returns>The trimmed raw text of the parameter value or <see langword="null"/> if not found.</returns>
-	public string? GetRaw(string name) => this.Find(name)?.GetRaw();
+	public string? GetValueText(string name, bool raw) => this.Find(name)?.GetValueText(raw);
 
 	/// <summary>Gets the parameters with the indexed named for anonymous parameters.</summary>
 	/// <returns>A tuple containing the parameter name as well as the parameter itself.</returns>
@@ -374,12 +374,12 @@ public class TemplateNode : ITitleNode, IWikiNode
 	/// <summary>Get the trimmed value of a parameter or <see langword="null"/> if not found.</summary>
 	/// <param name="number">The numbered parameter to search for.</param>
 	/// <returns>The trimmed text of the parameter value or <see langword="null"/> if not found.</returns>
-	public string? GetValue(int number) => this.Find(number)?.GetValue();
+	public string? GetValue(int number) => this.Find(number)?.GetValueText(false);
 
 	/// <summary>Get the trimmed value of a parameter or null.</summary>
 	/// <param name="name">The name of the parameter to search for.</param>
 	/// <returns>The trimmed text of the parameter value or <see langword="null"/> if not found.</returns>
-	public string? GetValue(string name) => this.Find(name)?.GetValue();
+	public string? GetValue(string name) => this.Find(name)?.GetValueText(false);
 
 	/// <summary>Checks whether there are any anonymous parameters.</summary>
 	/// <returns><see langword="true"/> if the template contains at least one anonymous parameter; otherwise, <see langword="false"/>.</returns>
@@ -585,7 +585,7 @@ public class TemplateNode : ITitleNode, IWikiNode
 		for (var index = this.Parameters.Count - 1; index >= 0; index--)
 		{
 			var param = this.Parameters[index];
-			if (!param.Anonymous && param.GetValue().Length == 0)
+			if (!param.Anonymous && param.GetValueText(false).Length == 0)
 			{
 				this.Parameters.RemoveAt(index);
 			}
@@ -609,7 +609,7 @@ public class TemplateNode : ITitleNode, IWikiNode
 		for (var index = this.Parameters.Count - 1; index >= 0; index--)
 		{
 			var param = this.Parameters[index];
-			if (!param.Anonymous && param.GetValue().Length == 0 && !set.Contains(param.GetName()!))
+			if (!param.Anonymous && param.GetValueText(false).Length == 0 && !set.Contains(param.GetNameText()!))
 			{
 				this.Parameters.RemoveAt(index);
 			}
@@ -734,7 +734,7 @@ public class TemplateNode : ITitleNode, IWikiNode
 	/// <summary>Returns the value of a template parameter or the default value.</summary>
 	/// <param name="parameterName">The parameter name.</param>
 	/// <returns><see langword="true"/> if the parameter is null or consists entirely of whitespace; otherwise, <see langword="false"/>.</returns>
-	public bool TrueOrFalse(string parameterName) => this.GetRaw(parameterName)?.Length != 0;
+	public bool TrueOrFalse(string parameterName) => this.GetValueText(parameterName, true)?.Length != 0;
 
 	/// <summary>Changes the value of a parameter to the specified value, or adds the parameter if it doesn't exist.</summary>
 	/// <param name="name">The name of the parameter to add.</param>
@@ -786,7 +786,7 @@ public class TemplateNode : ITitleNode, IWikiNode
 	{
 		if (this.Find(name) is ParameterNode parameter)
 		{
-			if (parameter.GetValue().Length == 0)
+			if (parameter.GetValueText(false).Length == 0)
 			{
 				parameter.SetValue(value, paramFormat);
 			}

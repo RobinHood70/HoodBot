@@ -11,7 +11,7 @@ using RobinHood70.Robby;
 using RobinHood70.Robby.Design;
 
 [method: JobInfo("Create Effects", "", "Blades")]
-internal class BladesEffects(JobManager jobManager) : EditJob(jobManager)
+internal sealed class BladesEffects(JobManager jobManager) : EditJob(jobManager)
 {
 	#region Static Fields
 	private static readonly HashSet<string> IgnoreList = new(StringComparer.Ordinal)

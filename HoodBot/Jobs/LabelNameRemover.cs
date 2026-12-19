@@ -7,7 +7,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Label Name Fixer")]
-internal class LabelNameRemover(JobManager jobManager) : TemplateJob(jobManager)
+internal sealed class LabelNameRemover(JobManager jobManager) : TemplateJob(jobManager)
 {
 	#region Protected Override Properties
 	protected override string TemplateName => "Online Collectible Summary";

@@ -8,7 +8,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Categorize Uncategorized Files", "Maintenance")]
-internal class CategorizeUncatFiles(JobManager jobManager) : ParsedPageJob(jobManager)
+internal sealed class CategorizeUncatFiles(JobManager jobManager) : ParsedPageJob(jobManager)
 {
 	#region Static Fields
 	private static readonly char[] Dash = ['-'];
@@ -38,7 +38,7 @@ internal class CategorizeUncatFiles(JobManager jobManager) : ParsedPageJob(jobMa
 			{
 				headerFound = true;
 			}
-			else if (title.EndsWith(':'))
+			else if (title.EndsWith(':', StringComparison.Ordinal))
 			{
 				headerFound = true;
 				header.Title.Clear();

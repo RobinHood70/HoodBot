@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 
-internal class VariableItem(IReadOnlyDictionary<string, string> dictionary, string? set)
+internal sealed class VariableItem(IReadOnlyDictionary<string, string> dictionary, string? set)
 {
 	#region Public Properties
 	public IReadOnlyDictionary<string, string> Dictionary { get; } = dictionary ?? throw new ArgumentNullException(nameof(dictionary));

@@ -122,7 +122,7 @@ public sealed class Title : IEquatable<Title>, ITitle
 
 	/// <summary>Gets the value corresponding to {{BASEPAGENAME}}.</summary>
 	/// <returns>The name of the base page.</returns>
-	public string BasePageName() => this.Namespace.AllowsSubpages && this.PageName.LastIndexOf('/') is var subPageLoc && subPageLoc > 0
+	public string BasePageName() => this.Namespace.AllowsSubpages && this.PageName.LastIndexOf('/', StringComparison.Ordinal) is var subPageLoc && subPageLoc > 0
 			? this.PageName[..subPageLoc]
 			: this.PageName;
 
@@ -210,7 +210,7 @@ public sealed class Title : IEquatable<Title>, ITitle
 	/// <returns>The name of the subpage.</returns>
 	public string SubPageName() =>
 		this.Namespace.AllowsSubpages &&
-		this.PageName.LastIndexOf('/') + 1 is var subPageLoc &&
+		this.PageName.LastIndexOf('/', StringComparison.Ordinal) + 1 is var subPageLoc &&
 		subPageLoc > 0
 			? this.PageName[subPageLoc..]
 			: this.PageName;

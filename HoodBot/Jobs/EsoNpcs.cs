@@ -192,10 +192,10 @@ internal sealed class EsoNpcs : EditJob
 				locText += '\n';
 				if (template.Find(name) is ParameterNode loc)
 				{
-					var value = loc.GetValue();
+					var value = loc.GetValueText(false);
 					if (!value.OrdinalEquals(locText))
 					{
-						loc.SetValue(loc.IsNullOrWhitespace() ? locText : (value + ", " + locText), ParameterFormat.Copy);
+						loc.SetValue(ParameterNode.IsNullOrWhitespace(loc) ? locText : (value + ", " + locText), ParameterFormat.Copy);
 					}
 				}
 				else
@@ -262,13 +262,13 @@ internal sealed class EsoNpcs : EditJob
 				var template = parsed.FindTemplate("Online NPC Summary");
 				if (this.allowUpdates)
 				{
-					if (template?.Find("city").IsNullOrWhitespace() == true &&
-						template.Find("settlement").IsNullOrWhitespace() &&
-						template.Find("house").IsNullOrWhitespace() &&
-						template.Find("ship").IsNullOrWhitespace() &&
-						template.Find("store").IsNullOrWhitespace() &&
+					if (ParameterNode.IsNullOrWhitespace(template?.Find("city")) &&
+						ParameterNode.IsNullOrWhitespace(template.Find("settlement")) &&
+						ParameterNode.IsNullOrWhitespace(template.Find("house")) &&
+						ParameterNode.IsNullOrWhitespace(template.Find("ship")) &&
+						ParameterNode.IsNullOrWhitespace(template.Find("store")) &&
 						template.Find("loc") is ParameterNode loc &&
-						(loc.IsNullOrWhitespace() || loc.GetValue().OrdinalICEquals("{{huh}}")))
+						(ParameterNode.IsNullOrWhitespace(loc) || loc.GetValueText(false).OrdinalICEquals("{{huh}}")))
 					{
 						this.npcCollection.Add(npc);
 					}

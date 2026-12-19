@@ -76,12 +76,12 @@ internal sealed class LoreLinkResolver : ParsedPageJob
 			{
 				var ns = this.GetNamespace(linkTemplate, page.Title);
 				string term;
-				if (linkTemplate.GetRaw($"{ns.Id}link") is string idLink)
+				if (linkTemplate.GetValueText($"{ns.Id}link", true) is string idLink)
 				{
 					term = idLink;
 					findTitles.TryAdd(TitleFactory.FromUnvalidated(this.Site, term));
 				}
-				else if (linkTemplate.GetRaw(1) is string term1)
+				else if (linkTemplate.GetValueText(1, true) is string term1)
 				{
 					term = term1;
 					findTitles.TryAdd(TitleFactory.FromUnvalidated(ns.BaseNamespace, term));
@@ -140,7 +140,7 @@ internal sealed class LoreLinkResolver : ParsedPageJob
 			return TitleFactory.FromUnvalidated(this.Site, overridden.ToRaw());
 		}
 
-		if (linkTemplate.GetRaw(1) is string pageName)
+		if (linkTemplate.GetValueText(1, true) is string pageName)
 		{
 			Title fullName = TitleFactory.FromUnvalidated(ns.BaseNamespace, pageName);
 			Title parentName = TitleFactory.FromUnvalidated(ns.Parent, pageName);
@@ -189,7 +189,7 @@ internal sealed class LoreLinkResolver : ParsedPageJob
 	{
 		if (linkTemplate.Find("ns_base", "ns_id") is ParameterNode nsBase)
 		{
-			var lookup = nsBase.GetValue();
+			var lookup = nsBase.GetValueText();
 			return this.nsList[lookup];
 		}
 
@@ -215,8 +215,8 @@ internal sealed class LoreLinkResolver : ParsedPageJob
 		}
 
 		var displayText = linkTemplate.PrioritizedFind($"{ns.Id}display", "display", "2") is ParameterNode displayNode
-			? displayNode.GetRaw()
-			: Title.ToLabelName(linkNode.GetRaw());
+			? displayNode.GetValueText(true)
+			: Title.ToLabelName(linkNode.GetValueText(true));
 		var retval = new List<IWikiNode>
 		{
 			parser.Factory.LinkNodeFromParts(link.LinkTarget(), displayText)

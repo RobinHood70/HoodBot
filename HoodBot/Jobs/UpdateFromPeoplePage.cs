@@ -106,7 +106,7 @@ internal sealed partial class UpdateFromPeoplePage : ParsedPageJob
 
 		var city = isSummary ? $"[[TR3:{CityName}|{CityName}]]" : CityName;
 		var cityParam = template.UpdateIfEmpty(CityType, city);
-		var cityText = cityParam.GetValue();
+		var cityText = cityParam.GetValueText(false);
 		if (!this.cityValues.Contains(cityText))
 		{
 			this.warnings.Add($"| {parser.Title} || city || {cityText} || {city}");

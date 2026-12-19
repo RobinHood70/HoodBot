@@ -1,6 +1,6 @@
 ﻿namespace RobinHood70.HoodBot.Jobs.JobModels;
 
-internal class NpcLocationData(long id, string zone, int locCount)
+internal sealed class NpcLocationData(long id, string zone, int locCount)
 {
 	#region Public Properties
 	public long Id { get; } = id;

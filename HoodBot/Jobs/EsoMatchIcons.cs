@@ -14,7 +14,7 @@ using RobinHood70.Robby.Parser;
 using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
-internal class EsoMatchIcons : EditJob
+internal sealed class EsoMatchIcons : EditJob
 {
 	#region Constants
 	private const string MissingFileCategory = "Online-Icons-Missing Original File";

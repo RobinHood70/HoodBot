@@ -131,7 +131,7 @@ public class SiteCapabilities
 		{
 			tryLoc = newLoc;
 			tryPath = tryLoc.OriginalString;
-			tryPath = tryPath[..(tryPath.LastIndexOf('/') + 1)];
+			tryPath = tryPath[..(tryPath.LastIndexOf('/', StringComparison.Ordinal) + 1)];
 		}
 
 		if (tryLoc != null && this.TryApi(tryLoc, fullHost))
@@ -233,7 +233,7 @@ public class SiteCapabilities
 			{
 				rsdLinkFixed = fullHost.Scheme + ':' + rsdLinkFixed;
 			}
-			else if (rsdLinkFixed.StartsWith('/'))
+			else if (rsdLinkFixed.StartsWith('/', StringComparison.Ordinal))
 			{
 				rsdLinkFixed = fullHost.AbsoluteUri.TrimEnd('/') + rsdLinkFixed;
 			}

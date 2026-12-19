@@ -13,7 +13,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Update Lore Book Entries", "Maintenance")]
-internal class UpdateLoreBookLists(JobManager jobManager) : EditJob(jobManager)
+internal sealed class UpdateLoreBookLists(JobManager jobManager) : EditJob(jobManager)
 {
 	#region Private Constants
 	private const string TemplateName = "Lore Book Entry";

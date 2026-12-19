@@ -2,4 +2,4 @@
 
 using System.Collections.Generic;
 
-internal class VariablesResult : List<VariableItem>;
+internal sealed class VariablesResult : List<VariableItem>;

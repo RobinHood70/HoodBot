@@ -109,7 +109,7 @@ internal sealed class UpdateCrownCrateUnknowns(JobManager jobManager) : ParsedPa
 		var sections = parser.ToSections(2);
 		foreach (var section in sections)
 		{
-			var title = section.Header.GetTitle(true) ?? string.Empty;
+			var title = section.Header.GetTitleText(true) ?? string.Empty;
 			sectionDict.Add(title, section);
 		}
 
@@ -168,7 +168,7 @@ internal sealed class UpdateCrownCrateUnknowns(JobManager jobManager) : ParsedPa
 			.FindTemplates(EsoCrateCardList)
 			.SelectMany(template => template.ParameterCluster(2)))
 		{
-			var name = cluster[0].GetValue();
+			var name = cluster[0].GetValueText(false);
 			this.cardInfos.Remove(name);
 		}
 

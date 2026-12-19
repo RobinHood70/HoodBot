@@ -78,7 +78,7 @@ internal sealed class EsoBoundTooltipNote : ParsedPageJob
 			switch (node)
 			{
 				case HeaderNode headerNode:
-					if (headerNode.Level == 2 && (headerNode.GetTitle(true)?.OrdinalEquals("Notes") ?? false))
+					if (headerNode.Level == 2 && (headerNode.GetTitleText(true)?.OrdinalEquals("Notes") ?? false))
 					{
 						commentCount++;
 					}
@@ -130,7 +130,7 @@ internal sealed class EsoBoundTooltipNote : ParsedPageJob
 	private static bool IsValidPage(TemplateNode summaryTemplate, TemplateNode? purchaseTemplate)
 	{
 		var bindType = summaryTemplate.Find("bindtype");
-		if (!bindType.IsNullOrWhitespace())
+		if (!ParameterNode.IsNullOrWhitespace(bindType))
 		{
 			return false;
 		}
@@ -142,12 +142,12 @@ internal sealed class EsoBoundTooltipNote : ParsedPageJob
 		}
 
 		var bundles = summaryTemplate.Find("bundles") ?? purchaseTemplate?.Find("bundles");
-		return !bundles.IsNullOrWhitespace();
+		return !ParameterNode.IsNullOrWhitespace(bundles);
 	}
 
 	private static void RemoveNotesComment(SiteParser parser)
 	{
-		if (parser.Find<HeaderNode>(headerNode => headerNode.Level == 2 && (headerNode.GetTitle(true)?.OrdinalEquals("Notes") ?? false)) is not null)
+		if (parser.Find<HeaderNode>(headerNode => headerNode.Level == 2 && (headerNode.GetTitleText(true)?.OrdinalEquals("Notes") ?? false)) is not null)
 		{
 			return;
 		}

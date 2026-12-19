@@ -38,7 +38,7 @@ internal abstract class ParsedPageJob(JobManager jobManager) : EditJob(jobManage
 
 		if (botTemplate.Find("allow") is ParameterNode allowParam)
 		{
-			var split = allowParam.GetValue().Split(TextArrays.Comma, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+			var split = allowParam.GetValueText(false).Split(TextArrays.Comma, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 			if (split.Contains(botName))
 			{
 				return true;
@@ -47,7 +47,7 @@ internal abstract class ParsedPageJob(JobManager jobManager) : EditJob(jobManage
 
 		if (botTemplate.Find("deny") is ParameterNode denyParam)
 		{
-			var split = denyParam.GetValue().Split(TextArrays.Comma, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+			var split = denyParam.GetValueText(false).Split(TextArrays.Comma, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 			if (split.Contains(botName))
 			{
 				return false;
@@ -56,7 +56,7 @@ internal abstract class ParsedPageJob(JobManager jobManager) : EditJob(jobManage
 
 		if (botTemplate.Find("allowtasks") is ParameterNode allowTasksParam)
 		{
-			var split = allowTasksParam.GetValue().Split(TextArrays.Comma, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+			var split = allowTasksParam.GetValueText(false).Split(TextArrays.Comma, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 			if (split.Contains(this.JobName) || split.Contains(botName + '.' + this.JobName))
 			{
 				return true;
@@ -65,7 +65,7 @@ internal abstract class ParsedPageJob(JobManager jobManager) : EditJob(jobManage
 
 		if (botTemplate.Find("denytasks") is ParameterNode denyTasksParam)
 		{
-			var split = denyTasksParam.GetValue().Split(TextArrays.Comma, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+			var split = denyTasksParam.GetValueText(false).Split(TextArrays.Comma, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 			if (split.Contains(this.JobName) || split.Contains(botName + '.' + this.JobName))
 			{
 				return false;

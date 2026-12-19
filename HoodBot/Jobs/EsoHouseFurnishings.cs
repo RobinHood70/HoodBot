@@ -171,7 +171,7 @@ internal sealed class EsoHouseFurnishings(JobManager jobManager) : ParsedPageJob
 				case ";*":
 					if (parsedLine[1] is TemplateNode furnishing && furnishing.GetTitle(this.Site) == "Template:Furnishing Link")
 					{
-						var link = furnishing.GetRaw(1);
+						var link = furnishing.GetValueText(1, true);
 						var (_, count) = SplitLine(line);
 						itemList.Add($"~{link}~{count}");
 						return null;

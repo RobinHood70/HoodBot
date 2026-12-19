@@ -6,7 +6,7 @@ using RobinHood70.Robby;
 
 /// <summary>Implements the <see cref="ResultHandler" /> class and saves results to a wiki page.</summary>
 /// <seealso cref="ResultHandler" />
-internal class PageResultHandler : ResultHandler
+internal sealed class PageResultHandler : ResultHandler
 {
 	#region Fields
 	private readonly bool saveAsBot;

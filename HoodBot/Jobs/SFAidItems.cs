@@ -82,13 +82,13 @@ internal sealed class SFAidItems : CreateOrUpdateJob<SFItem>
 	{
 		var template = parser.FindTemplate("Item Summary") ?? throw new InvalidOperationException("Item Summary template not found.");
 		var idParam = template.UpdateIfEmpty("editorid", item.EditorId);
-		if (!string.Equals(idParam.GetValue(), item.EditorId, StringComparison.Ordinal))
+		if (!string.Equals(idParam.GetValueText(false), item.EditorId, StringComparison.Ordinal))
 		{
 			throw new InvalidOperationException("Editor ID does not match.");
 		}
 
 		var pagenameParam = template.Find("pagename");
-		var pagename = pagenameParam?.GetValue();
+		var pagename = pagenameParam?.GetValueText(false);
 		if (parser.Title.PageNameEquals(pagename))
 		{
 			pagename = null;
@@ -96,7 +96,7 @@ internal sealed class SFAidItems : CreateOrUpdateJob<SFItem>
 		}
 
 		var titleParam = template.Find("title");
-		var title = titleParam?.GetValue();
+		var title = titleParam?.GetValueText(false);
 		if ((pagename is null && parser.Title.PageNameEquals(title)) || string.Equals(pagename, title, StringComparison.Ordinal))
 		{
 			title = null;
@@ -110,14 +110,14 @@ internal sealed class SFAidItems : CreateOrUpdateJob<SFItem>
 		template.UpdateIfEmpty("image", $"<!--SF-item-{item.Name}.png-->", ParameterFormat.OnePerLine);
 		var defaultImgdesc = title ?? pagename ?? parser.Title.PageName;
 		if (template.Find("imgdesc") is ParameterNode imgdesc &&
-			string.Equals(imgdesc.GetValue(), defaultImgdesc, StringComparison.OrdinalIgnoreCase))
+			string.Equals(imgdesc.GetValueText(false), defaultImgdesc, StringComparison.OrdinalIgnoreCase))
 		{
 			template.Remove("imgdesc");
 		}
 
 		if (template.Find("effect") is ParameterNode effectParam)
 		{
-			var effectText = effectParam.GetValue();
+			var effectText = effectParam.GetValueText(false);
 			if (item.Description.Length > 0)
 			{
 				effectText = effectText.Replace(item.Description, string.Empty, StringComparison.OrdinalIgnoreCase);

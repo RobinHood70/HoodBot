@@ -13,7 +13,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Convert to Online File", "ESO")]
-internal class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
+internal sealed class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 {
 	#region Private Constants
 	private const string AchievementsQuery = "SELECT name FROM achievements WHERE icon != '/esoui/art/icons/icon_missing.dds'";
@@ -313,14 +313,14 @@ internal class OnlineFileParser(JobManager jobManager) : EditJob(jobManager)
 	private string? GetInfoText(TemplateNode info) =>
 		info.Find("description") is not ParameterNode desc ? null :
 		desc.Value.FindTemplate(this.Site, "En") is TemplateNode en && en.Find(1) is ParameterNode enValue ? enValue.ToRaw() :
-		desc.GetRaw();
+		desc.GetValueText(true);
 
 	private IList<IWikiNode>? NodeReplacer(IWikiNode node)
 	{
 		switch (node)
 		{
 			case HeaderNode headerNode:
-				var title = headerNode.GetTitle(true);
+				var title = headerNode.GetTitleText(true);
 				if (LicenseNames.Contains(title))
 				{
 					return [];

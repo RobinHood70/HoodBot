@@ -3,7 +3,7 @@
 using System;
 using RobinHood70.HoodBot.Models;
 
-internal class JobEventArgs(JobInfo job, Exception? e) : EventArgs
+internal sealed class JobEventArgs(JobInfo job, Exception? e) : EventArgs
 {
 	#region Public Properties
 	public bool Abort { get; set; } = e != null; // Default is to abort on exception (whether cancellation or true error), but subscribers can change this.

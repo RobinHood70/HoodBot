@@ -11,7 +11,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Health Replacer", "ESO")]
-internal class EsoHealthReplacer(JobManager jobManager) : ParsedPageJob(jobManager)
+internal sealed class EsoHealthReplacer(JobManager jobManager) : ParsedPageJob(jobManager)
 {
 	#region Static Fields
 	private static readonly Dictionary<string, string> EsoHealthReplacements = new(StringComparer.InvariantCultureIgnoreCase)
@@ -89,7 +89,7 @@ internal class EsoHealthReplacer(JobManager jobManager) : ParsedPageJob(jobManag
 		string? globalReaction = null;
 		foreach (var npcTemplate in parser.FindTemplates("Online NPC Summary"))
 		{
-			var reaction = npcTemplate.Find("reaction")?.GetValue() ?? string.Empty;
+			var reaction = npcTemplate.Find("reaction")?.GetValueText(false) ?? string.Empty;
 			if (globalReaction is null)
 			{
 				globalReaction = reaction;

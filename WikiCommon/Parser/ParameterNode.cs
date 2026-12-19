@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
 #region Public Enumerations
@@ -78,6 +79,16 @@ public class ParameterNode : IWikiNode, IParentNode
 
 	#region Public Static Methods
 
+	/// <summary>Determines whether the specified parameter node is null or whitespace.</summary>
+	/// <returns><see langword="true"/> if the parameter is null or consists entirely of whitespace; otherwise, <see langword="false"/>.</returns>
+	/// <remarks>For the purposes of this method, whitespace is considered to be a single text node with whitespace. Anything else, including HTML comment nodes and other unvalued nodes, will cause this to return <see langword="false"/>.</remarks>
+	public static bool IsNullOrWhitespace([NotNullWhen(false)] ParameterNode? param) => param is null || param.Value.Count switch
+	{
+		0 => true,
+		1 => param.Value[0] is TextNode textNode && textNode.Text.TrimStart().Length == 0,
+		_ => false,
+	};
+
 	/// <summary>Trims a parameter value according to the parameter format provided.</summary>
 	/// <param name="value">The value to trim.</param>
 	/// <param name="paramFormat">The parameter format.</param>
@@ -116,7 +127,7 @@ public class ParameterNode : IWikiNode, IParentNode
 
 	/// <summary>Get the trimmed value of the this.</summary>
 	/// <returns>The trimmed text of the parameter value.</returns>
-	public string? GetName() => this.Name?.ToValue().Trim();
+	public string? GetNameText() => this.Name?.ToValue().Trim();
 
 	/// <summary>Gets the parameter number if it's numeric.</summary>
 	/// <returns>The parameter number if it's an integer; otherwise 0.</returns>
@@ -133,23 +144,11 @@ public class ParameterNode : IWikiNode, IParentNode
 			: 0;
 	}
 
-	/// <summary>Get the trimmed raw value of the this.</summary>
-	/// <returns>The trimmed raw text of the parameter value.</returns>
-	public string GetRaw() => this.Value.ToRaw().Trim();
-
 	/// <summary>Get the trimmed value of the this.</summary>
 	/// <returns>The trimmed text of the parameter value.</returns>
-	public string GetValue() => this.Value.ToValue().Trim();
-
-	/// <summary>Determines whether the specified parameter node is null or whitespace.</summary>
-	/// <returns><see langword="true"/> if the parameter is null or consists entirely of whitespace; otherwise, <see langword="false"/>.</returns>
-	/// <remarks>For the purposes of this method, whitespace is considered to be a single text node with whitespace. Anything else, including HTML comment nodes and other unvalued nodes, will cause this to return <see langword="false"/>.</remarks>
-	public bool IsNullOrWhitespace() => this.Value.Count switch
-	{
-		0 => true,
-		1 => this.Value[0] is TextNode textNode && textNode.Text.TrimStart().Length == 0,
-		_ => false,
-	};
+	public string GetValueText(bool raw) => raw
+		? this.Value.ToRaw().Trim()
+		: this.Value.ToValue().Trim();
 
 	/// <summary>Determines if a parameter is numeric.</summary>
 	/// <returns><see langword="true"/> if the parameter is anonymous or if the parameter name is an integer; otherwise <see langword="false"/>.</returns>
@@ -211,8 +210,8 @@ public class ParameterNode : IWikiNode, IParentNode
 
 	/// <summary>Converts a parameter to its raw key=value format without a leading pipe.</summary>
 	public string ToKeyValue() => this.Name is WikiNodeCollection name
-		? name.ToRaw() + '=' + this.GetRaw()
-		: this.GetRaw();
+		? name.ToRaw() + '=' + this.GetValueText(true)
+		: this.GetValueText(true);
 
 	/// <summary>Updates a parameter only if it's not equal to the existing value, based on the comparer provided.</summary>
 	/// <param name="value">The value to update to.</param>
@@ -220,14 +219,14 @@ public class ParameterNode : IWikiNode, IParentNode
 	/// <param name="comparer">The string comparer to define loose equality.</param>
 	/// <remarks>
 	/// This method can be used for things like case-insensitive checks or removing markup before determining whether the value should be updated.
-	/// Note that the value will still be escaped before being compared, so if you want to compare unescaped values, you should use the <see cref="GetValue()"/> method to get the existing value and compare it to the new value before calling this method.
+	/// Note that the value will still be escaped before being compared, so if you want to compare unescaped values, you should use the <see cref="GetValueText()"/> method to get the existing value and compare it to the new value before calling this method.
 	/// </remarks>
 	public void Update(string value, ParameterFormat paramFormat, IEqualityComparer<string> comparer)
 	{
 		// TODO: Consider unescaping oldText rather than escaping value, since the escaping methods used may not match. The difficulty is that unescaping will be wiki-dependent.
 		ArgumentNullException.ThrowIfNull(value);
 		ArgumentNullException.ThrowIfNull(comparer);
-		var oldText = this.GetValue();
+		var oldText = this.GetValueText(false);
 		value = this.Factory.EscapeParameterText(value, this.Name is null);
 		if (!comparer.Equals(oldText, value))
 		{

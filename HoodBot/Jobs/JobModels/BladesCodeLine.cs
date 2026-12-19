@@ -6,7 +6,7 @@ using System.Globalization;
 using System.Text;
 using RobinHood70.CommonCode;
 
-internal class BladesCodeLine : BladesCodeLineCollection
+internal sealed class BladesCodeLine : BladesCodeLineCollection
 {
 	#region Static Fields
 	private static readonly char[] Quote = ['"'];

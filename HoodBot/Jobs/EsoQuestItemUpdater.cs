@@ -143,7 +143,7 @@ internal sealed class EsoQuestItemUpdater : TemplateJob
 	{
 		// Skip if id parameter is missing, invalid, or doesn't match an item in the dictionary.
 		if (template.Find("id") is not ParameterNode idParam ||
-			!int.TryParse(idParam.GetValue(), this.Site.Culture, out var id) ||
+			!int.TryParse(idParam.GetValueText(false), this.Site.Culture, out var id) ||
 			!this.items.TryGetValue(id, out var item))
 		{
 			return;
@@ -152,7 +152,7 @@ internal sealed class EsoQuestItemUpdater : TemplateJob
 		this.unused.Remove(id);
 		if (template.Find(1) is ParameterNode nameParam)
 		{
-			if (!this.comparer.Equals(nameParam.GetValue(), item.Name))
+			if (!this.comparer.Equals(nameParam.GetValueText(false), item.Name))
 			{
 				nameParam.SetValue(item.Name, ParameterFormat.Copy);
 			}
@@ -171,7 +171,7 @@ internal sealed class EsoQuestItemUpdater : TemplateJob
 
 		if (item.QuestName is not null)
 		{
-			var curValue = template.Find("quest")?.GetValue();
+			var curValue = template.Find("quest")?.GetValueText(false);
 			if (curValue is null ||
 				(!curValue.OrdinalEquals(item.QuestName) &&
 				!(curValue.StartsWith(item.QuestName + " (", StringComparison.Ordinal) && curValue[^1] == ')')))
@@ -182,7 +182,7 @@ internal sealed class EsoQuestItemUpdater : TemplateJob
 
 		if (template.Find(2) is ParameterNode descriptionParam)
 		{
-			if (!this.comparer.Equals(descriptionParam.GetValue(), item.Description))
+			if (!this.comparer.Equals(descriptionParam.GetValueText(false), item.Description))
 			{
 				descriptionParam.SetValue(item.Description, ParameterFormat.Copy);
 			}

@@ -142,7 +142,7 @@ internal sealed class SFMissions : CreateOrUpdateJob<SFMissions.Mission>
 	{
 		var template = parser.FindTemplate("Mission Header") ?? throw new InvalidOperationException("Mission Header template not found.");
 		var idParam = template.UpdateIfEmpty("ID", item.EditorId);
-		if (!idParam.GetValue().OrdinalEquals(item.EditorId))
+		if (!idParam.GetValueText(false).OrdinalEquals(item.EditorId))
 		{
 			throw new InvalidOperationException("Mission EditorID does not match template ID.");
 		}
@@ -362,7 +362,7 @@ internal sealed class SFMissions : CreateOrUpdateJob<SFMissions.Mission>
 		{
 			var parser = new SiteParser(page);
 			var template = parser.FindTemplate("Mission Header");
-			if (template?.GetRaw("ID") is string edid &&
+			if (template?.GetValueText("ID", true) is string edid &&
 				edid.Length > 0 &&
 				!existing.TryAdd(edid, page.Title))
 			{

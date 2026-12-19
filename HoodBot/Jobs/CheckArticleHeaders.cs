@@ -39,7 +39,7 @@ internal sealed class CheckArticleHeaders(JobManager jobManager) : WikiJob(jobMa
 			SiteParser parsedPage = new(page);
 			foreach (var node in parsedPage.HeaderNodes)
 			{
-				var header = node.GetTitle(true);
+				var header = node.GetTitleText(true);
 				if (BadHeaders.Contains(header) && !this.IsException(page, header))
 				{
 					this.WriteLine($"* {SiteLink.ToText(page)} has a {header} header.");

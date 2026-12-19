@@ -58,7 +58,7 @@ internal sealed class CreateFactionRedirects : EditJob
 				var factionTemplates = section.Content.FindTemplates(this.factionsTemplate);
 				foreach (var node in factionTemplates)
 				{
-					var edid = node.GetRaw("edid");
+					var edid = node.GetValueText("edid", true);
 					if (edid != null)
 					{
 						this.CreatePage(factionPage, edid, headerTitle);

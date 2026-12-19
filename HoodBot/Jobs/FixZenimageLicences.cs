@@ -9,7 +9,7 @@ using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
 [method: JobInfo("Fix Zenimage licences", "Maintenance")]
-internal class FixZenimageLicences(JobManager jobManager) : TemplateJob(jobManager)
+internal sealed class FixZenimageLicences(JobManager jobManager) : TemplateJob(jobManager)
 {
 	#region Protected Override Properties
 	protected override string TemplateName { get; } = "Uespimage";

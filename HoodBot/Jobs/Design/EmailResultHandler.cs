@@ -6,7 +6,7 @@ using RobinHood70.Robby;
 
 /// <summary>Implements the <see cref="ResultHandler" /> class and e-mails results to the user if they have e-mail enabled.</summary>
 /// <seealso cref="ResultHandler" />
-internal class EmailResultHandler : ResultHandler
+internal sealed class EmailResultHandler : ResultHandler
 {
 	#region Fields
 	private readonly User user;

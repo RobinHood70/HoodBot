@@ -28,6 +28,6 @@ dotnet_diagnostic.MA0011.severity = suggestion # IFormatProvider is missing
 #dotnet_diagnostic.MA0076.severity = none # Do not use implicit culture-sensitive ToString in interpolated strings
 #dotnet_diagnostic.MA0127.severity = none # Use String.Equals instead of is pattern
 
-[Jobs/**/*.cs]
+[Jobs/*.cs]
 # CA1812: Avoid uninstantiated internal classes
 dotnet_diagnostic.CA1812.severity = none

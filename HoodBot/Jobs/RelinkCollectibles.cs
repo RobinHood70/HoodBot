@@ -9,7 +9,7 @@ using RobinHood70.Robby.Design;
 using RobinHood70.WikiCommon;
 using RobinHood70.WikiCommon.Parser;
 
-internal class RelinkCollectibles : MovePagesJob
+internal sealed class RelinkCollectibles : MovePagesJob
 {
 	#region Static Fields
 	private static readonly string[] AntiquityTitles = ["Online:Antiquity Furnishings", "Online:Antique Maps"];

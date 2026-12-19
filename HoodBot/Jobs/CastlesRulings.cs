@@ -366,7 +366,7 @@ internal sealed partial class CastlesRulings : CreateOrUpdateJob<CastlesRulings.
 			}
 		}
 
-		retval.Sort((r1, r2) => r1.Name.CompareTo(r2.Name));
+		retval.Sort((r1, r2) => r1.Name.CompareTo(r2.Name, StringComparison.CurrentCulture));
 
 		return retval;
 	}

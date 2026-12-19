@@ -213,7 +213,7 @@ internal sealed class SFCreatures : CreateOrUpdateJob<SFCreatures.Creature>
 			var template = parser.FindTemplate("Creature Summary");
 			if (template is not null)
 			{
-				var name = template.GetRaw("titlename") ?? page.Title.LabelName();
+				var name = template.GetValueText("titlename", true) ?? page.Title.LabelName();
 				if (!titleMap.TryAdd(name, page.Title))
 				{
 					titleMap.Add(page.Title.PageName, page.Title);

@@ -350,7 +350,7 @@ internal sealed partial class EsoFurnishingUpdater : CreateOrUpdateJob<Furnishin
 	{
 		if (template.Find("behavior") is ParameterNode behavior)
 		{
-			var list = new List<string>(behavior.GetValue().Split(TextArrays.Comma));
+			var list = new List<string>(behavior.GetValueText(false).Split(TextArrays.Comma));
 			for (var i = list.Count - 1; i >= 0; i--)
 			{
 				list[i] = list[i].Trim();
@@ -527,7 +527,7 @@ internal sealed partial class EsoFurnishingUpdater : CreateOrUpdateJob<Furnishin
 		if (template.Find(plural, parameterName) is ParameterNode param)
 		{
 			param.SetName(plural);
-			var curText = param.GetValue().AsSpan();
+			var curText = param.GetValueText(false).AsSpan();
 			var splitOn = curText.Contains('~') ? '~' : ',';
 			var list = new List<(string Name, int Value)>();
 			var isName = true;

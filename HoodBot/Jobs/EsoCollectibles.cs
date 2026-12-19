@@ -223,7 +223,7 @@ internal sealed class EsoCollectibles : CreateOrUpdateJob<Collectible>
 		}
 
 		if (template.Find("name") is ParameterNode nameParam &&
-			nameParam.GetValue().Length != 0)
+			nameParam.GetValueText(false).Length != 0)
 		{
 			template.RenameParameter("name", "nickname");
 		}
@@ -362,7 +362,7 @@ internal sealed class EsoCollectibles : CreateOrUpdateJob<Collectible>
 		{
 			foreach (var parameter in template.ParameterCluster(2))
 			{
-				var title = parameter[0].GetValue();
+				var title = parameter[0].GetValueText(false);
 				if (!this.crateTiers.TryGetValue(title, out var allTiers))
 				{
 					allTiers = [];
