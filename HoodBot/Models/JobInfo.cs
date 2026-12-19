@@ -6,7 +6,7 @@ using System.Reflection;
 using RobinHood70.CommonCode;
 using RobinHood70.HoodBot.Jobs;
 
-public sealed class JobInfo : IEquatable<JobInfo>
+internal sealed class JobInfo : IEquatable<JobInfo>
 {
 	#region Constructors
 	private JobInfo(ConstructorInfo constructor, JobInfoAttribute jobInfo)
@@ -82,7 +82,17 @@ public sealed class JobInfo : IEquatable<JobInfo>
 
 	#region Public Methods
 	public bool Equals(JobInfo? other) => other != null && this.Constructor == other.Constructor;
+	#endregion
 
+	#region Public Override Methods
+	public override bool Equals(object? obj) => this.Equals(obj as JobInfo);
+
+	public override int GetHashCode() => this.Constructor.GetHashCode();
+
+	public override string? ToString() => this.Name;
+	#endregion
+
+	#region Internal Methods
 	internal WikiJob Instantiate(JobManager jobManager)
 	{
 		ArgumentNullException.ThrowIfNull(jobManager);
@@ -97,13 +107,5 @@ public sealed class JobInfo : IEquatable<JobInfo>
 
 		return (WikiJob)this.Constructor.Invoke([.. objectList]);
 	}
-	#endregion
-
-	#region Public Override Methods
-	public override bool Equals(object? obj) => this.Equals(obj as JobInfo);
-
-	public override int GetHashCode() => this.Constructor.GetHashCode();
-
-	public override string? ToString() => this.Name;
 	#endregion
 }

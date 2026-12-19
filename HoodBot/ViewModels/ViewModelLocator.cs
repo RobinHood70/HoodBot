@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using RobinHood70.HoodBot.Views;
 
-public class ViewModelLocator
+internal class ViewModelLocator
 {
 	#region Private Fields
 	private readonly IServiceProvider serviceProvider = App.ServiceProvider;

@@ -15,7 +15,7 @@ using RobinHood70.HoodBot.Views;
 using static System.Environment;
 
 /// <summary>Interaction logic for App.xaml.</summary>
-public partial class App : Application
+internal sealed partial class App : Application
 {
 	#region Static Fields
 	// Although this is IDisposable, we don't implement IDisposable here, instead using the OnStartup and OnExit methods to effectively do the same thing.
@@ -26,22 +26,22 @@ public partial class App : Application
 	#endregion
 
 	#region Public Static Properties
-	public static string AppFolder { get; } = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!;
+	internal static string AppFolder { get; } = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!;
 
-	public static AppSettings AppSettings { get; } = Settings.Load<AppSettings>();
+	internal static AppSettings AppSettings { get; } = Settings.Load<AppSettings>();
 
-	public static IConfigurationRoot ConfigurationRoot { get; } = new ConfigurationBuilder()
+	internal static IConfigurationRoot ConfigurationRoot { get; } = new ConfigurationBuilder()
 		.SetBasePath(AppFolder)
 		.AddJsonFile("connectionStrings.json", false, false)
 		.Build();
 
-	public static ViewModelLocator Locator => ViewModelLocator.Instance;
+	internal static ViewModelLocator Locator => ViewModelLocator.Instance;
 
-	public static IServiceProvider ServiceProvider { get; } = AppHost.Services;
+	internal static IServiceProvider ServiceProvider { get; } = AppHost.Services;
 
-	public static string UserFolder { get; } = Path.Combine(GetFolderPath(SpecialFolder.ApplicationData, SpecialFolderOption.Create), nameof(HoodBot));
+	internal static string UserFolder { get; } = Path.Combine(GetFolderPath(SpecialFolder.ApplicationData, SpecialFolderOption.Create), nameof(HoodBot));
 
-	public static UserSettings UserSettings { get; } = Settings.Load<UserSettings>();
+	internal static UserSettings UserSettings { get; } = Settings.Load<UserSettings>();
 	#endregion
 
 	#region Public Static Methods

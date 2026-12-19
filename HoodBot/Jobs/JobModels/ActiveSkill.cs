@@ -13,7 +13,7 @@ using RobinHood70.WikiCommon.Parser;
 internal sealed class ActiveSkill(string name, string pageName, string skillClass, string skillLine, int learnedLevel, string skillType) : Skill(name, pageName, skillClass, skillLine)
 {
 	#region Fields
-	private Morph? baseSkill = null;
+	private Morph? baseSkill;
 	#endregion
 
 	#region Public Properties

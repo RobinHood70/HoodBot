@@ -6,6 +6,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
 #region Public Enumerations
+
 /// <summary>The format to use when adding new parameters or reformatting existing ones.</summary>
 public enum ParameterFormat
 {
@@ -146,9 +147,7 @@ public class ParameterNode : IWikiNode, IParentNode
 
 	/// <summary>Get the trimmed value of the this.</summary>
 	/// <returns>The trimmed text of the parameter value.</returns>
-	public string GetValueText(bool raw) => raw
-		? this.Value.ToRaw().Trim()
-		: this.Value.ToValue().Trim();
+	public string GetValueText(bool raw) => new WikiTextVisitor(raw).Build(this.Value);
 
 	/// <summary>Determines if a parameter is numeric.</summary>
 	/// <returns><see langword="true"/> if the parameter is anonymous or if the parameter name is an integer; otherwise <see langword="false"/>.</returns>
@@ -219,7 +218,7 @@ public class ParameterNode : IWikiNode, IParentNode
 	/// <param name="comparer">The string comparer to define loose equality.</param>
 	/// <remarks>
 	/// This method can be used for things like case-insensitive checks or removing markup before determining whether the value should be updated.
-	/// Note that the value will still be escaped before being compared, so if you want to compare unescaped values, you should use the <see cref="GetValueText()"/> method to get the existing value and compare it to the new value before calling this method.
+	/// Note that the value will still be escaped before being compared, so if you want to compare unescaped values, you should use the <see cref="GetValueText(bool)"/> method to get the existing value and compare it to the new value before calling this method.
 	/// </remarks>
 	public void Update(string value, ParameterFormat paramFormat, IEqualityComparer<string> comparer)
 	{

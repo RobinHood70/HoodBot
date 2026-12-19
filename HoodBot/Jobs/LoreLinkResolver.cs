@@ -189,7 +189,7 @@ internal sealed class LoreLinkResolver : ParsedPageJob
 	{
 		if (linkTemplate.Find("ns_base", "ns_id") is ParameterNode nsBase)
 		{
-			var lookup = nsBase.GetValueText();
+			var lookup = nsBase.GetValueText(false);
 			return this.nsList[lookup];
 		}
 

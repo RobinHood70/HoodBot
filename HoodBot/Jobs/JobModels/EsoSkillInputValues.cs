@@ -11,16 +11,16 @@ internal sealed class EsoSkillInputValues(int defaultArmor, int defaultDamage, i
 	#endregion
 
 	#region Public Properties
-	public int AnimalCompanionSkills { get; } = 0;
+	public int AnimalCompanionSkills { get; }
 
 	public int ArmorTypes =>
 		(this.HeavyArmorPieces.HasValue ? 1 : 0) +
 		(this.MediumArmorPieces.HasValue ? 1 : 0) +
 		(this.LightArmorPieces.HasValue ? 1 : 0);
 
-	public int AssassinSkills { get; } = 0;
+	public int AssassinSkills { get; }
 
-	public int BoneTyrantSkills { get; } = 0;
+	public int BoneTyrantSkills { get; }
 
 	public object[] ChannelDamageDone { get; } = [];
 
@@ -28,31 +28,31 @@ internal sealed class EsoSkillInputValues(int defaultArmor, int defaultDamage, i
 
 	public object[] Damage { get; } = [];
 
-	public int DamageShield { get; } = 0;
+	public int DamageShield { get; }
 
 	public object[] DotDamageDone { get; } = [];
 
-	public int DraconicPowerSkills { get; } = 0;
+	public int DraconicPowerSkills { get; }
 
 	public int EffectiveLevel { get; } = defaultLevel;
 
-	public int FightersGuildSkills { get; } = 0;
+	public int FightersGuildSkills { get; }
 
-	public int GraveLordSkills { get; } = 0;
+	public int GraveLordSkills { get; }
 
-	public int GreenBalanceSkills { get; } = 0;
+	public int GreenBalanceSkills { get; }
 
 	public object[] Healing { get; } = [new object[] { "Done", 0 }];
 
 	public int Health { get; } = defaultHealth;
 
-	public int? HeavyArmorPieces { get; } = null;
+	public int? HeavyArmorPieces { get; }
 
-	public int HeraldoftheTomeSkills { get; } = 0;
+	public int HeraldoftheTomeSkills { get; }
 
-	public int? LightArmorPieces { get; } = null;
+	public int? LightArmorPieces { get; }
 
-	public int MagesGuildSkills { get; } = 0;
+	public int MagesGuildSkills { get; }
 
 	public int Magicka { get; } = defaultMagStam;
 
@@ -60,13 +60,13 @@ internal sealed class EsoSkillInputValues(int defaultArmor, int defaultDamage, i
 
 	public int MaxStat => Math.Max(this.Magicka, this.Stamina);
 
-	public int? MediumArmorPieces { get; } = null;
+	public int? MediumArmorPieces { get; }
 
 	public int PhysicalResist { get; } = defaultArmor;
 
-	public int ShadowSkills { get; } = 0;
+	public int ShadowSkills { get; }
 
-	public int SiphoningSkills { get; } = 0;
+	public int SiphoningSkills { get; }
 
 	public object[] SkillDamage { get; } = [];
 
@@ -74,9 +74,9 @@ internal sealed class EsoSkillInputValues(int defaultArmor, int defaultDamage, i
 
 	public object[] SkillSpellDamage { get; } = [];
 
-	public int SoldierofApocryphaSkills { get; } = 0;
+	public int SoldierofApocryphaSkills { get; }
 
-	public int SorcererSkills { get; } = 0;
+	public int SorcererSkills { get; }
 
 	public int SpellDamage { get; } = defaultDamage;
 
@@ -84,12 +84,12 @@ internal sealed class EsoSkillInputValues(int defaultArmor, int defaultDamage, i
 
 	public int Stamina { get; } = defaultMagStam;
 
-	public int SupportSkills { get; } = 0;
+	public int SupportSkills { get; }
 
 	public int WeaponDamage { get; } = defaultDamage;
 
-	public int WeaponPower { get; } = 0;
+	public int WeaponPower { get; }
 
-	public int WintersEmbraceSkills { get; } = 0;
+	public int WintersEmbraceSkills { get; }
 	#endregion
 }

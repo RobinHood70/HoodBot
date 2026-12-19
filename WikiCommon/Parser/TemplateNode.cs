@@ -337,11 +337,13 @@ public class TemplateNode : ITitleNode, IWikiNode
 
 	/// <summary>Get the trimmed raw value of a parameter or <see langword="null"/> if not found.</summary>
 	/// <param name="number">The numbered parameter to search for.</param>
+	/// <param name="raw">Whether to get the full raw text or the half-parsed text.</param>
 	/// <returns>The trimmed raw text of the parameter value or <see langword="null"/> if not found.</returns>
 	public string? GetValueText(int number, bool raw) => this.Find(number)?.GetValueText(raw);
 
 	/// <summary>Get the trimmed raw value of a parameter or <see langword="null"/> if not found.</summary>
 	/// <param name="name">The name of the parameter to search for.</param>
+	/// <param name="raw">Whether to get the full raw text or the half-parsed text.</param>
 	/// <returns>The trimmed raw text of the parameter value or <see langword="null"/> if not found.</returns>
 	public string? GetValueText(string name, bool raw) => this.Find(name)?.GetValueText(raw);
 
@@ -465,7 +467,6 @@ public class TemplateNode : ITitleNode, IWikiNode
 			}
 		}
 	}
-
 
 	/// <summary>Gets the highest-priority match based on the order of <paramref name="parameterNames"/> and returns that value or <see langword="null"/>.</summary>
 	/// <param name="parameterNames">The case-sensitive names of the parameters to search for.</param>
@@ -623,7 +624,6 @@ public class TemplateNode : ITitleNode, IWikiNode
 	/// <remarks>In the event of a duplicate parameter, all parameters with the same name will be removed.</remarks>
 	public bool RemoveIfValue(string parameterName, Predicate<WikiNodeCollection?> condition)
 	{
-
 		ArgumentNullException.ThrowIfNull(parameterName);
 		ArgumentNullException.ThrowIfNull(condition);
 		return condition(this.Find(parameterName)?.Value) && this.Remove(parameterName);

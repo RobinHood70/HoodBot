@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 using RobinHood70.HoodBot.Design;
 
 // Note: password security for this class is minimal and fairly easily reversed. If this is a concern, it's recommended not to store passwords and instead enter them manually every time.
-public sealed class WikiInfo : IJsonSubSetting<WikiInfo>
+internal sealed class WikiInfo : IJsonSubSetting<WikiInfo>
 {
 	#region Public Constants
 	public const int DefaultMaxLag = 5;

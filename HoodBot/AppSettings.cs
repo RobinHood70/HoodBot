@@ -7,7 +7,7 @@ using Newtonsoft.Json.Linq;
 using RobinHood70.HoodBot.Design;
 using RobinHood70.HoodBot.Models;
 
-public class AppSettings : IJsonSettings<AppSettings>
+internal class AppSettings : IJsonSettings<AppSettings>
 {
 	#region Public Properties
 	public IList<WikiInfo> DefaultWikis { get; } = [];

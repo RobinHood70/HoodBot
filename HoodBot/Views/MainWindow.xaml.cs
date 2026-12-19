@@ -1,9 +1,11 @@
 ﻿namespace RobinHood70.HoodBot.Views;
 
+using System.Diagnostics.CodeAnalysis;
 using System.Windows;
 
 /// <summary>Interaction logic for MainWindow.xaml.</summary>
-public partial class MainWindow : Window
+[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Instantiated via XAML")]
+internal sealed partial class MainWindow : Window
 {
 	#region Constructors
 	public MainWindow()

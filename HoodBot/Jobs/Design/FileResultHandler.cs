@@ -1,11 +1,13 @@
 ﻿namespace RobinHood70.HoodBot.Jobs.Design;
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 
 /// <summary>Implements the <see cref="ResultHandler" /> class and stores results in a local file.</summary>
 /// <seealso cref="ResultHandler" />
+[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Optional component")]
 internal sealed class FileResultHandler : ResultHandler
 {
 	#region Fields

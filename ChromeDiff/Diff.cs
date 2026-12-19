@@ -80,6 +80,13 @@ public class Diff : IDiffViewer, IDisposable
 		diffButton?.Submit();
 	}
 
+	public void Dispose()
+	{
+		// Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+		this.Dispose(disposing: true);
+		GC.SuppressFinalize(this);
+	}
+
 	public bool Validate()
 	{
 		if (!OperatingSystem.IsWindows())
@@ -136,13 +143,6 @@ public class Diff : IDiffViewer, IDisposable
 			this.disposed = true;
 		}
 	}
-
-	public void Dispose()
-	{
-		// Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
-		this.Dispose(disposing: true);
-		GC.SuppressFinalize(this);
-	}
 	#endregion
 
 	#region Private Methods
@@ -173,8 +173,8 @@ public class Diff : IDiffViewer, IDisposable
 
 	private IWebElement WaitForElement(By condition)
 	{
-		Debug.Assert(condition is not null);
-		Debug.Assert(this.driver is not null);
+		Debug.Assert(condition is not null, "Condition is null.");
+		Debug.Assert(this.driver is not null, "Driver is null.");
 
 		var wait = new WebDriverWait(this.driver, TimeSpan.FromSeconds(10));
 		return wait.Until(drv =>

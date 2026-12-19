@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,7 +21,8 @@ using RobinHood70.HoodBot.Views;
 using RobinHood70.HoodBotPlugins;
 using RobinHood70.Robby;
 
-public partial class MainViewModel : ObservableRecipient
+[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Instantiated via XAML")]
+internal partial class MainViewModel : ObservableRecipient
 {
 	#region Static Fields
 	private static readonly Brush ProgressBarGreen = new SolidColorBrush(Color.FromArgb(255, 6, 176, 37));

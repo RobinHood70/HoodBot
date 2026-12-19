@@ -3,7 +3,7 @@
 using System.Windows;
 
 /// <summary>Interaction logic for EditSettings.xaml.</summary>
-public partial class SettingsWindow : Window
+internal sealed partial class SettingsWindow : Window
 {
 	public SettingsWindow()
 	{

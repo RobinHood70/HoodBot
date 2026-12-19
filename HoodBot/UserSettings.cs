@@ -11,7 +11,7 @@ using RobinHood70.HoodBot.Design;
 using RobinHood70.HoodBot.Models;
 using RobinHood70.HoodBot.ViewModels;
 
-public class UserSettings : IJsonSettings<UserSettings>
+internal class UserSettings : IJsonSettings<UserSettings>
 {
 	#region Constructors
 	public UserSettings()

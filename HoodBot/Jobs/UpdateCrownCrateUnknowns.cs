@@ -109,7 +109,7 @@ internal sealed class UpdateCrownCrateUnknowns(JobManager jobManager) : ParsedPa
 		var sections = parser.ToSections(2);
 		foreach (var section in sections)
 		{
-			var title = section.Header.GetTitleText(true) ?? string.Empty;
+			var title = section.Header?.GetTitleText(true) ?? string.Empty;
 			sectionDict.Add(title, section);
 		}
 

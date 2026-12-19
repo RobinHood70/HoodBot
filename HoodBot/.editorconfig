@@ -3,6 +3,8 @@
 # Code files
 [*.{cs,vb}]
 
+dotnet_diagnostic.CA2100.severity = none
+
 # MA0182: Internal type is apparently never used. If so, remove it from the assembly.
 dotnet_diagnostic.MA0182.severity = none
 

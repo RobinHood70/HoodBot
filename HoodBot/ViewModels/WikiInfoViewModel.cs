@@ -6,7 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using RobinHood70.HoodBot.Models;
 
 // TODO: Spit into separate model and viewmodel. Model should take care of saving/loading data (or use HostBuilder in App).
-public sealed partial class WikiInfoViewModel : ObservableObject, IEditableObject
+internal sealed partial class WikiInfoViewModel : ObservableObject, IEditableObject
 {
 	#region Constructors
 	public WikiInfoViewModel()

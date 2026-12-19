@@ -1,11 +1,13 @@
 ﻿namespace RobinHood70.HoodBot.Controls;
 
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 
 /// <summary>Interaction logic for NumericUpDown.xaml.</summary>
-public partial class NumericUpDown : UserControl
+[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Instantiated via XAML")]
+internal sealed partial class NumericUpDown : UserControl
 {
 	#region Public Static Fields
 	private static readonly DependencyProperty MaximumProperty = DependencyProperty.Register("Maximum", typeof(int), typeof(NumericUpDown), new PropertyMetadata(10000));

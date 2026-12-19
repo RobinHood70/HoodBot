@@ -5,7 +5,7 @@ using System.Reflection;
 using RobinHood70.CommonCode;
 using RobinHood70.HoodBot.Jobs;
 
-public sealed class ConstructorParameter : IEquatable<ConstructorParameter>
+internal sealed class ConstructorParameter : IEquatable<ConstructorParameter>
 {
 	#region Constructors
 	public ConstructorParameter(ParameterInfo parameter)

@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
 using RobinHood70.CommonCode;
 
-public class TreeNode : ObservableObject
+internal class TreeNode : ObservableObject
 {
 	#region Fields
 	private readonly List<TreeNode> children = [];

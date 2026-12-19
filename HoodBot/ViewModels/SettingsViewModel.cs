@@ -2,6 +2,7 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -13,7 +14,8 @@ using RobinHood70.Robby;
 using RobinHood70.WallE.Clients;
 
 // TODO: Re-examine WikiInfo vs MaxLaggableWikiInfo. Need to handle it better.
-public class SettingsViewModel : ObservableRecipient, IEditableObject
+[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Instantiated via XAML")]
+internal class SettingsViewModel : ObservableRecipient, IEditableObject
 {
 	#region Fields
 	private readonly IMediaWikiClient client = new SimpleClient(CancellationToken.None);

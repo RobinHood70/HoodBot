@@ -32,6 +32,7 @@ public class Page : ITitle
 	private readonly Dictionary<string, string> properties = new(StringComparer.Ordinal);
 	private readonly List<Revision> revisions = [];
 	private readonly List<Title> templates = [];
+	private readonly Dictionary<string, ProtectionEntry> protections = new(StringComparer.OrdinalIgnoreCase);
 	private bool? isRedirect;
 	private string text = string.Empty;
 	#endregion
@@ -231,7 +232,7 @@ public class Page : ITitle
 
 	/// <summary>Gets the protection entries for the page.</summary>
 	/// <value>The protection entries.</value>
-	public IReadOnlyDictionary<string, ProtectionEntry> Protections { get; } = new Dictionary<string, ProtectionEntry>(StringComparer.OrdinalIgnoreCase);
+	public IReadOnlyDictionary<string, ProtectionEntry> Protections => this.protections;
 
 	/// <summary>Gets the page revisions, if they were requested in the last load operation.</summary>
 	/// <value>The revisions list.</value>
@@ -494,7 +495,6 @@ public class Page : ITitle
 
 	private void PopulateInfo(PageItem pageItem)
 	{
-		var protections = (Dictionary<string, ProtectionEntry>)this.Protections;
 		if (pageItem.Info is PageInfo info)
 		{
 			this.CanonicalPath = info.CanonicalUrl;
@@ -507,7 +507,7 @@ public class Page : ITitle
 			this.text = this.CurrentRevisionId == 0 ? string.Empty : this.CurrentRevision?.Text ?? string.Empty;
 			foreach (var protItem in pageItem.Info.Protections)
 			{
-				protections.Add(protItem.Type, new ProtectionEntry(protItem));
+				this.protections.Add(protItem.Type, new ProtectionEntry(protItem));
 			}
 		}
 		else
@@ -517,7 +517,7 @@ public class Page : ITitle
 			this.EditPath = null;
 			this.IsNew = false;
 			this.isRedirect = false;
-			protections.Clear();
+			this.protections.Clear();
 			this.StartTimestamp = this.Site.AbstractionLayer.CurrentTimestamp;
 			this.text = string.Empty;
 		}

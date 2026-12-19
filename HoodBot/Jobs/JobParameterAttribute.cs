@@ -1,9 +1,11 @@
 ﻿namespace RobinHood70.HoodBot.Jobs;
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false, Inherited = true)]
-public class JobParameterAttribute : Attribute
+[SuppressMessage("Performance", "CA1813:Avoid unsealed attributes", Justification = "Is inherited from.")]
+internal class JobParameterAttribute : Attribute
 {
 	public object? DefaultValue { get; set; }
 

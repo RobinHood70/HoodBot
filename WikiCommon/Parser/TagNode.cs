@@ -51,7 +51,6 @@ public class TagNode(string name, string? attributes, string? innerText, string?
 	public void Accept(IWikiNodeVisitor visitor) => visitor?.Visit(this);
 
 	/// <summary>Gets the attributes from a tag.</summary>
-	/// <param name="tag">The tag to examine.</param>
 	/// <returns>The list of attributes on the specified tag. Name-only tags will be returned as [name] = null.</returns>
 	/// <remarks>This is a very simple Regex-based solution that should cover the vast majority of tags. For complete HTML compliance, you'll need to use another method.</remarks>
 	public IReadOnlyList<KeyValuePair<string, string?>> GetAttributeList()

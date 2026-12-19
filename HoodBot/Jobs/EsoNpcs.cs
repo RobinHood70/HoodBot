@@ -256,33 +256,35 @@ internal sealed class EsoNpcs : EditJob
 				// TODO: If possible, merge page.PreviouslyDeleted with Deleted log for consistency. Can also remove DeletedRevisions at that point or demote them to a custom check.
 			};
 
-			if (issue == null)
+			if (issue is null)
 			{
 				SiteParser parsed = new(page);
 				var template = parsed.FindTemplate("Online NPC Summary");
-				if (this.allowUpdates)
+				if (template is null)
 				{
-					if (ParameterNode.IsNullOrWhitespace(template?.Find("city")) &&
-						ParameterNode.IsNullOrWhitespace(template.Find("settlement")) &&
-						ParameterNode.IsNullOrWhitespace(template.Find("house")) &&
-						ParameterNode.IsNullOrWhitespace(template.Find("ship")) &&
-						ParameterNode.IsNullOrWhitespace(template.Find("store")) &&
-						template.Find("loc") is ParameterNode loc &&
-						(ParameterNode.IsNullOrWhitespace(loc) || loc.GetValueText(false).OrdinalICEquals("{{huh}}")))
+					if (this.allowUpdates)
 					{
-						this.npcCollection.Add(npc);
+						if (page.IsMissing)
+						{
+							this.npcCollection.Add(npc);
+						}
+						else
+						{
+							issue = "is already a content page without an Online NPC Summary";
+						}
 					}
 				}
-				else if (template is null)
+				else if (
+					this.allowUpdates &&
+					ParameterNode.IsNullOrWhitespace(template.Find("city")) &&
+					ParameterNode.IsNullOrWhitespace(template.Find("settlement")) &&
+					ParameterNode.IsNullOrWhitespace(template.Find("house")) &&
+					ParameterNode.IsNullOrWhitespace(template.Find("ship")) &&
+					ParameterNode.IsNullOrWhitespace(template.Find("store")) &&
+					template.Find("loc") is ParameterNode loc &&
+					(loc.ToValue().Length == 0 || loc.GetValueText(false).OrdinalICEquals("{{huh}}")))
 				{
-					if (page.IsMissing)
-					{
-						this.npcCollection.Add(npc);
-					}
-					else
-					{
-						issue = "is already a content page without an Online NPC Summary";
-					}
+					this.npcCollection.Add(npc);
 				}
 			}
 

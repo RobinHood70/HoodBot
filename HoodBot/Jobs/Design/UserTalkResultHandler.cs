@@ -1,10 +1,12 @@
 ﻿namespace RobinHood70.HoodBot.Jobs.Design;
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using RobinHood70.Robby;
 
 /// <summary>Implements the <see cref="ResultHandler" /> class and saves results to a new section of a user's talk page.</summary>
 /// <seealso cref="ResultHandler" />
+[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Optional component")]
 internal sealed class UserTalkResultHandler : ResultHandler
 {
 	#region Fields
