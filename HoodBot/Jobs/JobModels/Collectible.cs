@@ -20,7 +20,7 @@ internal sealed class Collectible(long id, string name, string nickName, string 
 
 	public string Name { get; } = name;
 
-	public IList<IWikiNode>? NewContent { get; private set; }
+	public IList<IWikiNode>? NewContent { get; }
 
 	public string NickName { get; } = nickName;
 

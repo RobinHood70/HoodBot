@@ -26,7 +26,7 @@ internal sealed class Cost(string value, string mechanicText)
 	public override string ToString()
 	{
 		var sb = new StringBuilder();
-		if (this.Value is null || this.Value.Length == 0)
+		if (string.IsNullOrEmpty(this.Value))
 		{
 			return "Free";
 		}

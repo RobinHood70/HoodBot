@@ -45,7 +45,7 @@ internal static class EsoSkillTooltips
 			case CoefficientTypes.LightArmor:
 				if (inputValues.LightArmorPieces is int lightArmor)
 				{
-					retval = coef.A * lightArmor + coef.C;
+					retval = (coef.A * lightArmor) + coef.C;
 				}
 				else
 				{
@@ -56,7 +56,7 @@ internal static class EsoSkillTooltips
 			case CoefficientTypes.MediumArmor:
 				if (inputValues.MediumArmorPieces is int mediumArmor)
 				{
-					retval = coef.A * mediumArmor + coef.C;
+					retval = (coef.A * mediumArmor) + coef.C;
 				}
 				else
 				{
@@ -67,7 +67,7 @@ internal static class EsoSkillTooltips
 			case CoefficientTypes.HeavyArmor: // Heavy Armor
 				if (inputValues.HeavyArmorPieces is int heavyArmor)
 				{
-					retval = coef.A * heavyArmor + coef.C;
+					retval = (coef.A * heavyArmor) + coef.C;
 				}
 				else
 				{
@@ -185,7 +185,7 @@ internal static class EsoSkillTooltips
 				}
 				else
 				{
-					retval = Math.Min(Math.Floor(coef.A * inputValues.Magicka) * (1.0 + coef.B * inputValues.LightArmorPieces.Value), coef.C * inputValues.Health);  // TODO: Check rounding order
+					retval = Math.Min(Math.Floor(coef.A * inputValues.Magicka) * (1.0 + (coef.B * inputValues.LightArmorPieces.Value)), coef.C * inputValues.Health);  // TODO: Check rounding order
 				}
 
 				break;

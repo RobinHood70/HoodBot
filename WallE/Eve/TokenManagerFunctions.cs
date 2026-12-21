@@ -23,7 +23,7 @@ internal static class TokenManagerFunctions
 			type = replaceWith;
 		}
 
-		return !validTypes.Contains(type) ? throw new ArgumentException(paramName: nameof(type), message: EveMessages.BadTokenRequest) : type;
+		return !validTypes.Contains(type) ? throw new ArgumentException(message: EveMessages.BadTokenRequest, paramName: nameof(type)) : type;
 	}
 	#endregion
 }

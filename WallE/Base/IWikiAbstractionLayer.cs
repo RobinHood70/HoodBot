@@ -44,11 +44,11 @@ public enum StopCheckMethods
 	/// <remarks>This check cannot be integrated in the API version of this layer at present, so will issue an additional UserInfo request for each action in order to check the talk page. Index.php may not be subject to the same limitations.</remarks>
 	TalkCheckNonQuery = 1 << 3,
 
-	/// <summary>Allows the user to stop the bot based on a custom check. See <see cref="IWikiAbstractionLayer.CustomStopCheck" /> for more information.</summary>
-	Custom = 1 << 4,
-
 	/// <summary>All talk-check flags.</summary>
 	TalkChecks = TalkCheckNonQuery | TalkCheckQuery,
+
+	/// <summary>Allows the user to stop the bot based on a custom check. See <see cref="IWikiAbstractionLayer.CustomStopCheck" /> for more information.</summary>
+	Custom = 1 << 4,
 
 	/// <summary>Valid flags when logged out.</summary>
 	LoggedOut = TalkChecks | Custom,

@@ -29,12 +29,12 @@ internal sealed class ListGlobalBlocks(WikiAbstractionLayer wal, GlobalBlocksInp
 		{
 			if (prop.HasFlag(GlobalBlocksProperties.Target))
 			{
-				prop = prop & ~GlobalBlocksProperties.Target | GlobalBlocksProperties.Address;
+				prop = (prop & ~GlobalBlocksProperties.Target) | GlobalBlocksProperties.Address;
 			}
 		}
 		else if (prop.HasFlag(GlobalBlocksProperties.Address))
 		{
-			prop = prop & ~GlobalBlocksProperties.Address | GlobalBlocksProperties.Target;
+			prop = (prop & ~GlobalBlocksProperties.Address) | GlobalBlocksProperties.Target;
 		}
 
 		request

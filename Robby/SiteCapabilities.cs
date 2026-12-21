@@ -218,6 +218,7 @@ public class SiteCapabilities
 		}
 		catch (InvalidOperationException)
 		{
+			// Deliberately ignored.
 		}
 
 		return false;

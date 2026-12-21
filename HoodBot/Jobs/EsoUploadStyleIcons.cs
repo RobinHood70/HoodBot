@@ -99,7 +99,7 @@ internal sealed class EsoUploadStyleIcons : WikiJob
 		{
 			var typeUcfirst = upload.Part.Type.UpperFirst(this.Site.Culture);
 			var pageText =
-				$"{{{{Online File\n" +
+				"{{Online File\n" +
 				$"|originalfile={RemoteIconPath}{upload.Icon}\n" +
 				$"|Collectible|{{{{Item Link|{upload.Style} {upload.Part.Name}|collectid={upload.Id}}}}}\n" +
 				"}}\n" +

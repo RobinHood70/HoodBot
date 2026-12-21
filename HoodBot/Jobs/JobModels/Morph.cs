@@ -377,7 +377,7 @@ internal sealed class Morph(long abilityId, string effectLine, sbyte index, sbyt
 			{
 				if (coef.HasRankMod)
 				{
-					coef.Factor = 1 + rankIndex * 0.011;
+					coef.Factor = 1 + (rankIndex * 0.011);
 				}
 			}
 		}

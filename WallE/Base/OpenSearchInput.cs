@@ -28,7 +28,7 @@ public class OpenSearchInput
 	{
 		if (string.IsNullOrWhiteSpace(search))
 		{
-			throw new ArgumentException(paramName: nameof(search), message: Messages.InvalidSearchString);
+			throw new ArgumentException(message: Messages.InvalidSearchString, paramName: nameof(search));
 		}
 
 		this.Search = search;

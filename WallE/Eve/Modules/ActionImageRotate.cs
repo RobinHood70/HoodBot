@@ -20,7 +20,7 @@ internal sealed class ActionImageRotate(WikiAbstractionLayer wal) : ActionModule
 		ArgumentNullException.ThrowIfNull(input);
 		ArgumentNullException.ThrowIfNull(request);
 		request
-			.Add("rotation", (input.Rotation % 360 + 360) % 360) // Automatically adjusts negative and out-of-range values
+			.Add("rotation", ((input.Rotation % 360) + 360) % 360) // Automatically adjusts negative and out-of-range values
 			.AddHidden("token", input.Token);
 	}
 

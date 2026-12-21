@@ -31,7 +31,7 @@ internal sealed class UpdateMounts(JobManager jobManager) : EditJob(jobManager)
 
 	protected override void LoadPages()
 	{
-		var query = "SELECT id, name FROM uesp_esolog.collectibles WHERE categoryType = 2 AND furnCategory = 'Mounts'";
+		const string query = "SELECT id, name FROM uesp_esolog.collectibles WHERE categoryType = 2 AND furnCategory = 'Mounts'";
 		foreach (var row in Database.RunQuery(EsoLog.Connection, query))
 		{
 			this.ids.Add(EsoLog.ConvertEncoding((string)row["name"]), (int)(long)row["id"]);

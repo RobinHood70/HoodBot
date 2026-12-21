@@ -227,8 +227,7 @@ internal sealed class OnlineFileParser(JobManager jobManager) : EditJob(jobManag
 			summary.Content.Clear();
 		}
 
-		template = (template + "}}\n\n" + remainder).TrimEnd();
-		return template;
+		return (template + "}}\n\n" + remainder).TrimEnd();
 	}
 
 	private static Section? FindSummary(SiteParser parser, SectionCollection sections)

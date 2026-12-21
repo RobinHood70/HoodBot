@@ -215,13 +215,13 @@ internal sealed class ActiveSkill(string name, string pageName, string skillClas
 		GetCostSplit(row, costs, "costTime", "mechanicTime", true);
 
 		return new ActiveRank(
-			id: id,
 			castingTime: (int)row["castTime"],
 			channelTime: (int)row["channelTime"],
 			coefficients: coefs,
 			costs: costs,
 			description: EsoLog.GetRankDescription(id, row),
 			duration: (int)row["duration"],
+			id: id,
 			radius: FormatRange((int)row["radius"]),
 			range: range,
 			rank: (sbyte)row["rank"]);

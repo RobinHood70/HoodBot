@@ -39,12 +39,9 @@ internal sealed class MissingNPCImages(JobManager jobManager) : TemplateJob(jobM
 			var value = image.GetValueText(true);
 			if (value.Length > 0 &&
 				!value.StartsWith("<!--", StringComparison.Ordinal) &&
-				!value.OrdinalICEquals("none"))
+				!value.OrdinalICEquals("none") && !this.allFiles.Contains("File:" + value))
 			{
-				if (!this.allFiles.Contains("File:" + value))
-				{
-					image.SetValue("<!--" + value + "-->", ParameterFormat.Verbatim);
-				}
+				image.SetValue("<!--" + value + "-->", ParameterFormat.Verbatim);
 			}
 		}
 	}

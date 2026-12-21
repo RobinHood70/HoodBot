@@ -166,7 +166,7 @@ public class WikiNodeFactory : IWikiNodeFactory
 		var nodes = this.Parse(text);
 		return nodes.Count == 1 && nodes[0] is T node
 			? node
-			: throw new ArgumentException(paramName: nameof(text), message: Globals.CurrentCulture(Resources.MalformedNodeText, this.GetType().Name, callerName));
+			: throw new ArgumentException(message: Globals.CurrentCulture(Resources.MalformedNodeText, this.GetType().Name, callerName), paramName: nameof(text));
 	}
 
 	/// <inheritdoc/>

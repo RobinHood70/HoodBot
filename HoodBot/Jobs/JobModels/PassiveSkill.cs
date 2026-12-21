@@ -100,8 +100,8 @@ internal sealed class PassiveSkill(string name, string pageName, string skillCla
 			coefficients: coefficients.GetValueOrDefault(id, []),
 			description: EsoLog.GetRankDescription(id, row),
 			id: id,
-			rank: (sbyte)row["rank"],
-			learnedLevel: (int)row["learnedLevel"]);
+			learnedLevel: (int)row["learnedLevel"],
+			rank: (sbyte)row["rank"]);
 	}
 	#endregion
 }

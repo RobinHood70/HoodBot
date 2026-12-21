@@ -26,7 +26,7 @@ internal sealed class InterwikiVersions(JobManager jobManager) : WikiJob(jobMana
 				this.StatusWrite(path + '\t');
 				if (!path.EndsWith("$1", StringComparison.Ordinal))
 				{
-					this.StatusWriteLine($"URL not wiki-like");
+					this.StatusWriteLine("URL not wiki-like");
 					continue;
 				}
 
@@ -59,11 +59,11 @@ internal sealed class InterwikiVersions(JobManager jobManager) : WikiJob(jobMana
 		{
 			return capabilities.Get(uri)
 				? $"Found: {capabilities.SiteName}\t{capabilities.Version} (API: {capabilities.Api})"
-				: capabilities.ErrorMessage ?? $"Does not appear to be a wiki";
+				: capabilities.ErrorMessage ?? "Does not appear to be a wiki";
 		}
 		catch (IOException)
 		{
-			return $"Error response";
+			return "Error response";
 		}
 		catch (WebException e)
 		{
@@ -71,7 +71,7 @@ internal sealed class InterwikiVersions(JobManager jobManager) : WikiJob(jobMana
 		}
 		catch (InvalidDataException)
 		{
-			return $"May be a wiki, but if so, API is blocked";
+			return "May be a wiki, but if so, API is blocked";
 		}
 		catch (System.Net.Http.HttpRequestException e)
 		{

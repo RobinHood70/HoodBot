@@ -136,7 +136,7 @@ internal sealed class CastlesTranslator
 			}
 		}
 
-		var retval = string.Join(string.Empty, braceSplit);
+		var retval = string.Concat(braceSplit);
 		if (root)
 		{
 			retval = retval.UpperFirst(this.culture, true);

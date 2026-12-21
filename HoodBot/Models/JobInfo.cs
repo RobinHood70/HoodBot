@@ -47,7 +47,7 @@ internal sealed class JobInfo : IEquatable<JobInfo>
 
 	#region Public Operators
 	public static bool operator ==(JobInfo? left, JobInfo? right) =>
-		ReferenceEquals(left, right) || (left is not null && left.Equals(right));
+		ReferenceEquals(left, right) || (left?.Equals(right) == true);
 
 	public static bool operator !=(JobInfo? left, JobInfo? right) => !(left == right);
 	#endregion

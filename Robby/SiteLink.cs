@@ -231,7 +231,7 @@ public class SiteLink : ILinkTitle
 
 	/// <summary>Gets a value indicating whether this instance is identical to the local wiki.</summary>
 	/// <value><see langword="true"/> if this instance is local wiki; otherwise, <see langword="false"/>.</value>
-	public bool IsLocal => this.Interwiki is null || this.Interwiki.LocalWiki;
+	public bool IsLocal => this.Interwiki?.LocalWiki != false;
 
 	/// <summary>Gets or sets the image's language, for image formats that are language-aware (e.g., SVG).</summary>
 	/// <value>The image language.</value>
@@ -489,7 +489,7 @@ public class SiteLink : ILinkTitle
 	{
 		// Manually constructed so we have better control over the construction, as opposed to converting it to a LinkNode and sending it through the raw WikiText formatter.
 		// Initialize StringBuilder with a rough starting size so we don't have to expand it much, if at all.
-		var sb = new StringBuilder(this.Parameters.Count * 10 + 30);
+		var sb = new StringBuilder((this.Parameters.Count * 10) + 30);
 		sb
 			.Append("[[")
 			.Append(this.LinkTarget(format == LinkFormat.ForcedLink && this.Title.Namespace.IsForcedLinkSpace));
@@ -778,7 +778,7 @@ public class SiteLink : ILinkTitle
 				if (this.ForcedNamespaceLink || this.Title.Namespace != MediaWikiNamespaces.File)
 				{
 					// TODO: Fudge the value for now. Looks like ILinkNodes should only ever have one parameter, then it gets split on | for images. Need to double-check this.
-					this.Parameters[parameterType] = new EmbeddedValue(this.Parameters[parameterType].ToString() + '|' + parameter.ToString());
+					this.Parameters[parameterType] = new EmbeddedValue(this.Parameters[parameterType].ToString() + '|' + parameter);
 				}
 				else
 				{

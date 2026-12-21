@@ -310,7 +310,7 @@ public static class ParsingExtensions
 			("badcontentformat", RevisionFlags.BadContentFormat),
 			("badcontentformatforparsetree", RevisionFlags.BadContentFormatForParseTree));
 		var sha1 = (string?)token["sha1"];
-		if (sha1 is not null && sha1.TrimStart('0').Length == 0)
+		if (sha1?.TrimStart('0').Length == 0)
 		{
 			// If it's all zeroes, switch it to null. This is caused by SHA-1 values beginning with either 0x or 0b, as documented here: https://bugs.php.net/bug.php?id=50175 and https://bugs.php.net/bug.php?id=55398.
 			sha1 = null;

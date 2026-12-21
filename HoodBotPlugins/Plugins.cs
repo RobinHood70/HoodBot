@@ -65,7 +65,7 @@ public class Plugins : IDisposable
 	/// <summary>Gets all plugins available. Initialized to non-null via <see cref="ImportManyAttribute"/> in <see cref="System.ComponentModel.Composition"/>.</summary>
 	[ImportMany(typeof(IPlugin))]
 	[NotNull]
-	public IEnumerable<Lazy<IPlugin, IPluginMetadata>> All { get; private set; }
+	public IEnumerable<Lazy<IPlugin, IPluginMetadata>> All { get; }
 
 	/// <summary>Gets all difference viewers available.</summary>
 	public IReadOnlyDictionary<string, IDiffViewer> DiffViewers { get; }

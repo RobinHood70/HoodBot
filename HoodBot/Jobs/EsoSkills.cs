@@ -364,7 +364,7 @@ internal sealed class EsoSkills : EditJob
 		var prevSkills = GetSkillList(prevVersion);
 
 		List<string> trivialList = [];
-		this.WriteLine($"== Skills With Non-Trivial Updates ==");
+		this.WriteLine("== Skills With Non-Trivial Updates ==");
 		foreach (var (key, skill) in this.skills)
 		{
 			var changeType = prevSkills.TryGetValue(key, out var prevSkill)
@@ -382,7 +382,7 @@ internal sealed class EsoSkills : EditJob
 		}
 
 		this.WriteLine();
-		this.WriteLine($"== Skills With Trivial Updates ==");
+		this.WriteLine("== Skills With Trivial Updates ==");
 		this.WriteLine(string.Join(", ", trivialList));
 		this.WriteLine();
 

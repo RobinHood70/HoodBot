@@ -30,7 +30,7 @@ internal sealed class NpcDataLines(JobManager jobManager) : WikiJob(jobManager, 
 					.Replace("||", "!!", StringComparison.Ordinal);
 				var split = headers.Split("!!", StringSplitOptions.TrimEntries);
 				headers = string.Join('\t', split);
-				if (true || headers.Length != 0)
+				if (headers.Length != 0)
 				{
 					Debug.WriteLine($"{page.Title}\t{headers}");
 				}

@@ -39,7 +39,7 @@ internal sealed class FrenchMorrowindBooks : CreateOrUpdateJob<FrenchMorrowindBo
 	private readonly Regex divFinder = new(@"<DIV ALIGN=""CENTER"">(?<pre>\s*)(?<text>.*?)(?<post>\s*)((?=<DIV ALIGN=""[^""]+"">)|</DIV>|$)", RegexOptions.Singleline | RegexOptions.IgnoreCase, Globals.DefaultRegexTimeout);
 	private readonly Regex fontFinder = new(@"<FONT( COLOR=""(?<color>[0-9A-F]+)"")?( SIZE=""(?<size>\d+)"")?( FACE=""(?<face>[^""]+)"")>(?<text>.*?)((?=<FONT )|</FONT>|$)", RegexOptions.Singleline | RegexOptions.IgnoreCase, Globals.DefaultRegexTimeout);
 	private readonly Regex imgFinder = new(@"<IMG SRC(=|{{=}})""(?<filename>[^""]+?)"" WIDTH(=|{{=}})""(?<width>\d+)"" HEIGHT(=|{{=}})""(?<height>\d+)"">", RegexOptions.Singleline | RegexOptions.IgnoreCase, Globals.DefaultRegexTimeout);
-	private readonly Regex tagFinder = new(@"<[^>]+>", RegexOptions.IgnoreCase, Globals.DefaultRegexTimeout);
+	private readonly Regex tagFinder = new("<[^>]+>", RegexOptions.IgnoreCase, Globals.DefaultRegexTimeout);
 	private readonly Dictionary<string, string> icons = new(StringComparer.Ordinal);
 	#endregion
 
@@ -261,10 +261,6 @@ internal sealed class FrenchMorrowindBooks : CreateOrUpdateJob<FrenchMorrowindBo
 		// CONSIDER: This would probably be better, albeit more complicated, as a parser. It would avoid a lot of weirdness around pipe and equals sign replacement.
 		var originalText = text;
 
-		if (title.PageNameEquals("36 Leçons de Vivec, 1er Sermon"))
-		{
-		}
-
 		// Fixes
 		text = text.Replace("</font<br>", "</font><br>", StringComparison.OrdinalIgnoreCase);
 		text = text.Replace("<DIV ALIGN=«LEFT»>", "<DIV ALIGN=\"LEFT\">", StringComparison.OrdinalIgnoreCase);
@@ -313,10 +309,6 @@ internal sealed class FrenchMorrowindBooks : CreateOrUpdateJob<FrenchMorrowindBo
 				Debug.WriteLine(match.Value + ":  " + title.FullPageName());
 				pause = true;
 			}
-		}
-
-		if (false && pause)
-		{
 		}
 
 		return text.Trim();

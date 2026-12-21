@@ -476,7 +476,7 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 		this.ArticlePath = path;
 		var versionFudged = Regex.Replace(general.Generator, @"[^0-9\.]", ".", RegexOptions.None, Globals.DefaultRegexTimeout).TrimStart(TextArrays.Period);
 		var versionSplit = versionFudged.Split(TextArrays.Period);
-		var siteVersion = int.Parse(versionSplit[0], CultureInfo.InvariantCulture) * 100 + int.Parse(versionSplit[1], CultureInfo.InvariantCulture);
+		var siteVersion = (int.Parse(versionSplit[0], CultureInfo.InvariantCulture) * 100) + int.Parse(versionSplit[1], CultureInfo.InvariantCulture);
 		this.SiteVersion = siteVersion;
 
 		// Namespaces
@@ -529,9 +529,11 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 		}
 		catch (WebException e) when (e.Response is not HttpWebResponse response || response.StatusCode == HttpStatusCode.InternalServerError)
 		{
+			// Deliberately ignored.
 		}
 		catch (WikiException e) when (e.Code.OrdinalEquals(ApiDisabledCode))
 		{
+			// Deliberately ignored.
 		}
 
 		return false;
@@ -1335,10 +1337,7 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 			{
 				WatchInput newInput = new([title]) { Token = input.Token, Unwatch = input.Unwatch };
 				var result = this.SubmitPageSet(new ActionWatch(this), newInput);
-				foreach (var item in result)
-				{
-					list.Add(item);
-				}
+				list.AddRange(result);
 			}
 		}
 

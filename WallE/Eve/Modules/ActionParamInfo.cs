@@ -272,7 +272,7 @@ internal sealed class ActionParamInfo(WikiAbstractionLayer wal) : ActionModule<P
 							break;
 						default:
 							// Nothing else should be possible, so if it happens, just send it to the debug window for now.
-							Debug.WriteLine(parameter.Type.ToString() + ": " + parameter.ToString());
+							Debug.WriteLine(parameter.Type.ToString() + ": " + parameter);
 							break;
 					}
 				}

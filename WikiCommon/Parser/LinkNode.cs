@@ -45,9 +45,8 @@ public class LinkNode : ITitleNode, IWikiNode
 	/// <summary>Gets the display text or image parameters for the link.</summary>
 	/// <value>The display text or image parameters.</value>
 	/// <remarks>
-	/// A node count of 0 should be interpreted as no display text section at all, since an empty display text would be the pipe trick, which is invalid on its own.
-	///
-	/// Image parameters should be a single, pipe-separated value.
+	/// <para>A node count of 0 should be interpreted as no display text section at all, since an empty display text would be the pipe trick, which is invalid on its own.</para>
+	/// <para>Image parameters should be a single, pipe-separated value.</para>
 	/// </remarks>
 	public WikiNodeCollection Text { get; }
 
@@ -75,6 +74,6 @@ public class LinkNode : ITitleNode, IWikiNode
 
 	/// <summary>Returns a <see cref="string"/> that represents this instance.</summary>
 	/// <returns>A <see cref="string"/> that represents this instance.</returns>
-	public override string ToString() => this.Text.Count == 0 ? "[[Link]]" : $"[[Link|Text]]";
+	public override string ToString() => this.Text.Count == 0 ? "[[Link]]" : "[[Link|Text]]";
 	#endregion
 }

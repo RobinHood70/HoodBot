@@ -195,10 +195,7 @@ internal sealed class EsoSets : EditJob
 	private static List<SetData> GetSetData()
 	{
 		var retval = new List<SetData>();
-		foreach (var item in Database.RunQuery(EsoLog.Connection, Query, SetDataFromRow))
-		{
-			retval.Add(item);
-		}
+		retval.AddRange(Database.RunQuery(EsoLog.Connection, Query, SetDataFromRow));
 
 		return retval;
 	}

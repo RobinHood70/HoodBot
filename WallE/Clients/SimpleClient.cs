@@ -380,9 +380,11 @@ public partial class SimpleClient : IMediaWikiClient, IDisposable
 		}
 		catch (DirectoryNotFoundException)
 		{
+			// Deliberately ignored.
 		}
 		catch (FileNotFoundException)
 		{
+			// Deliberately ignored.
 		}
 
 		if (cookieText.Length == 0 || JsonConvert.DeserializeObject<CookieCollection>(cookieText, SerializerSettings) is not CookieCollection cookies)
@@ -405,7 +407,7 @@ public partial class SimpleClient : IMediaWikiClient, IDisposable
 			}
 		}
 
-		this.previousHash = Globals.GetHash(cookieText, CookieHashType);
+		this.previousHash = cookieText.GetHash(CookieHashType);
 	}
 
 	/// <summary>Saves all cookies to persistent storage.</summary>
@@ -417,7 +419,7 @@ public partial class SimpleClient : IMediaWikiClient, IDisposable
 		}
 
 		var jsonCookies = JsonConvert.SerializeObject(this.cookieContainer.GetAllCookies(), SerializerSettings);
-		var hash = Globals.GetHash(jsonCookies, CookieHashType);
+		var hash = jsonCookies.GetHash(CookieHashType);
 		if (!hash.OrdinalEquals(this.previousHash))
 		{
 			this.previousHash = hash;

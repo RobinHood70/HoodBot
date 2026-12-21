@@ -46,23 +46,20 @@ internal sealed class Database
 			pageSize = long.MaxValue;
 		}
 
-		for (long offset = 0; true; offset += pageSize)
+		var recordsRead = pageSize;
+		for (long offset = 0; recordsRead == pageSize; offset += pageSize)
 		{
-			var limitedQuery = query + (pageSize == long.MaxValue ? string.Empty : $" LIMIT {offset}, {pageSize}");
+			var limitedQuery = pageSize == long.MaxValue
+				? query
+				: $"{query} LIMIT {offset}, {pageSize}";
 			using MySqlCommand command = new(limitedQuery, connection);
 			using var reader = command.ExecuteReader();
-			var recordsRead = 0;
-			var readResult = reader.Read();
-			while (readResult)
+
+			recordsRead = 0;
+			while (reader.Read())
 			{
 				yield return reader;
-				readResult = reader.Read();
 				recordsRead++;
-			}
-
-			if (recordsRead < pageSize)
-			{
-				yield break;
 			}
 		}
 	}

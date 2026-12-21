@@ -227,19 +227,16 @@ internal sealed class SFCreatures : CreateOrUpdateJob<SFCreatures.Creature>
 	private void UpdateLoc(TemplateNode template, Creature item)
 	{
 		// Remove loc if it's a link and duplicates planet
-		if (template.Find("loc") is ParameterNode loc)
-		{
-			if (loc.Value.Count == 2 &&
+		if (template.Find("loc") is ParameterNode loc && loc.Value.Count == 2 &&
 			loc.Value[0] is LinkNode linkNode)
+		{
+			var link = SiteLink.FromLinkNode(this.Site, linkNode);
+			foreach (var row in item.Variants)
 			{
-				var link = SiteLink.FromLinkNode(this.Site, linkNode);
-				foreach (var row in item.Variants)
+				if (link.Text.OrdinalICEquals(row["Planet"]))
 				{
-					if (link.Text.OrdinalICEquals(row["Planet"]))
-					{
-						template.Remove("loc");
-						break;
-					}
+					template.Remove("loc");
+					break;
 				}
 			}
 		}

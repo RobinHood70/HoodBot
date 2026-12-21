@@ -273,10 +273,10 @@ internal sealed partial class EsoFurnishingUpdater : CreateOrUpdateJob<Furnishin
 
 	private static void CheckBehavior(TemplateNode template, Furnishing furnishing)
 	{
-		if (furnishing.Behavior is not null && furnishing.Behavior.Length > 0)
+		if (furnishing.Behavior?.Length > 0)
 		{
 			var behavior = EsoSpace.TrimBehavior(template.GetValue("behavior"));
-			if (behavior is null || behavior.Length == 0)
+			if (string.IsNullOrEmpty(behavior))
 			{
 				template.Remove("behavior");
 			}
@@ -593,10 +593,6 @@ internal sealed partial class EsoFurnishingUpdater : CreateOrUpdateJob<Furnishin
 		if (item.Size is not null)
 		{
 			template.Update("size", item.Size, ParameterFormat.OnePerLine, false);
-		}
-
-		if (item.Id == 223151)
-		{
 		}
 
 		var descValue = template.GetValue("desc");

@@ -127,7 +127,7 @@ public class Request : KeyedCollection<string, Parameter>
 	{
 		if (value == null || value.Length == 0)
 		{
-			throw new ArgumentException(paramName: nameof(value), message: Resources.EmptyFile);
+			throw new ArgumentException(message: Resources.EmptyFile, paramName: nameof(value));
 		}
 
 		this.Add(new FileParameter(this.Prefix + name, fileName, value));

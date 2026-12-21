@@ -162,7 +162,7 @@ internal sealed partial class SFTerminals : CreateOrUpdateJob<SFTerminals.Termin
 	#region Private Static Methods
 	private static string GlobalReplace(string text)
 	{
-		if (text is null || text.Length == 0)
+		if (string.IsNullOrEmpty(text))
 		{
 			return string.Empty;
 		}
@@ -244,7 +244,7 @@ internal sealed partial class SFTerminals : CreateOrUpdateJob<SFTerminals.Termin
 		}
 
 		sb
-			.Append($"! colspan=2 | <span class=termHeader>")
+			.Append("! colspan=2 | <span class=termHeader>")
 			.Append(menu.Title.Length == 0 ? "&nbsp;" : menu.Title)
 			.Append("</span>\n");
 		if (menu.Instructions.Length > 0)

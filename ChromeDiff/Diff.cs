@@ -94,7 +94,7 @@ public class Diff : IDiffViewer, IDisposable
 			return true; // Blindly trust Chrome is installed on non-Windows platforms.
 		}
 
-		var registryPath = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe";
+		const string registryPath = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe";
 		using var machineKey = Registry.LocalMachine.OpenSubKey(registryPath);
 		if (machineKey is not null)
 		{
@@ -120,6 +120,7 @@ public class Diff : IDiffViewer, IDisposable
 		}
 		catch (WebDriverException)
 		{
+			// Deliberately ignored.
 		}
 		finally
 		{

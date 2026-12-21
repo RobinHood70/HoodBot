@@ -148,11 +148,7 @@ internal static class EsoLog
 		{
 			try
 			{
-				foreach (var location in Database.RunQuery(Connection, query, NpcLocationDataFromRow))
-				{
-					retval.Add(location);
-				}
-
+				retval.AddRange(Database.RunQuery(Connection, query, NpcLocationDataFromRow));
 				retries = 0;
 			}
 			catch (TimeoutException) when (retries > 0)
@@ -173,7 +169,7 @@ internal static class EsoLog
 		// Note: for now, it's assumed that the collection should be the same across all jobs, so all filtering is done here in the query (e.g., Reaction != 6 for companions). If this becomes untrue at some point, filtering will have to be shifted to the individual jobs or we could add a query string to the call.
 		NpcCollection retval = [];
 		HashSet<string> nameClash = new(StringComparer.Ordinal);
-		var query = "SELECT id, name, gender, difficulty, ppDifficulty, ppClass, reaction FROM uesp_esolog.npc WHERE level != -1 AND reaction != 6";
+		const string query = "SELECT id, name, gender, difficulty, ppDifficulty, ppClass, reaction FROM uesp_esolog.npc WHERE level != -1 AND reaction != 6";
 		foreach (var npcData in Database.RunQuery(Connection, query, NpcDataFromRow))
 		{
 			if ((npcData.Id >= 322827 && npcData.Id <= 322924) || // Remove Polish names
@@ -224,7 +220,7 @@ internal static class EsoLog
 
 	public static IEnumerable<(string Name, int Data)> GetZones()
 	{
-		var query = "SELECT zoneName, subZoneName, mapName, description, mapType, mapContentType, mapFilterType, isDungeon FROM uesp_esolog.zones";
+		const string query = "SELECT zoneName, subZoneName, mapName, description, mapType, mapContentType, mapFilterType, isDungeon FROM uesp_esolog.zones";
 		foreach (var row in Database.RunQuery(Connection, query))
 		{
 			var mapName = ConvertEncoding((string)row["mapName"]);

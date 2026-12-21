@@ -41,7 +41,7 @@ public sealed class NamespaceCollection : IReadOnlyCollection<Namespace>
 		}
 
 		this.idsDictionary = new SortedList<int, Namespace>(namespaces.Count);
-		Dictionary<string, Namespace> names = new(namespaces.Count * 2 + namespaceAliases.Count, comparer);
+		Dictionary<string, Namespace> names = new((namespaces.Count * 2) + namespaceAliases.Count, comparer);
 		foreach (var item in namespaces)
 		{
 			var allNames = aliasesById[item.Id];

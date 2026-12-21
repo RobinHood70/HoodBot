@@ -40,7 +40,7 @@ public class FullTitle : IFullTitle
 
 	/// <summary>Gets a value indicating whether this instance is identical to the local wiki.</summary>
 	/// <value><see langword="true"/> if this instance is local wiki; otherwise, <see langword="false"/>.</value>
-	public bool IsLocal => this.Interwiki is null || this.Interwiki.LocalWiki;
+	public bool IsLocal => this.Interwiki?.LocalWiki != false;
 
 	/// <inheritdoc/>
 	public Title Title { get; }

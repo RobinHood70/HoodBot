@@ -133,7 +133,7 @@ public class PageCollection : TitleData<Page, PageCollection>
 	public static PageCollection FromTransclusions(IEnumerable<Title> titles, bool recursive, bool subjectSpaceOnly)
 	{
 		ArgumentNullException.ThrowIfNull(titles);
-		var first = Enumerable.First(titles);
+		var first = titles.First();
 		var fullSet = Unlimited(first.Site, PageModules.Info | PageModules.TranscludedIn, true);
 		var nextTitles = new TitleCollection(first.Site, titles);
 		do

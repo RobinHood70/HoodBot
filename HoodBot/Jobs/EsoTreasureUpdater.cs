@@ -198,7 +198,7 @@ internal sealed class EsoTreasureUpdater : TemplateJob
 	protected override void LoadPages()
 	{
 		this.Pages.GetBacklinks($"Template:{this.TemplateName}", BacklinksTypes.EmbeddedIn, true, Filter.Exclude);
-		this.Pages.GetBacklinks($"Template:ESO Contraband Item", BacklinksTypes.EmbeddedIn, true, Filter.Exclude);
+		this.Pages.GetBacklinks("Template:ESO Contraband Item", BacklinksTypes.EmbeddedIn, true, Filter.Exclude);
 	}
 
 	protected override void ParseText(SiteParser parser)

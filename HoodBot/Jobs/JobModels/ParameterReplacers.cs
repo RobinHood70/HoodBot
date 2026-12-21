@@ -66,13 +66,7 @@ internal sealed class ParameterReplacers
 	#endregion
 
 	#region Public Methods
-	public void AddGeneralReplacers(params ParameterReplacer[] replacers)
-	{
-		foreach (var replacer in replacers)
-		{
-			this.generalReplacers.Add(replacer);
-		}
-	}
+	public void AddGeneralReplacers(params ParameterReplacer[] replacers) => this.generalReplacers.AddRange(replacers);
 
 	public void AddTemplateReplacers(string name, params ParameterReplacer[] replacers)
 	{
@@ -97,12 +91,9 @@ internal sealed class ParameterReplacers
 		if (paramValue is not null)
 		{
 			var findTitle = TitleFactory.FromUnvalidated(ns, paramValue);
-			if (this.globalUpdates.TryGetValue(findTitle, out var target))
+			if (this.globalUpdates.TryGetValue(findTitle, out var target) && target.Namespace == ns)
 			{
-				if (target.Namespace == ns)
-				{
-					return target.PageName;
-				}
+				return target.PageName;
 			}
 		}
 

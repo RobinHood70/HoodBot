@@ -34,7 +34,7 @@ public sealed class ParseToText(Context context, MagicWordFrame frame) : IWikiNo
 	/// <param name="text">The text to parse.</param>
 	/// <param name="context">The context to parse with.</param>
 	/// <returns>The parsed text.</returns>
-	public static string Build(string text, Context context) => (text is null || text.Length == 0)
+	public static string Build(string text, Context context) => string.IsNullOrEmpty(text)
 		? string.Empty
 		: Build(WikiNodeFactory.DefaultInstance.Parse(text), context);
 
@@ -145,7 +145,7 @@ public sealed class ParseToText(Context context, MagicWordFrame frame) : IWikiNo
 	#endregion
 
 	#region Private Static Methods
-	private static string Build(string? text, Context context, MagicWordFrame frame) => (text is null || text.Length == 0)
+	private static string Build(string? text, Context context, MagicWordFrame frame) => string.IsNullOrEmpty(text)
 		? string.Empty
 		: Build(WikiNodeFactory.DefaultInstance.Parse(text), context, frame);
 

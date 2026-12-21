@@ -149,7 +149,7 @@ public abstract class QueryModule<TInput, TOutput> : IQueryModule
 		if (text != null && from.OrdinalEquals(this.Name))
 		{
 			var match = LimitFinder.Match(text);
-			if (match != null && match.Groups["module"].Value.OrdinalEquals(this.FullPrefix))
+			if (match?.Groups["module"].Value.OrdinalEquals(this.FullPrefix) == true)
 			{
 				this.ModuleLimit = int.Parse(match.Groups["limit"].Value, CultureInfo.InvariantCulture);
 				return true;

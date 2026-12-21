@@ -190,7 +190,7 @@ public sealed class TitleFactory : ILinkTitle, IFullTitle, ITitle
 	public InterwikiEntry? Interwiki { get; }
 
 	/// <summary>Gets a value indicating whether this object represents the local wiki (either via being a direct link or local interwiki link.</summary>
-	public bool IsLocal => this.Interwiki is null || this.Interwiki.LocalWiki;
+	public bool IsLocal => this.Interwiki?.LocalWiki != false;
 
 	/// <summary>Gets the namespace object for the title.</summary>
 	/// <value>The namespace.</value>

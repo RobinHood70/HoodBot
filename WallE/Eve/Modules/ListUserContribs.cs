@@ -22,7 +22,7 @@ internal sealed class ListUserContribs : ListModule<UserContributionsInput, User
 	{
 		this.ContinueName =
 			this.SiteVersion < 114 ||
-			(this.SiteVersion < 123 && input.UserPrefix is null && input.Users is not null && input.Users.Any())
+			(this.SiteVersion < 123 && input.UserPrefix is null && input.Users?.Any() == true)
 				? "start"
 				: "continue";
 	}

@@ -391,14 +391,12 @@ public class WikiNodeCollection : List<IWikiNode>
 	/// <remarks>While the parser does this while parsing wiki text, user manipulation can lead to multiple adjacent TextNodes. Use this function if you require your tree to be well formed, or before intensive operations if you believe it could be heavily fragmented.</remarks>
 	public void MergeText(bool recursive)
 	{
-		// Count - 1 because we can't merge the last node with anything.
-		for (var i = 0; i < this.Count - 1; i++)
+		for (var i = this.Count - 1; i >= 0; i--)
 		{
-			if (this[i..(i + 1)] is [TextNode currentText, TextNode nextText])
+			if (i + 1 < this.Count && this[i] is TextNode currentText && this[i + 1] is TextNode nextText)
 			{
-				nextText.Text = currentText.Text + nextText.Text;
-				this.RemoveAt(i);
-				i--;
+				currentText.Text += nextText.Text;
+				this.RemoveAt(i + 1);
 			}
 			else if (recursive && this[i] is IParentNode parent)
 			{
@@ -449,14 +447,60 @@ public class WikiNodeCollection : List<IWikiNode>
 	/// <summary>Replaces the specified node with zero or more new nodes.</summary>
 	/// <param name="replaceMethod">A function to replace a single node with a collection of new nodes.</param>
 	/// <param name="searchReplacements">A value indicating whether replacement nodes should be searched for new matches.</param>
-	/// <remarks>The replacement function should determine whether or not the current node will be replaced. If not, or if the function itself modified the list, it should return null; otherwise, it should return a new WikiNodeCollection that will replace the current node.
+	/// <remarks>The replacement function should determine whether or not the current node will be replaced. If not, or if the function itself modified the list, it should return null; otherwise, it should return a new WikiNode collection that will replace the current node.
 	/// </remarks>
 	public void Replace(NodeReplacer replaceMethod, bool searchReplacements)
 	{
 		ArgumentNullException.ThrowIfNull(replaceMethod);
-		for (var i = 0; i < this.Count; i++)
+
+		var i = 0;
+		while (i < this.Count)
 		{
 			var currentNode = this[i];
+			if (replaceMethod(currentNode) is ICollection<IWikiNode> newNodes)
+			{
+				switch (newNodes.Count)
+				{
+					case 0:
+						this.RemoveAt(i);
+						break;
+					case 1:
+						var replacement = newNodes is IList<IWikiNode> list
+							? list[0]
+							: newNodes.First();
+
+						if (ReferenceEquals(replacement, currentNode))
+						{
+							// Treat returning the exact same node as a no-op so it can still recurse into children.
+							break;
+						}
+
+						this[i] = replacement;
+						if (!searchReplacements)
+						{
+							i++;
+						}
+
+						continue;
+					default:
+						if (searchReplacements && newNodes.Any(n => ReferenceEquals(n, currentNode)))
+						{
+							throw new InvalidOperationException("NodeReplacer returned the input node inside its own replacement with searchReplacements enabled.");
+						}
+
+						this.RemoveAt(i);
+						this.InsertRange(i, newNodes);
+						if (!searchReplacements)
+						{
+							i += newNodes.Count;
+						}
+
+						continue;
+				}
+
+				continue;
+			}
+
 			if (currentNode is IParentNode parent)
 			{
 				foreach (var childCollection in parent.NodeCollections)
@@ -465,19 +509,7 @@ public class WikiNodeCollection : List<IWikiNode>
 				}
 			}
 
-			if (replaceMethod(currentNode) is ICollection<IWikiNode> newNodes)
-			{
-				this.RemoveAt(i);
-				this.InsertRange(i, newNodes);
-				if (searchReplacements)
-				{
-					i--;
-				}
-				else
-				{
-					i += newNodes.Count - 1;
-				}
-			}
+			i++;
 		}
 	}
 

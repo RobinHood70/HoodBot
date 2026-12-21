@@ -52,7 +52,7 @@ internal sealed class PropInfo(WikiAbstractionLayer wal, InfoInput input) : Prop
 			.AddFlags("prop", prop)
 			.AddIf("testactions", input.TestActions, this.SiteVersion >= 125)
 			.Add("token", input.Tokens)
-			.Add("token", this.SiteVersion < 124 && (input.Tokens is null || !input.Tokens.Any())); // Since enumerable version of add will filter out null values, ensure timestamp is requested if tokens are null/empty.
+			.Add("token", this.SiteVersion < 124 && (input.Tokens?.Any() != true)); // Since enumerable version of add will filter out null values, ensure timestamp is requested if tokens are null/empty.
 	}
 
 	protected override void DeserializeParent(JToken parent)
@@ -138,6 +138,7 @@ internal sealed class PropInfo(WikiAbstractionLayer wal, InfoInput input) : Prop
 
 	protected override void DeserializeResult(JToken? result)
 	{
+		// Immediate base throws an error. We don't want to do that here, so this is a blank override.
 	}
 	#endregion
 }

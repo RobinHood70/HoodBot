@@ -188,7 +188,6 @@ public class ParameterNode : IWikiNode, IParentNode
 	public void SetValueNoEscape(string? value, ParameterFormat paramFormat)
 	{
 		// This method uses a different name rather than a boolean choice, since it will be very rare that you wouldn't want to escape the value.
-		ArgumentNullException.ThrowIfNull(value);
 		var paramValue = this.Value;
 		value ??= string.Empty;
 		if (paramFormat != ParameterFormat.Verbatim)

@@ -109,7 +109,7 @@ internal sealed class MorrowindBooksInterlanguageLinks : ParsedPageJob
 				var lines = templateSplit[1].Split('\n', StringSplitOptions.None);
 				for (var i = 0; i < (lines.Length - 1); i++)
 				{
-					lines[i] = lines[i] + '\n';
+					lines[i] += '\n';
 				}
 
 				var startLine = 0;

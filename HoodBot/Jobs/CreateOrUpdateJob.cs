@@ -58,7 +58,6 @@ internal abstract class CreateOrUpdateJob<T>(JobManager jobManager) : EditJob(jo
 	protected abstract void GetExternalData();
 
 	/// <summary>Figures out what new pages need to be created.</summary>
-	/// <param name="existing">Existing items on the wiki.</param>
 	/// <returns>A <see cref="TitleDictionary{T}"/> containing the list of pages to create.</returns>
 	protected abstract TitleDictionary<T> GetNewItems();
 	#endregion
