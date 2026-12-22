@@ -6,7 +6,6 @@ using System.ComponentModel.Composition;
 using System.ComponentModel.Composition.Hosting;
 using System.ComponentModel.Composition.Primitives;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Reflection;
 
@@ -32,14 +31,14 @@ public class Plugins : IDisposable
 		this.container = new CompositionContainer(this.catalog);
 		try
 		{
-			this.container.SatisfyImportsOnce(this);
+			this.All = this.container.GetExports<IPlugin, IPluginMetadata>();
 		}
 		catch (CompositionException ce)
 		{
 			Debug.WriteLine(ce.Message);
+			this.All = [];
 		}
 
-		this.All ??= []; // Should have been filled in in try block, but if not, set it to empty.
 		Dictionary<string, IDiffViewer> diffViewers = new(StringComparer.Ordinal);
 		foreach (var plugin in this.All)
 		{
@@ -62,9 +61,7 @@ public class Plugins : IDisposable
 
 	#region Public Properties
 
-	/// <summary>Gets all plugins available. Initialized to non-null via <see cref="ImportManyAttribute"/> in <see cref="System.ComponentModel.Composition"/>.</summary>
-	[ImportMany(typeof(IPlugin))]
-	[NotNull]
+	/// <summary>Gets all plugins available.</summary>
 	public IEnumerable<Lazy<IPlugin, IPluginMetadata>> All { get; }
 
 	/// <summary>Gets all difference viewers available.</summary>
