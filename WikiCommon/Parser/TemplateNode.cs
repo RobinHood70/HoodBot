@@ -365,9 +365,16 @@ public class TemplateNode : ITitleNode, IWikiNode
 	}
 
 	/// <summary>Parses the title and returns the trimmed value.</summary>
+	/// <param name="raw">Whether or not to return the raw text.</param>
+	/// <remarks>In raw mode, the text will be trimmed and nothing more. In value mode, the text will be <see cref="WikiTextUtilities.DecodeAndNormalize(string)">decoded and normalized</see> before trimming.</remarks>
 	/// <returns>The title.</returns>
-	public string GetTitleText()
+	public string GetTitleText(bool raw = false)
 	{
+		if (raw)
+		{
+			return this.TitleNodes.ToRaw().Trim();
+		}
+
 		var retval = this.TitleNodes.ToValue();
 		retval = WikiTextUtilities.DecodeAndNormalize(retval);
 		return retval.Trim();

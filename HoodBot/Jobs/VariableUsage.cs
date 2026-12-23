@@ -118,7 +118,7 @@ internal sealed class VariableUsage(JobManager jobManager) : WikiJob(jobManager,
 			var parser = new SiteParser(page);
 			foreach (var template in parser.TemplateNodes)
 			{
-				var templateTitle = template.GetTitleText();
+				var templateTitle = template.GetTitleText(true);
 				var index = templateTitle.IndexOf(':');
 				var name = index == -1 ? templateTitle : templateTitle[..index];
 
