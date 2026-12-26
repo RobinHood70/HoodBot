@@ -347,7 +347,7 @@ internal sealed class BladesFamilies(JobManager jobManager) : WikiJob(jobManager
 		#endregion
 
 		#region Public Methods
-		public string Build(CultureInfo siteCulture)
+		public string Build(IFormatProvider formatProvider)
 		{
 			StringBuilder sb = new();
 			sb
@@ -401,7 +401,7 @@ internal sealed class BladesFamilies(JobManager jobManager) : WikiJob(jobManager
 							.AppendLine(dmgType.DamageType);
 						if (dmgIndex == 0 && dmgType.PercentOfTotal is not 0 and not 100)
 						{
-							var val = dmgType.PercentOfTotal.ToString(siteCulture);
+							var val = dmgType.PercentOfTotal.ToString(formatProvider);
 							sb
 								.Append("|damagetype")
 								.Append(dmgNum)
