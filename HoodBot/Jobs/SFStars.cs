@@ -36,10 +36,8 @@ internal sealed class SFStars : CreateOrUpdateJob<CsvRow>
 			return;
 		}
 
-		var csv = new CsvFile(csvName)
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions() { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(csvName, options);
 
 		csv.Load();
 		foreach (var row in csv)

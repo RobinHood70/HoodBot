@@ -35,10 +35,8 @@ internal sealed class SFCreatures : CreateOrUpdateJob<SFCreatures.Creature>
 		// NOTE: This was a hasty conversion to the new format that just stuffs everything in GetExternalData(). If used again in the future, it should probably be separated into its proper GetExternal/GetExisting/GetNew components.
 		this.StatusWriteLine("NEEDS UPDATED TO USE Npcs.csv (or have more info in fauna.csv)");
 		var titleMap = this.GetTitleMap();
-		var csv = new CsvFile(GameInfo.Starfield.ModFolder + "Fauna.csv")
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(GameInfo.Starfield.ModFolder + "Fauna.csv", options);
 
 		Creature? creature = null;
 		foreach (var row in csv.ReadRows())

@@ -163,10 +163,8 @@ internal sealed class VariableUsage(JobManager jobManager) : WikiJob(jobManager,
 
 		var keywordText = GetKeywordText(keyword);
 		var fileName = LocalConfig.BotDataSubPath(keywordText.TrimStart('#').UpperFirst() + " Variables.txt");
-		var csvFile = new CsvFile(fileName)
-		{
-			Header = BuildHeader(keyword, maxCount)
-		};
+		var csvFile = new CsvFile(fileName);
+		csvFile.AddHeader(BuildHeader(keyword, maxCount));
 
 		foreach (var call in list)
 		{

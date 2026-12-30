@@ -37,10 +37,8 @@ internal sealed class SFNpcs : CreateOrUpdateJob<SFNpcs.Npcs>
 		// NOTE: This was a hasty conversion to the new format that just stuffs everything in GetExternalData(). If used again in the future, it should probably be separated into its proper GetExternal/GetExisting/GetNew components.
 		var fauna = GetFauna();
 		var races = GetRaces();
-		var csv = new CsvFile(GameInfo.Starfield.ModFolder + "Npcs.csv")
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions() { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(GameInfo.Starfield.ModFolder + "Npcs.csv", options);
 
 		foreach (var row in csv.ReadRows())
 		{
@@ -203,10 +201,8 @@ internal sealed class SFNpcs : CreateOrUpdateJob<SFNpcs.Npcs>
 			return;
 		}
 
-		var csv = new CsvFile(fileName)
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions() { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(fileName, options);
 
 		csv.Load();
 		foreach (var row in csv)

@@ -69,10 +69,8 @@ internal sealed class SFMissions : CreateOrUpdateJob<SFMissions.Mission>
 			this.StatusWriteLine("No quest disambiguations found. If needed, add conflicting quests to " + DisambigsFileName);
 		}
 
-		var csv = new CsvFile(QuestsFileName)
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(QuestsFileName, options);
 
 		foreach (var row in csv.ReadRows())
 		{
@@ -240,10 +238,8 @@ internal sealed class SFMissions : CreateOrUpdateJob<SFMissions.Mission>
 	private static Dictionary<string, List<Stage>> LoadStages()
 	{
 		var retval = new Dictionary<string, List<Stage>>(StringComparer.Ordinal);
-		var csv = new CsvFile(StagesFileName)
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(StagesFileName, options);
 
 		foreach (var row in csv.ReadRows())
 		{

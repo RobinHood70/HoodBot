@@ -72,10 +72,8 @@ internal sealed partial class SFTerminals : CreateOrUpdateJob<SFTerminals.Termin
 			this.StatusWriteLine("No terminal disambiguations found. If needed, add conflicting terminals to " + DisambigsFileName);
 		}
 
-		var csv = new CsvFile(TerminalsFileName)
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions() { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(TerminalsFileName, options);
 
 		foreach (var row in csv.ReadRows())
 		{
@@ -210,10 +208,8 @@ internal sealed partial class SFTerminals : CreateOrUpdateJob<SFTerminals.Termin
 			return;
 		}
 
-		var csv = new CsvFile(MenusFileName)
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions() { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(MenusFileName, options);
 
 		foreach (var row in csv.ReadRows())
 		{

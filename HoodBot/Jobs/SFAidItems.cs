@@ -155,12 +155,10 @@ internal sealed class SFAidItems : CreateOrUpdateJob<SFItem>
 			yield break;
 		}
 
-		var csvFile = new CsvFile(csvName)
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions { Encoding = Encoding.GetEncoding(1252) };
+		var csvFile = new CsvFile(csvName, options);
+		csvFile.RenameColumn("Unkown1", "Value");
 
-		csvFile.HeaderFieldMap["Unkown1"] = "Value";
 		foreach (var row in csvFile.ReadRows())
 		{
 			yield return new SFItem(row, "Aid Item");

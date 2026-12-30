@@ -163,8 +163,8 @@ internal class TemplateUsage : WikiJob
 		var csvFile = new CsvFile(location)
 		{
 			EmptyFieldText = this.treatBlanksAsNull ? string.Empty : " ",
-			Header = ["Page", "Template Name", .. this.headerOrder]
 		};
+		csvFile.AddHeader(["Page", "Template Name", .. this.headerOrder]);
 
 		foreach (var template in results)
 		{

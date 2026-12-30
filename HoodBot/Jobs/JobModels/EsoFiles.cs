@@ -177,7 +177,8 @@ internal static class EsoFiles
 		var fullPath = Path.Combine(EsoUIArtFolder, FileVersionsName);
 		if (File.Exists(fullPath))
 		{
-			var csv = new CsvFile(fullPath) { HasHeader = false };
+			var options = new CsvOptions { HasHeaderRow = false };
+			var csv = new CsvFile(fullPath, options);
 			foreach (var row in csv.ReadRows())
 			{
 				var name = row[0];

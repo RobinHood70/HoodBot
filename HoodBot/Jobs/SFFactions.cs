@@ -151,10 +151,8 @@ internal sealed class SFFactions : CreateOrUpdateJob<SFFactions.Redirect>
 			return factions;
 		}
 
-		var csv = new CsvFile(csvName)
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(csvName, options);
 
 		foreach (var row in csv.ReadRows())
 		{
@@ -405,10 +403,8 @@ internal sealed class SFFactions : CreateOrUpdateJob<SFFactions.Redirect>
 			factionsByFormId.Add(faction.FormId, faction.SectionName);
 		}
 
-		var csv = new CsvFile(folder + "Npcs.csv")
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(folder + "Npcs.csv", options);
 
 		foreach (var row in csv.ReadRows())
 		{

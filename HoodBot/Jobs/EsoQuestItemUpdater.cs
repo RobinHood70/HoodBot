@@ -100,11 +100,12 @@ internal sealed class EsoQuestItemUpdater : TemplateJob
 
 	protected override void BeforeLoadPages()
 	{
-		var csvFile = new CsvFile(LocalConfig.BotDataSubPath("Quest Items.txt"))
+		var options = new CsvOptions
 		{
 			EscapeCharacter = '\\',
-			HasHeader = false
+			HasHeaderRow = false
 		};
+		var csvFile = new CsvFile(LocalConfig.BotDataSubPath("Quest Items.txt"), options);
 
 		var questNameMap = new Dictionary<int, string>();
 		foreach (var row in Database.RunQuery(EsoLog.Connection, "SELECT DISTINCT itemId, questName FROM questItem"))

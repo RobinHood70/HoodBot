@@ -45,10 +45,8 @@ internal sealed class SFPlanets_Old : CreateOrUpdateJob<SFPlanets_Old.Planet>
 			return items;
 		}
 
-		var csv = new CsvFile(csvName)
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions() { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(csvName, options);
 
 		csv.Load();
 		foreach (var row in csv)
@@ -176,11 +174,12 @@ internal sealed class SFPlanets_Old : CreateOrUpdateJob<SFPlanets_Old.Planet>
 			return biomes;
 		}
 
-		var csv = new CsvFile(csvName)
+		var options = new CsvOptions
 		{
 			Encoding = Encoding.GetEncoding(1252),
-			HasHeader = false
+			HasHeaderRow = false
 		};
+		var csv = new CsvFile(csvName, options);
 
 		csv.Load();
 		string? planet = null;
@@ -235,10 +234,8 @@ internal sealed class SFPlanets_Old : CreateOrUpdateJob<SFPlanets_Old.Planet>
 	private void ReadWip3(IDictionary<Title, Planet> items)
 	{
 		var faunaCounts = new Dictionary<string, int>(StringComparer.Ordinal);
-		var csv = new CsvFile(GameInfo.Starfield.ModFolder + "sfcreatures_-_wip3.csv")
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions() { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(GameInfo.Starfield.ModFolder + "sfcreatures_-_wip3.csv", options);
 
 		csv.Load();
 		foreach (var row in csv)

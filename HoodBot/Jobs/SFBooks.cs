@@ -61,12 +61,9 @@ internal sealed class SFBooks : CreateOrUpdateJob<SFBooks.Book>
 			return;
 		}
 
-		var csv = new CsvFile(csvName)
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
-
-		csv.HeaderFieldMap["Title"] = "Name";
+		var options = new CsvOptions { Encoding = Encoding.GetEncoding(1252) };
+		var csv = new CsvFile(csvName, options);
+		csv.RenameColumn("Title", "Name");
 		foreach (var row in csv.ReadRows())
 		{
 			var book = new Book(row);

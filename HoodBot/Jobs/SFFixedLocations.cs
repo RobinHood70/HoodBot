@@ -138,10 +138,8 @@ internal sealed class SFFixedLocations : EditJob
 	#region Private Static Methods
 	private void GetRefUses()
 	{
-		var refUsesFile = new CsvFile(GameInfo.Starfield.ModFolder + "RefUses.csv")
-		{
-			Encoding = Encoding.GetEncoding(1252)
-		};
+		var options = new CsvOptions { Encoding = Encoding.GetEncoding(1252) };
+		var refUsesFile = new CsvFile(GameInfo.Starfield.ModFolder + "RefUses.csv", options);
 
 		refUsesFile.Load();
 		foreach (var row in refUsesFile)

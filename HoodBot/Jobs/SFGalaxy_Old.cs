@@ -38,12 +38,10 @@ internal sealed class SFGalaxy_Old : CreateOrUpdateJob<CsvRow>
 	{
 		// NOTE: This was a hasty conversion to the new format that just stuffs everything in GetExternalData(). If used again in the future, it should probably be separated into its proper GetExternal/GetExisting/GetNew components.
 		var csvName = GameInfo.Starfield.ModFolder + "stars.csv";
+		var options = new CsvOptions { Encoding = Encoding.GetEncoding(1252) };
 		if (File.Exists(csvName))
 		{
-			var csv = new CsvFile(csvName)
-			{
-				Encoding = Encoding.GetEncoding(1252)
-			};
+			var csv = new CsvFile(csvName, options);
 
 			foreach (var row in csv.ReadRows())
 			{
@@ -54,10 +52,7 @@ internal sealed class SFGalaxy_Old : CreateOrUpdateJob<CsvRow>
 		csvName = GameInfo.Starfield.ModFolder + "galaxy.csv";
 		if (File.Exists(csvName))
 		{
-			var csv = new CsvFile(csvName)
-			{
-				Encoding = Encoding.GetEncoding(1252)
-			};
+			var csv = new CsvFile(csvName, options);
 
 			foreach (var item in csv.ReadRows())
 			{
