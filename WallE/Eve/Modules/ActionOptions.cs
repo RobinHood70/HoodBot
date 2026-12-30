@@ -2,9 +2,10 @@
 
 using System;
 using Newtonsoft.Json.Linq;
+using RobinHood70.WallE.Base;
 using RobinHood70.WikiCommon.RequestBuilder;
 
-internal sealed class ActionOptions(WikiAbstractionLayer wal) : ActionModule<OptionsInputInternal, NullObject>(wal)
+internal sealed class ActionOptions(WikiAbstractionLayer wal) : ActionModule<OptionsInputInternal, CustomResult>(wal)
 {
 	#region Public Override Properties
 	public override int MinimumVersion => 120;
@@ -30,6 +31,10 @@ internal sealed class ActionOptions(WikiAbstractionLayer wal) : ActionModule<Opt
 			.AddHidden("token", input.Token);
 	}
 
-	protected override NullObject DeserializeResult(JToken? result) => NullObject.Null;
+	protected override CustomResult DeserializeResult(JToken? result)
+	{
+		ArgumentNullException.ThrowIfNull(result);
+		return new CustomResult((string?)result ?? string.Empty);
+	}
 	#endregion
 }
