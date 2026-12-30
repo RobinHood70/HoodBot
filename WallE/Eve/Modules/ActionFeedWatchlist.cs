@@ -41,7 +41,7 @@ internal sealed class ActionFeedWatchlist(WikiAbstractionLayer wal) : ActionModu
 			.AddIf("linktodiffs", input.LinkToDiffs, this.SiteVersion is >= 117 and < 124);
 	}
 
-	protected override CustomResult DeserializeCustom(string? result) => new(result);
+	protected override CustomResult DeserializeCustom(string result) => new(result);
 
 	protected override CustomResult DeserializeResult(JToken? result) => throw new NotSupportedException();
 	#endregion

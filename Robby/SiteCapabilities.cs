@@ -121,7 +121,8 @@ public class SiteCapabilities
 		}
 
 		/* If it doesn't look like a php page or blank path, try various methods of figuring out the php locations. */
-		if (this.client.Get(anyPage) is not string pageData || pageData.Length == 0)
+		var pageData = this.client.Get(anyPage);
+		if (pageData.Length == 0)
 		{
 			// Web page given could not be accessed, so abort.
 			return false;
@@ -159,21 +160,16 @@ public class SiteCapabilities
 		{
 			// We don't care about the result, only whether it's a valid link.
 			this.client.RequestingDelay += this.Client_RequestingDelay;
-			if (this.client.Get(tryLoc) != null)
-			{
-				tryPath = tryLoc.OriginalString.Split('?', 2)[0];
-				this.Index = new Uri(tryPath);
-				this.ReadEntryPoint = EntryPoint.Index;
-				this.WriteEntryPoint = EntryPoint.Index;
+			tryPath = tryLoc.OriginalString.Split('?', 2)[0];
+			this.Index = new Uri(tryPath);
+			this.ReadEntryPoint = EntryPoint.Index;
+			this.WriteEntryPoint = EntryPoint.Index;
 
-				tryLoc = new Uri(tryPath.Replace("index.php", "api.php", StringComparison.Ordinal));
-				this.TryApi(tryLoc, fullHost); // We don't care about the result here because we've already got at least partial success with index.
+			tryLoc = new Uri(tryPath.Replace("index.php", "api.php", StringComparison.Ordinal));
+			this.TryApi(tryLoc, fullHost); // We don't care about the result here because we've already got at least partial success with index.
 
-				// TODO: Add more information retrieval for index.php if abstraction layer is ever written for it.
-				return true;
-			}
-
-			this.client.RequestingDelay -= this.Client_RequestingDelay;
+			// TODO: Add more information retrieval for index.php if abstraction layer is ever written for it.
+			return true;
 		}
 
 		return false;
@@ -239,8 +235,8 @@ public class SiteCapabilities
 				rsdLinkFixed = fullHost.AbsoluteUri.TrimEnd('/') + rsdLinkFixed;
 			}
 
-			if (this.client.Get(new Uri(rsdLinkFixed))?.Trim() is not string rsdInfo ||
-				rsdInfo.Contains("<html>", StringComparison.Ordinal))
+			var rsdInfo = this.client.Get(new Uri(rsdLinkFixed)).Trim();
+			if (rsdInfo.Contains("<html>", StringComparison.Ordinal))
 			{
 				return null;
 			}

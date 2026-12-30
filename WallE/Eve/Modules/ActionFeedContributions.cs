@@ -38,7 +38,7 @@ internal sealed class ActionFeedContributions(WikiAbstractionLayer wal) : Action
 			.AddIf("showsizediff", input.ShowSizeDifference, !this.Wal.AllSiteInfo?.General?.Flags.HasAnyFlag(SiteInfoFlags.MiserMode) ?? false);
 	}
 
-	protected override CustomResult DeserializeCustom(string? result) => new(result);
+	protected override CustomResult DeserializeCustom(string result) => new(result);
 
 	protected override CustomResult DeserializeResult(JToken? result) => throw new NotSupportedException();
 	#endregion

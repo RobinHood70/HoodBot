@@ -62,7 +62,6 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 	{
 		ArgumentNullException.ThrowIfNull(client);
 		ArgumentNullException.ThrowIfNull(apiUri);
-		ArgumentNullException.ThrowIfNull(logger);
 		if (!apiUri.AbsolutePath.EndsWith("api.php", StringComparison.OrdinalIgnoreCase))
 		{
 			throw new InvalidOperationException(EveMessages.InvalidApi);
@@ -374,7 +373,7 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 	/// <summary>Converts the given request into an HTML request and submits it to the site.</summary>
 	/// <param name="request">The request.</param>
 	/// <returns>The site's response to the request.</returns>
-	public string? SendRequest(Request request)
+	public string SendRequest(Request request)
 	{
 		ArgumentNullException.ThrowIfNull(request);
 		this.OnSendingRequest(new RequestEventArgs(request));
@@ -382,27 +381,18 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 			? RequestVisitorHttpContentMultipart.Build(request)
 			: RequestVisitorHttpContentUrl.Build(request);
 		string? response = null;
-		var didGet = false; // A response of null is possible, so we track whether we did a get with a separate variable.
 		if (request.Type == RequestType.Get)
 		{
 			var query = content.ReadAsStringAsync().Result;
 			var urib = new UriBuilder(request.Uri) { Query = query };
 			if (urib.Query.Length < 4096)
 			{
-				didGet = true;
 				response = this.Client.Get(urib.Uri);
 			}
 		}
 
-		if (!didGet)
-		{
-			response = this.Client.Post(request.Uri, content);
-		}
-
-		if (response is not null)
-		{
-			this.OnResponseReceived(new ResponseEventArgs(response));
-		}
+		response ??= this.Client.Post(request.Uri, content);
+		this.OnResponseReceived(new ResponseEventArgs(response));
 
 		return response;
 	}
@@ -476,7 +466,7 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 		this.ArticlePath = path;
 		var versionFudged = Regex.Replace(general.Generator, @"[^0-9\.]", ".", RegexOptions.None, Globals.DefaultRegexTimeout).TrimStart(TextArrays.Period);
 		var versionSplit = versionFudged.Split(TextArrays.Period);
-		var siteVersion = (int.Parse(versionSplit[0], CultureInfo.InvariantCulture) * 100) + int.Parse(versionSplit[1], CultureInfo.InvariantCulture);
+		var siteVersion = int.Parse(versionSplit[0], CultureInfo.InvariantCulture) * 100 + int.Parse(versionSplit[1], CultureInfo.InvariantCulture);
 		this.SiteVersion = siteVersion;
 
 		// Namespaces
@@ -615,9 +605,9 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 		HashSet<BacklinksItem> output = new(new BacklinksOutputComparer());
 		foreach (var module in modules)
 		{
-			if (module.Output != null)
+			if (module.Output is IList<BacklinksItem> backlinks)
 			{
-				output.UnionWith(module.Output);
+				output.UnionWith(backlinks);
 			}
 		}
 
@@ -667,7 +657,7 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 			}
 
 			var index = this.GetFullArticlePath(this.Namespaces[MediaWikiNamespaces.UserTalk].Name + ":" + this.CurrentUserInfo.Name);
-			return this.Client.Get(index)?.Length > 0;
+			return this.Client.Get(index).Length > 0;
 		}
 	}
 
@@ -1048,7 +1038,7 @@ public partial class WikiAbstractionLayer : IWikiAbstractionLayer, IInternetEntr
 				}
 				else
 				{
-					change.Add(string.Concat(changeItem.Key, "=", changeItem.Value));
+					change.Add($"{changeItem.Key}={changeItem.Value}");
 				}
 			}
 

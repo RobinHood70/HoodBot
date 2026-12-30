@@ -63,13 +63,9 @@ internal sealed class ActionHelp(WikiAbstractionLayer wal) : ActionModule<HelpIn
 		}
 	}
 
-	protected override HelpResult DeserializeCustom(string? result)
-	{
-		ArgumentNullException.ThrowIfNull(result);
-		return new HelpResult(
-			help: [result],
-			mime: "text/html");
-	}
+	protected override HelpResult DeserializeCustom(string result) => new(
+		help: [result],
+		mime: "text/html");
 
 	protected override HelpResult DeserializeResult(JToken? result)
 	{

@@ -35,8 +35,8 @@ public abstract class ActionModule<TInput, TOutput>(WikiAbstractionLayer wal) : 
 	#region Protected Virtual Methods
 	protected virtual TOutput DeserializeCustom(string? result)
 	{
-		// Note that result will not yet have been checked for null in this version of deserialization.
-		if (result?.Contains("$wgEnableAPI", StringComparison.Ordinal) == true)
+		ArgumentNullException.ThrowIfNull(result);
+		if (result.Contains("$wgEnableAPI", StringComparison.Ordinal))
 		{
 			throw WikiException.General(WikiAbstractionLayer.ApiDisabledCode, EveMessages.ApiDisabled);
 		}

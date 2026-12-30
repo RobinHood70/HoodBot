@@ -26,10 +26,6 @@ internal sealed class ActionTokens(WikiAbstractionLayer wal) : ActionModule<Toke
 		request.Add("type", input.Types);
 	}
 
-	protected override IReadOnlyDictionary<string, string> DeserializeResult(JToken? result)
-	{
-		ArgumentNullException.ThrowIfNull(result);
-		return result.GetStringDictionary<string>();
-	}
+	protected override IReadOnlyDictionary<string, string> DeserializeResult(JToken? result) => result.GetStringDictionary<string>();
 	#endregion
 }

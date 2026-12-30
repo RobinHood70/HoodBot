@@ -63,8 +63,8 @@ internal sealed class ActionBlock(WikiAbstractionLayer wal) : ActionModule<Block
 			watchUser: result["watchuser"].GetBCBool());
 	}
 
-	protected override BlockResult DeserializeCustom(string? result) =>
-		result?.Contains("must be an instance of Block", StringComparison.OrdinalIgnoreCase) == true
+	protected override BlockResult DeserializeCustom(string result) =>
+		result.Contains("must be an instance of Block", StringComparison.OrdinalIgnoreCase)
 			? throw WikiException.General("reblock-failed", EveMessages.ReblockFailed) // Throw a custom error, since MW 1.25 and under handle this incorrectly.
 			: base.DeserializeCustom(result);
 	#endregion
