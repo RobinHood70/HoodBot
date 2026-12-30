@@ -13,8 +13,6 @@ public abstract class ActionModule<TInput, TOutput>(WikiAbstractionLayer wal) : 
 	where TOutput : class
 {
 	#region Protected Virtual Properties
-	protected virtual bool AllowNullResult => false;
-
 	protected virtual bool ForceCustomDeserialization => false;
 	#endregion
 
@@ -40,10 +38,10 @@ public abstract class ActionModule<TInput, TOutput>(WikiAbstractionLayer wal) : 
 
 			this.DeserializeAction(result);
 
-			// What happens if result[this.Name] is null is left up to the individual module. In most cases, this will throw an error, but it is valid for modules like Logout to return an empty JSON object.
+			// result[this.Name] should only ever be null for methods that pay no attention to the result, like Logout, so rather than worry about nullability issues, we call DeserializeCustom with an empty string.
 			var moduleResult = result[this.Name];
-			return moduleResult is null && !this.AllowNullResult
-				? throw new WikiException(EveMessages.ResultInvalid)
+			return moduleResult is null
+				? this.DeserializeCustom(string.Empty)
 				: this.DeserializeResult(moduleResult!) ?? throw WikiException.General("null-result", $"{this.Name} was found in the results, but the deserializer returned null.");
 		}
 		catch (JsonReaderException)

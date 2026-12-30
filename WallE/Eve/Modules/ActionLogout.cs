@@ -1,5 +1,6 @@
 ﻿namespace RobinHood70.WallE.Eve.Modules;
 
+using System;
 using Newtonsoft.Json.Linq;
 using RobinHood70.WallE.Base;
 using RobinHood70.WikiCommon.RequestBuilder;
@@ -23,6 +24,8 @@ internal sealed class ActionLogout(WikiAbstractionLayer wal) : ActionModule<Logo
 	#region Protected Override Methods
 	protected override void BuildRequestLocal(Request request, LogoutInput input) => request.AddHiddenIfNotNull("token", input.Token);
 
-	protected override NullObject DeserializeResult(JToken result) => NullObject.Null;
+	protected override NullObject DeserializeCustom(string result) => NullObject.Null;
+
+	protected override NullObject DeserializeResult(JToken result) => throw new NotSupportedException();
 	#endregion
 }
