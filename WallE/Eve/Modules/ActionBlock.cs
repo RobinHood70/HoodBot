@@ -44,7 +44,7 @@ internal sealed class ActionBlock(WikiAbstractionLayer wal) : ActionModule<Block
 			.AddHidden("token", input.Token);
 	}
 
-	protected override BlockResult DeserializeResult(JToken? result)
+	protected override BlockResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new BlockResult(

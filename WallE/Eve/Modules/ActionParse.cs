@@ -63,7 +63,7 @@ internal sealed class ActionParse(WikiAbstractionLayer wal) : ActionModule<Parse
 			.AddIfNotNullIf("contentmodel", input.ContentModel, this.SiteVersion >= 121);
 	}
 
-	protected override ParseResult DeserializeResult(JToken? result)
+	protected override ParseResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		Dictionary<string, PageSetRedirectItem> redirects = new(StringComparer.Ordinal);

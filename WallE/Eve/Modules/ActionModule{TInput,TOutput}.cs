@@ -13,6 +13,8 @@ public abstract class ActionModule<TInput, TOutput>(WikiAbstractionLayer wal) : 
 	where TOutput : class
 {
 	#region Protected Virtual Properties
+	protected virtual bool AllowNullResult => false;
+
 	protected virtual bool ForceCustomDeserialization => false;
 	#endregion
 
@@ -22,18 +24,44 @@ public abstract class ActionModule<TInput, TOutput>(WikiAbstractionLayer wal) : 
 		this.BeforeSubmit();
 		var request = this.CreateRequest(input);
 		var response = this.Wal.SendRequest(request);
-		return this.ParseResponse(response);
+		if (this.ForceCustomDeserialization)
+		{
+			return this.DeserializeCustom(response);
+		}
+
+		try
+		{
+			var result = ToJson(response);
+			if (result.Type != JTokenType.Object)
+			{
+				// Because this is customized, none of the standard checks are applied. A null result could well be valid here.
+				return this.DeserializeCustom(result);
+			}
+
+			this.DeserializeAction(result);
+
+			// What happens if result[this.Name] is null is left up to the individual module. In most cases, this will throw an error, but it is valid for modules like Logout to return an empty JSON object.
+			var moduleResult = result[this.Name];
+			return moduleResult is null && !this.AllowNullResult
+				? throw new WikiException(EveMessages.ResultInvalid)
+				: this.DeserializeResult(moduleResult!) ?? throw WikiException.General("null-result", $"{this.Name} was found in the results, but the deserializer returned null.");
+		}
+		catch (JsonReaderException)
+		{
+			// Invalid JSON, try DeserializeCustom in case response could be either/or, or programmer forgot to mark it as forced custom deserialization.
+			return this.DeserializeCustom(response);
+		}
 	}
 	#endregion
 
 	#region Protected Abstract Methods
 	protected abstract void BuildRequestLocal(Request request, TInput input);
 
-	protected abstract TOutput DeserializeResult(JToken? result);
+	protected abstract TOutput DeserializeResult(JToken result);
 	#endregion
 
 	#region Protected Virtual Methods
-	protected virtual TOutput DeserializeCustom(string? result)
+	protected virtual TOutput DeserializeCustom(string result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		if (result.Contains("$wgEnableAPI", StringComparison.Ordinal))
@@ -58,35 +86,6 @@ public abstract class ActionModule<TInput, TOutput>(WikiAbstractionLayer wal) : 
 		request.Prefix = string.Empty;
 
 		return request;
-	}
-
-	private TOutput ParseResponse(string? response)
-	{
-		ArgumentNullException.ThrowIfNull(response);
-		if (this.ForceCustomDeserialization)
-		{
-			return this.DeserializeCustom(response);
-		}
-
-		try
-		{
-			var result = ToJson(response);
-			if (result.Type != JTokenType.Object)
-			{
-				// Because this is customized, none of the standard checks are applied. A null result could well be valid here.
-				return this.DeserializeCustom(result);
-			}
-
-			this.DeserializeAction(result);
-
-			// What happens if result[this.Name] is null is left up to the individual module. In most cases, this will throw an error, but it is valid for modules like Logout to return an empty JSON object.
-			return this.DeserializeResult(result[this.Name]) ?? throw WikiException.General("null-result", this.Name + " was found in the results, but the deserializer returned null.");
-		}
-		catch (JsonReaderException)
-		{
-			// Invalid JSON, try DeserializeCustom in case response could be either/or, or programmer forgot to mark it as forced custom deserialization.
-			return this.DeserializeCustom(response);
-		}
 	}
 	#endregion
 }

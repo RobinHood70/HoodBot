@@ -34,7 +34,7 @@ internal sealed class ActionRollback(WikiAbstractionLayer wal) : ActionModule<Ro
 			.AddHidden("token", input.Token);
 	}
 
-	protected override RollbackResult DeserializeResult(JToken? result)
+	protected override RollbackResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		var title = result.MustHaveString("title");

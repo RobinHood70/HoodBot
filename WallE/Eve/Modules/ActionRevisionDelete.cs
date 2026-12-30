@@ -35,7 +35,7 @@ internal sealed class ActionRevisionDelete(WikiAbstractionLayer wal) : ActionMod
 			.AddHidden("token", input.Token);
 	}
 
-	protected override RevisionDeleteResult DeserializeResult(JToken? result)
+	protected override RevisionDeleteResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		List<RevisionDeleteItem> list = [];

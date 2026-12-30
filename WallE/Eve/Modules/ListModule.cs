@@ -27,7 +27,7 @@ public abstract class ListModule<TInput, TItem>([NotNull, ValidatedNotNull] Wiki
 	#endregion
 
 	#region Protected Override Methods
-	protected override void DeserializeResult(JToken? result)
+	protected override void DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		this.Output ??= [];

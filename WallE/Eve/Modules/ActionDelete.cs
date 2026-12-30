@@ -35,7 +35,7 @@ internal sealed class ActionDelete(WikiAbstractionLayer wal) : ActionModule<Dele
 			.AddHidden("token", input.Token);
 	}
 
-	protected override DeleteResult DeserializeResult(JToken? result)
+	protected override DeleteResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new DeleteResult(

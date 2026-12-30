@@ -24,7 +24,7 @@ public abstract class PropListModule<TInput, TOutput, TItem>(WikiAbstractionLaye
 	#region Protected Override Methods
 	protected override void DeserializeParent(JToken parent) => this.Output = this.GetNewList(parent);
 
-	protected override void DeserializeResult(JToken? result)
+	protected override void DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		if (this.Output is null)

@@ -40,6 +40,6 @@ internal sealed class ActionFeedContributions(WikiAbstractionLayer wal) : Action
 
 	protected override CustomResult DeserializeCustom(string result) => new(result);
 
-	protected override CustomResult DeserializeResult(JToken? result) => throw new NotSupportedException();
+	protected override CustomResult DeserializeResult(JToken result) => throw new NotSupportedException();
 	#endregion
 }

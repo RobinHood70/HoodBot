@@ -31,7 +31,7 @@ internal sealed class PropCategoryInfo(WikiAbstractionLayer wal, CategoryInfoInp
 	{
 	}
 
-	protected override void DeserializeResult(JToken? result)
+	protected override void DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		this.Output = new CategoryInfoResult(

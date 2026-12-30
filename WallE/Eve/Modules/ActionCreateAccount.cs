@@ -38,7 +38,7 @@ internal sealed class ActionCreateAccount(WikiAbstractionLayer wal) : ActionModu
 			.AddHidden(input.CaptchaSolution);
 	}
 
-	protected override CreateAccountResult DeserializeResult(JToken? result)
+	protected override CreateAccountResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		var resultText = result.MustHaveString("result");

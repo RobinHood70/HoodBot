@@ -50,7 +50,7 @@ internal sealed class ActionProtect(WikiAbstractionLayer wal) : ActionModule<Pro
 			.AddHidden("token", input.Token);
 	}
 
-	protected override ProtectResult DeserializeResult(JToken? result)
+	protected override ProtectResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		List<ProtectResultItem> protections = [];

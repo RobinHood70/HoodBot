@@ -100,7 +100,7 @@ internal sealed class MetaSiteInfo(WikiAbstractionLayer wal, SiteInfoInput input
 			variables: GetVariables(parent));
 	}
 
-	protected override void DeserializeResult(JToken? result) => throw new InvalidOperationException(EveMessages.CannotDeserialize);
+	protected override void DeserializeResult(JToken result) => throw new InvalidOperationException(EveMessages.CannotDeserialize);
 	#endregion
 
 	#region Private Static Methods

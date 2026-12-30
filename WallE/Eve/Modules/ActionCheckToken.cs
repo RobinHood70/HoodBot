@@ -29,7 +29,7 @@ internal sealed class ActionCheckToken(WikiAbstractionLayer wal) : ActionModule<
 			.AddHidden("token", input.Token);
 	}
 
-	protected override CheckTokenResult DeserializeResult(JToken? result)
+	protected override CheckTokenResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new CheckTokenResult(

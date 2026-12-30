@@ -40,7 +40,7 @@ internal sealed class ActionExpandTemplates(WikiAbstractionLayer wal) : ActionMo
 			.AddIf("generatexml", input.Properties.HasAnyFlag(ExpandTemplatesProperties.ParseTree), this.SiteVersion < 124);
 	}
 
-	protected override ExpandTemplatesResult DeserializeResult(JToken? result)
+	protected override ExpandTemplatesResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new ExpandTemplatesResult(

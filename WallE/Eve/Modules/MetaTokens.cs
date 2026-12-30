@@ -28,7 +28,7 @@ internal sealed class MetaTokens(WikiAbstractionLayer wal, TokensInput input) : 
 		request.Add("type", input.Types);
 	}
 
-	protected override void DeserializeResult(JToken? result)
+	protected override void DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		this.Output = result.GetStringDictionary<string>();

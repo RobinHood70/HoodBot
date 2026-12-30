@@ -40,7 +40,7 @@ internal sealed class ActionMove(WikiAbstractionLayer wal) : ActionModule<MoveIn
 			.AddHidden("token", input.Token);
 	}
 
-	protected override IReadOnlyList<MoveItem> DeserializeResult(JToken? result)
+	protected override IReadOnlyList<MoveItem> DeserializeResult(JToken result)
 	{
 		// Errors occur at multiple levels during a move operation and can represent partial success, so instead of throwing them, we gather them into the result and let the user figure out what to do.
 		ArgumentNullException.ThrowIfNull(result);

@@ -62,6 +62,6 @@ internal sealed class ActionOpenSearch(WikiAbstractionLayer wal) : ActionModule<
 		return base.DeserializeCustom(result);
 	}
 
-	protected override IReadOnlyList<OpenSearchItem> DeserializeResult(JToken? result) => throw new NotSupportedException();
+	protected override IReadOnlyList<OpenSearchItem> DeserializeResult(JToken result) => throw new NotSupportedException();
 	#endregion
 }

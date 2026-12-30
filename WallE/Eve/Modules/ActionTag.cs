@@ -34,7 +34,7 @@ internal sealed class ActionTag(WikiAbstractionLayer wal) : ActionModule<TagInpu
 			.AddHidden("token", input.Token);
 	}
 
-	protected override List<TagItem> DeserializeResult(JToken? result)
+	protected override List<TagItem> DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		List<TagItem> tags = [];

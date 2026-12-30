@@ -31,7 +31,7 @@ internal sealed class ActionResetPassword(WikiAbstractionLayer wal) : ActionModu
 			.AddHidden("token", input.Token);
 	}
 
-	protected override ResetPasswordResult DeserializeResult(JToken? result)
+	protected override ResetPasswordResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new ResetPasswordResult(

@@ -30,7 +30,7 @@ internal sealed class ActionPatrol(WikiAbstractionLayer wal) : ActionModule<Patr
 			.AddHidden("token", input.Token);
 	}
 
-	protected override PatrolResult DeserializeResult(JToken? result)
+	protected override PatrolResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new PatrolResult(

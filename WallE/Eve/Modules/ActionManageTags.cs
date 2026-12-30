@@ -31,7 +31,7 @@ internal sealed class ActionManageTags(WikiAbstractionLayer wal) : ActionModule<
 			.AddHidden("token", input.Token);
 	}
 
-	protected override ManageTagsResult DeserializeResult(JToken? result)
+	protected override ManageTagsResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new ManageTagsResult(

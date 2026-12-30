@@ -41,7 +41,7 @@ internal sealed class ActionImport(WikiAbstractionLayer wal) : ActionModule<Impo
 			.AddHidden("token", input.Token);
 	}
 
-	protected override IReadOnlyList<ImportItem> DeserializeResult(JToken? result)
+	protected override IReadOnlyList<ImportItem> DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		List<ImportItem> output = [];

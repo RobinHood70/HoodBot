@@ -31,7 +31,7 @@ internal sealed class ActionOptions(WikiAbstractionLayer wal) : ActionModule<Opt
 			.AddHidden("token", input.Token);
 	}
 
-	protected override CustomResult DeserializeResult(JToken? result)
+	protected override CustomResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new CustomResult((string?)result ?? string.Empty);

@@ -20,6 +20,6 @@ public abstract class PropModule<TInput, TOutput>(WikiAbstractionLayer wal, TInp
 	#endregion
 
 	#region Protected Override Methods
-	protected override void DeserializeResult(JToken? result) => throw new InvalidOperationException(EveMessages.CannotDeserializeWithoutPage);
+	protected override void DeserializeResult(JToken result) => throw new InvalidOperationException(EveMessages.CannotDeserializeWithoutPage);
 	#endregion
 }

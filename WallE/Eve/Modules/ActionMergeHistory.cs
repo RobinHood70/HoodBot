@@ -33,7 +33,7 @@ internal sealed class ActionMergeHistory(WikiAbstractionLayer wal) : ActionModul
 			.AddHidden("token", input.Token);
 	}
 
-	protected override MergeHistoryResult DeserializeResult(JToken? result)
+	protected override MergeHistoryResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new MergeHistoryResult(

@@ -37,7 +37,7 @@ internal sealed class MetaUserInfo(WikiAbstractionLayer wal, UserInfoInput input
 		request.AddFlags("prop", prop);
 	}
 
-	protected override void DeserializeResult(JToken? result)
+	protected override void DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		var token = result["changeablegroups"];

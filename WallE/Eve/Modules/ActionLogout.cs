@@ -23,6 +23,6 @@ internal sealed class ActionLogout(WikiAbstractionLayer wal) : ActionModule<Logo
 	#region Protected Override Methods
 	protected override void BuildRequestLocal(Request request, LogoutInput input) => request.AddHiddenIfNotNull("token", input.Token);
 
-	protected override NullObject DeserializeResult(JToken? result) => NullObject.Null;
+	protected override NullObject DeserializeResult(JToken result) => NullObject.Null;
 	#endregion
 }

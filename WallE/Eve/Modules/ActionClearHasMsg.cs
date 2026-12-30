@@ -22,7 +22,7 @@ internal sealed class ActionClearHasMsg(WikiAbstractionLayer wal) : ActionModule
 	{
 	}
 
-	protected override CustomResult DeserializeResult(JToken? result)
+	protected override CustomResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new CustomResult((string?)result ?? string.Empty);

@@ -31,6 +31,6 @@ internal sealed class ActionRsd(WikiAbstractionLayer wal) : ActionModule<NullObj
 
 	protected override CustomResult DeserializeCustom(string result) => new(result);
 
-	protected override CustomResult DeserializeResult(JToken? result) => throw new NotSupportedException();
+	protected override CustomResult DeserializeResult(JToken result) => throw new NotSupportedException();
 	#endregion
 }

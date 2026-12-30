@@ -66,7 +66,7 @@ internal sealed class ListQueryPage(WikiAbstractionLayer wal, QueryPageInput inp
 		}
 	}
 
-	protected override void DeserializeResult(JToken? result)
+	protected override void DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		if (result["disabled"] != null)

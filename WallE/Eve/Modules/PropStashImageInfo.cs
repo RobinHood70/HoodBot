@@ -42,7 +42,7 @@ internal sealed class PropStashImageInfo(WikiAbstractionLayer wal, StashImageInf
 			.AddIfNotNullIf("urlparam", input.UrlParameter, this.SiteVersion >= 118);
 	}
 
-	protected override void DeserializeResult(JToken? result)
+	protected override void DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		this.Output = [];

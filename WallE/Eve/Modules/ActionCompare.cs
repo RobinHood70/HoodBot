@@ -31,7 +31,7 @@ internal sealed class ActionCompare(WikiAbstractionLayer wal) : ActionModule<Com
 			.AddIfNotNull("totitle", input.ToTitle);
 	}
 
-	protected override CompareResult DeserializeResult(JToken? result)
+	protected override CompareResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new CompareResult(

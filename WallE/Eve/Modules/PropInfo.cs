@@ -136,7 +136,7 @@ internal sealed class PropInfo(WikiAbstractionLayer wal, InfoInput input) : Prop
 			watchers: (long?)parent["watchers"] ?? 0);
 	}
 
-	protected override void DeserializeResult(JToken? result)
+	protected override void DeserializeResult(JToken result)
 	{
 		// Immediate base throws an error. We don't want to do that here, so this is a blank override.
 	}

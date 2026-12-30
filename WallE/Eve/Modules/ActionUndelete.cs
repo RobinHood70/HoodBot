@@ -33,7 +33,7 @@ internal sealed class ActionUndelete(WikiAbstractionLayer wal) : ActionModule<Un
 			.AddHidden("token", input.Token);
 	}
 
-	protected override UndeleteResult DeserializeResult(JToken? result)
+	protected override UndeleteResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		var title = result.MustHaveString("title");

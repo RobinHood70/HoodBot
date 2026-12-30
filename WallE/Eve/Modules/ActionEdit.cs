@@ -63,7 +63,7 @@ internal sealed class ActionEdit(WikiAbstractionLayer wal) : ActionModule<EditIn
 			.AddHidden("token", input.Token);
 	}
 
-	protected override EditResult DeserializeResult(JToken? result)
+	protected override EditResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new EditResult(

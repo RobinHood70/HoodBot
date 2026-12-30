@@ -33,7 +33,7 @@ internal sealed class ActionUnblock(WikiAbstractionLayer wal) : ActionModule<Unb
 			.AddHidden("token", input.Token);
 	}
 
-	protected override UnblockResult DeserializeResult(JToken? result)
+	protected override UnblockResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 

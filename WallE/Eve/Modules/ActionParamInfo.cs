@@ -80,7 +80,7 @@ internal sealed class ActionParamInfo(WikiAbstractionLayer wal) : ActionModule<P
 			.Add("pagesetmodule", pagesetModule);
 	}
 
-	protected override IReadOnlyDictionary<string, ParameterInfoItem> DeserializeResult(JToken? result)
+	protected override IReadOnlyDictionary<string, ParameterInfoItem> DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		Dictionary<string, ParameterInfoItem> output = new(StringComparer.Ordinal);

@@ -43,7 +43,7 @@ internal sealed class ActionUpload(WikiAbstractionLayer wal) : ActionModule<Uplo
 			.AddHidden("token", input.Token);
 	}
 
-	protected override UploadResult DeserializeResult(JToken? result)
+	protected override UploadResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		var resultText = result.MustHaveString("result");

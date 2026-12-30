@@ -32,7 +32,7 @@ internal sealed class ActionUserRights(WikiAbstractionLayer wal) : ActionModule<
 			.AddHidden("token", input.Token);
 	}
 
-	protected override UserRightsResult DeserializeResult(JToken? result)
+	protected override UserRightsResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new UserRightsResult(

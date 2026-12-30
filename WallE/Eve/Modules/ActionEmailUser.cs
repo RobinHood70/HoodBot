@@ -31,7 +31,7 @@ internal sealed class ActionEmailUser(WikiAbstractionLayer wal) : ActionModule<E
 			.AddHidden("token", input.Token);
 	}
 
-	protected override EmailUserResult DeserializeResult(JToken? result)
+	protected override EmailUserResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new EmailUserResult(

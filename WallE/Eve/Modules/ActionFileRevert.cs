@@ -31,7 +31,7 @@ internal sealed class ActionFileRevert(WikiAbstractionLayer wal) : ActionModule<
 			.AddHidden("token", input.Token);
 	}
 
-	protected override FileRevertResult DeserializeResult(JToken? result)
+	protected override FileRevertResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new FileRevertResult(result.MustHaveString("result"));

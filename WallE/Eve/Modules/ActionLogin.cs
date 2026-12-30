@@ -32,7 +32,7 @@ internal sealed class ActionLogin(WikiAbstractionLayer wal) : ActionModule<Login
 			.AddHiddenIfNotNull("token", input.Token);
 	}
 
-	protected override LoginResult DeserializeResult(JToken? result)
+	protected override LoginResult DeserializeResult(JToken result)
 	{
 		ArgumentNullException.ThrowIfNull(result);
 		return new LoginResult(
