@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RobinHood70.CommonCode;
@@ -32,13 +33,10 @@ internal sealed class ActionQuery : ActionModule
 			this.userModule = new MetaUserInfo(wal, userInfoInput);
 		}
 
-		foreach (var module in this.queryModules)
+		// Get a continue module only if the request includes a continuqable query.
+		if (this.continueModule is null && this.queryModules.OfType<IContinuableQueryModule>().Any())
 		{
-			if (this.continueModule is null && module is IContinuableQueryModule)
-			{
-				this.continueModule = wal.ModuleFactory.CreateContinue();
-				break;
-			}
+			this.continueModule = wal.ModuleFactory.CreateContinue();
 		}
 	}
 	#endregion
@@ -149,7 +147,15 @@ internal sealed class ActionQuery : ActionModule
 
 			try
 			{
-				this.ParseResponse(response);
+				var result = ToJson(response);
+				if (result.Type == JTokenType.Object)
+				{
+					this.DeserializeAction(result);
+				}
+				else if (result is not JArray array || array.Count != 0)
+				{
+					throw new InvalidDataException();
+				}
 			}
 			catch (JsonReaderException jre)
 			{
@@ -211,19 +217,6 @@ internal sealed class ActionQuery : ActionModule
 		this.continueModule?.BuildRequest(request);
 
 		return request;
-	}
-
-	private void ParseResponse(string response)
-	{
-		var result = ToJson(response);
-		if (result.Type == JTokenType.Object)
-		{
-			this.DeserializeAction(result);
-		}
-		else if (!(result is JArray array && array.Count == 0))
-		{
-			throw new InvalidDataException();
-		}
 	}
 	#endregion
 }

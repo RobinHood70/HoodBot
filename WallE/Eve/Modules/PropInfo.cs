@@ -65,12 +65,12 @@ internal sealed class PropInfo(WikiAbstractionLayer wal, InfoInput input) : Prop
 		}
 
 		Dictionary<string, string> tokens = new(StringComparer.Ordinal);
-		foreach (var token in parent.Children<JProperty>())
+		var filteredTokens = parent
+			.Children<JProperty>()
+			.Where(token => token.Name.EndsWith("token", StringComparison.Ordinal));
+		foreach (var token in filteredTokens)
 		{
-			if (token.Name.EndsWith("token", StringComparison.Ordinal))
-			{
-				tokens.Add(token.Name, (string?)token.Value ?? string.Empty);
-			}
+			tokens.Add(token.Name, (string?)token.Value ?? string.Empty);
 		}
 
 		// Protection can apply even when there's no page
