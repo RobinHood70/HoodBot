@@ -117,7 +117,6 @@ public sealed class ParseInput
 	public static ParseInput FromTextAndContentModel(string text, string? contentModel)
 	{
 		ArgumentNullException.ThrowIfNull(text);
-		ArgumentNullException.ThrowIfNull(contentModel);
 		return new() { Text = text, ContentModel = contentModel };
 	}
 	#endregion
