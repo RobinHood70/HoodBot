@@ -140,30 +140,7 @@ internal sealed class ActionQuery : ActionModule
 		{
 			var request = this.CreateRequest();
 			var response = this.Wal.SendRequest(request);
-			if (string.IsNullOrWhiteSpace(response))
-			{
-				throw new InvalidDataException();
-			}
-
-			try
-			{
-				var result = ToJson(response);
-				if (result.Type == JTokenType.Object)
-				{
-					this.DeserializeAction(result);
-				}
-				else if (result is not JArray array || array.Count != 0)
-				{
-					throw new InvalidDataException();
-				}
-			}
-			catch (JsonReaderException jre)
-			{
-				var message = response.Contains("Just a moment", StringComparison.Ordinal)
-					? EveMessages.CloudflareBlock
-					: null;
-				throw new InvalidDataException(message, jre);
-			}
+			this.ParseResponse(response);
 		}
 		while (this.continueModule?.Continues ?? false);
 	}
@@ -217,6 +194,34 @@ internal sealed class ActionQuery : ActionModule
 		this.continueModule?.BuildRequest(request);
 
 		return request;
+	}
+
+	private void ParseResponse(string response)
+	{
+		if (string.IsNullOrWhiteSpace(response))
+		{
+			throw new InvalidDataException();
+		}
+
+		try
+		{
+			var result = ToJson(response);
+			if (result.Type == JTokenType.Object)
+			{
+				this.DeserializeAction(result);
+			}
+			else if (result is not JArray array || array.Count != 0)
+			{
+				throw new InvalidDataException();
+			}
+		}
+		catch (JsonReaderException jre)
+		{
+			var message = response.Contains("Just a moment", StringComparison.Ordinal)
+				? EveMessages.CloudflareBlock
+				: null;
+			throw new InvalidDataException(message, jre);
+		}
 	}
 	#endregion
 }

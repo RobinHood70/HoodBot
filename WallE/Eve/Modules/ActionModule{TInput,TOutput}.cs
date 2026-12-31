@@ -22,33 +22,7 @@ public abstract class ActionModule<TInput, TOutput>(WikiAbstractionLayer wal) : 
 		this.BeforeSubmit();
 		var request = this.CreateRequest(input);
 		var response = this.Wal.SendRequest(request);
-		if (this.ForceCustomDeserialization)
-		{
-			return this.DeserializeCustom(response);
-		}
-
-		try
-		{
-			var result = ToJson(response);
-			if (result.Type != JTokenType.Object)
-			{
-				// Because this is customized, none of the standard checks are applied. A null result could well be valid here.
-				return this.DeserializeCustom(result);
-			}
-
-			this.DeserializeAction(result);
-
-			// result[this.Name] should only ever be null for methods that pay no attention to the result, like Logout, so rather than worry about nullability issues, we call DeserializeCustom with an empty string.
-			var moduleResult = result[this.Name];
-			return moduleResult is null
-				? this.DeserializeCustom(string.Empty)
-				: this.DeserializeResult(moduleResult!) ?? throw WikiException.General("null-result", $"{this.Name} was found in the results, but the deserializer returned null.");
-		}
-		catch (JsonReaderException)
-		{
-			// Invalid JSON, try DeserializeCustom in case response could be either/or, or programmer forgot to mark it as forced custom deserialization.
-			return this.DeserializeCustom(response);
-		}
+		return this.ParseResponse(response);
 	}
 	#endregion
 
@@ -84,6 +58,37 @@ public abstract class ActionModule<TInput, TOutput>(WikiAbstractionLayer wal) : 
 		request.Prefix = string.Empty;
 
 		return request;
+	}
+
+	private TOutput ParseResponse(string response)
+	{
+		if (this.ForceCustomDeserialization)
+		{
+			return this.DeserializeCustom(response);
+		}
+
+		try
+		{
+			var result = ToJson(response);
+			if (result.Type != JTokenType.Object)
+			{
+				// Because this is customized, none of the standard checks are applied. A null result could well be valid here.
+				return this.DeserializeCustom(result);
+			}
+
+			this.DeserializeAction(result);
+
+			// result[this.Name] should only ever be null for methods that pay no attention to the result, like Logout, so rather than worry about nullability issues, we call DeserializeCustom with an empty string.
+			var moduleResult = result[this.Name];
+			return moduleResult is null
+				? this.DeserializeCustom(string.Empty)
+				: this.DeserializeResult(moduleResult) ?? throw WikiException.General("null-result", $"{this.Name} was found in the results, but the deserializer returned null.");
+		}
+		catch (JsonReaderException)
+		{
+			// Invalid JSON, try DeserializeCustom in case response could be either/or, or programmer forgot to mark it as forced custom deserialization.
+			return this.DeserializeCustom(response);
+		}
 	}
 	#endregion
 }
