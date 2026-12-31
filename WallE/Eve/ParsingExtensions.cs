@@ -610,11 +610,7 @@ public static class ParsingExtensions
 
 			if (input.Slots is IEnumerable<SlotInput> slots)
 			{
-				foreach (var slot in slots)
-				{
-					request.AddIfNotNull("contentformat", slot.ContentFormat);
-					break; // Only add first slot
-				}
+				request.AddIfNotNull("contentformat", slots.First().ContentFormat);
 			}
 		}
 

@@ -4,7 +4,6 @@ namespace RobinHood70.WallE.Eve.Modules;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.Text.RegularExpressions;
 using Newtonsoft.Json.Linq;
 using RobinHood70.CommonCode;
 using RobinHood70.WallE.Base;
@@ -16,10 +15,6 @@ public abstract class QueryModule<TInput, TOutput> : IQueryModule
 	where TInput : class
 	where TOutput : class
 {
-	#region Static Fields
-	private static readonly Regex LimitFinder = new(@"\A(?<module>.*?)limit may not be over (?<limit>[0-9]+)", RegexOptions.Compiled, Globals.DefaultRegexTimeout);
-	#endregion
-
 	#region Fields
 	private readonly int requestedLimit;
 	private readonly IPageSetGenerator? pageSetGenerator;
@@ -148,7 +143,7 @@ public abstract class QueryModule<TInput, TOutput> : IQueryModule
 	{
 		if (text != null && from.OrdinalEquals(this.Name))
 		{
-			var match = LimitFinder.Match(text);
+			var match = Regexes.LimitFinder.Match(text);
 			if (match?.Groups["module"].Value.OrdinalEquals(this.FullPrefix) == true)
 			{
 				this.ModuleLimit = int.Parse(match.Groups["limit"].Value, CultureInfo.InvariantCulture);

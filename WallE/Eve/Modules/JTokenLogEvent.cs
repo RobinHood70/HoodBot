@@ -12,10 +12,6 @@ using static RobinHood70.WallE.Eve.ParsingExtensions;
 
 internal static class JTokenLogEvent
 {
-	#region Fields
-	private static readonly Regex ProtectionFinder = new(@"\[(?<action>[^=]*?)=(?<restrictions>[^\]]*?)\] \((?<indef>indefinite|infinit[ey]|never)?(expires (?<expiry>.*?) \(UTC\))?\)", RegexOptions.Compiled | RegexOptions.ExplicitCapture, Globals.DefaultRegexTimeout);
-	#endregion
-
 	#region Internal Extension Methods
 	internal static void ParseLogEvent(this JToken result, LogEvent le, string prefix, ICollection<string> knownProps, bool hasUserIdFlag)
 	{
@@ -38,27 +34,13 @@ internal static class JTokenLogEvent
 	}
 	#endregion
 
-	#region Private Static Classes
-	private static RevisionDeleteTypes LogEventGetRDType(string param)
-	{
-		ArgumentNullException.ThrowIfNull(param);
-		var info = param.Split(TextArrays.EqualsSign);
-		var type = info[^1];
-		return (RevisionDeleteTypes)int.Parse(type, CultureInfo.InvariantCulture);
-	}
-
-	private static IReadOnlyList<string> ParseRights(string? value) => value is null
-		? []
-		: value.Split(TextArrays.CommaSpace, StringSplitOptions.RemoveEmptyEntries).AsReadOnlyList();
-	#endregion
-
 	#region Private Classes
 
 	private sealed class ExtraDataParser
 	{
 		// TODO: Look at this code again later and rewrite, especially if updated for a later version of MW. Bug fix code is for MW 1.24 and before. I think all the ExtraData stuff is too, or much of it, anyway. For 1.25+, everything goes to result["params"]. Just convert that to a dictionary and parse it.
 		#region Fields
-		private readonly JToken parms;
+		private readonly JToken parameters;
 		private readonly string? logAction;
 		#endregion
 
@@ -73,18 +55,18 @@ internal static class JTokenLogEvent
 			bool doBugFix;
 			if (result["params"] is JToken parms)
 			{
-				this.parms = parms;
+				this.parameters = parms;
 				doBugFix = true;
 			}
 			else
 			{
-				this.parms = result;
+				this.parameters = result;
 				doBugFix = false;
 			}
 
 			if (logType != null && result[logType] is JToken logParms)
 			{
-				this.parms = logParms;
+				this.parameters = logParms;
 			}
 
 			switch (logType)
@@ -160,10 +142,24 @@ internal static class JTokenLogEvent
 		public Dictionary<string, object?> Result { get; } = new Dictionary<string, object?>(StringComparer.Ordinal);
 		#endregion
 
+		#region Private Static Methods
+		private static RevisionDeleteTypes LogEventGetRDType(string param)
+		{
+			ArgumentNullException.ThrowIfNull(param);
+			var info = param.Split(TextArrays.EqualsSign);
+			var type = info[^1];
+			return (RevisionDeleteTypes)int.Parse(type, CultureInfo.InvariantCulture);
+		}
+
+		private static IReadOnlyList<string> ParseRights(string? value) => value is null
+			? []
+			: value.Split(TextArrays.CommaSpace, StringSplitOptions.RemoveEmptyEntries).AsReadOnlyList();
+		#endregion
+
 		#region Private Methods
 		private void ExtraDataGeneric(ICollection<string> knownProps)
 		{
-			foreach (var prop in this.parms.Children<JProperty>())
+			foreach (var prop in this.parameters.Children<JProperty>())
 			{
 				if (!knownProps.Contains(prop.Name, StringComparer.Ordinal))
 				{
@@ -174,11 +170,11 @@ internal static class JTokenLogEvent
 
 		private void ExtraDataBlock()
 		{
-			if (!this.logAction.OrdinalEquals("unblock") && this.parms["duration"] != null)
+			if (!this.logAction.OrdinalEquals("unblock") && this.parameters["duration"] != null)
 			{
-				this.Result.Add("duration", (string?)this.parms["duration"]);
-				this.Result.Add("flags", this.parms.MustHave("flags").GetList<string>());
-				this.Result.Add("expiry", (DateTime?)this.parms["expiry"]);
+				this.Result.Add("duration", (string?)this.parameters["duration"]);
+				this.Result.Add("flags", this.parameters.MustHave("flags").GetList<string>());
+				this.Result.Add("expiry", (DateTime?)this.parameters["expiry"]);
 			}
 		}
 
@@ -189,7 +185,7 @@ internal static class JTokenLogEvent
 			if (this.logAction.OrdinalEquals("event") || this.logAction.OrdinalEquals("revision"))
 			{
 				var offsetText = new string(valOffset, 1);
-				var revisionType = (string?)this.parms[offsetText];
+				var revisionType = (string?)this.parameters[offsetText];
 				switch (revisionType)
 				{
 					case "archive":
@@ -204,7 +200,7 @@ internal static class JTokenLogEvent
 						break;
 				}
 
-				if (this.parms[offsetText] is JToken logIdsNode && (string?)logIdsNode is string ids)
+				if (this.parameters[offsetText] is JToken logIdsNode && (string?)logIdsNode is string ids)
 				{
 					List<long> logIds = [];
 					foreach (var commaSplit in ids.Split(TextArrays.Comma))
@@ -215,15 +211,17 @@ internal static class JTokenLogEvent
 					this.Result.Add("logids", logIds);
 				}
 
-				offsetText = new string(++valOffset, 1);
-				if (this.parms[offsetText] is JToken oldNode &&
+				valOffset++;
+				offsetText = new string(valOffset, 1);
+				if (this.parameters[offsetText] is JToken oldNode &&
 					(string?)oldNode is string oldText)
 				{
 					this.Result.Add("old", LogEventGetRDType(oldText));
 				}
 
-				offsetText = new string(++valOffset, 1);
-				if (this.parms[offsetText] is JToken newNode &&
+				valOffset++;
+				offsetText = new string(valOffset, 1);
+				if (this.parameters[offsetText] is JToken newNode &&
 					(string?)newNode is string newText)
 				{
 					this.Result.Add("new", LogEventGetRDType(newText));
@@ -233,20 +231,20 @@ internal static class JTokenLogEvent
 
 		private void ExtraDataMerge()
 		{
-			this.Result.Add("mergetitle", (string?)this.parms["0"]);
-			this.Result.Add("mergetimestamp", this.parms["1"].GetNullableDate());
+			this.Result.Add("mergetitle", (string?)this.parameters["0"]);
+			this.Result.Add("mergetimestamp", this.parameters["1"].GetNullableDate());
 		}
 
 		private void ExtraDataMove()
 		{
-			this.Result.Add("suppressredirect", this.parms["suppressredirect"] != null);
-			this.Result.Add("target_ns", (int?)(this.parms["target_ns"] ?? this.parms["new_ns"])); // MoveLog ?? RC
-			this.Result.Add("target_title", (string?)(this.parms["target_title"] ?? this.parms["new_title"]));
+			this.Result.Add("suppressredirect", this.parameters["suppressredirect"] != null);
+			this.Result.Add("target_ns", (int?)(this.parameters["target_ns"] ?? this.parameters["new_ns"])); // MoveLog ?? RC
+			this.Result.Add("target_title", (string?)(this.parameters["target_title"] ?? this.parameters["new_title"]));
 		}
 
 		private void ExtraDataNewUsers()
 		{
-			var value = this.parms["userid"];
+			var value = this.parameters["userid"];
 			if (value != null)
 			{
 				this.Result.Add("createuserid", (int)value);
@@ -255,36 +253,36 @@ internal static class JTokenLogEvent
 
 		private void ExtraDataPageLanguage()
 		{
-			this.Result.Add("newlanguage", (string?)this.parms["newlanguage"]);
-			this.Result.Add("oldlanguage", (string?)this.parms["oldlanguage"]);
+			this.Result.Add("newlanguage", (string?)this.parameters["newlanguage"]);
+			this.Result.Add("oldlanguage", (string?)this.parameters["oldlanguage"]);
 		}
 
 		private void ExtraDataPatrol()
 		{
-			this.Result.Add("currentid", (long?)this.parms["curid"] ?? 0);
-			this.Result.Add("previousid", (long?)this.parms["previd"] ?? 0);
-			this.Result.Add("autopatrolled", ((string?)this.parms["auto"]).OrdinalEquals("1"));
+			this.Result.Add("currentid", (long?)this.parameters["curid"] ?? 0);
+			this.Result.Add("previousid", (long?)this.parameters["previd"] ?? 0);
+			this.Result.Add("autopatrolled", ((string?)this.parameters["auto"]).OrdinalEquals("1"));
 		}
 
 		private void ExtraDataProtect()
 		{
 			if (this.logAction.OrdinalEquals("move_prot"))
 			{
-				this.Result.Add("movedpage", (string?)this.parms["0"]);
+				this.Result.Add("movedpage", (string?)this.parameters["0"]);
 			}
 			else if (!this.logAction.OrdinalEquals("unprotect"))
 			{
 				List<ProtectionsItem> protections = [];
-				if ((string?)this.parms["0"] is string parm0)
+				if ((string?)this.parameters["0"] is string parm0)
 				{
-					IEnumerable<Match> matches = ProtectionFinder.Matches(parm0);
+					IEnumerable<Match> matches = Regexes.ProtectionFinder.Matches(parm0);
 					foreach (var match in matches)
 					{
 						var groups = match.Groups;
 						var expiry = groups["indef"].Success
 							? null
 							: groups["expiry"].Value.GetNullableDate();
-						var cascading = !string.IsNullOrEmpty((string?)this.parms["1"]);
+						var cascading = !string.IsNullOrEmpty((string?)this.parameters["1"]);
 
 						protections.Add(new ProtectionsItem(
 							type: groups["action"].Value,
@@ -301,14 +299,14 @@ internal static class JTokenLogEvent
 
 		private void ExtraDataRights()
 		{
-			this.Result.Add("new", ParseRights((string?)this.parms["new"]));
-			this.Result.Add("old", ParseRights((string?)this.parms["old"]));
+			this.Result.Add("new", ParseRights((string?)this.parameters["new"]));
+			this.Result.Add("old", ParseRights((string?)this.parameters["old"]));
 		}
 
 		private void ExtraDataUpload()
 		{
-			this.Result.Add("sha1", (string?)this.parms["img_sha1"]);
-			this.Result.Add("uploadtimestamp", (DateTime?)this.parms["img_timestamp"]);
+			this.Result.Add("sha1", (string?)this.parameters["img_sha1"]);
+			this.Result.Add("uploadtimestamp", (DateTime?)this.parameters["img_timestamp"]);
 		}
 		#endregion
 	}

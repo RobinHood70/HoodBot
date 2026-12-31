@@ -7,7 +7,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RobinHood70.CommonCode;
@@ -22,10 +21,6 @@ public abstract class ActionModulePageSet<TInput, TOutput>(WikiAbstractionLayer 
 	where TInput : PageSetInput
 	where TOutput : class, IApiTitle
 {
-	#region Static Fields
-	private static readonly Regex TooManyFinder = new("Too many values .*?['\"](?<parameter>.*?)['\"].*?limit is (?<sizelimit>[0-9]+)", RegexOptions.Compiled, Globals.DefaultRegexTimeout);
-	#endregion
-
 	#region Fields
 	private readonly HashSet<long> badRevisionIds = [];
 	private readonly Dictionary<string, string> converted = new(StringComparer.Ordinal);
@@ -164,7 +159,7 @@ public abstract class ActionModulePageSet<TInput, TOutput>(WikiAbstractionLayer 
 	/// <param name="pages">The pages to parse.</param>
 	/// <exception cref="InvalidDataException">Thrown when the result data isn't valid Json or is anything other than an empty array.</exception>
 	/// <exception cref="WikiException">Thrown when the Json data is valid but the expected result tag could not be found.</exception>
-	protected void ParseResponse(string? response, IList<TOutput> pages)
+	protected void ParseResponse(string response, IList<TOutput> pages)
 	{
 		ArgumentNullException.ThrowIfNull(response);
 		ArgumentNullException.ThrowIfNull(pages);
@@ -190,7 +185,7 @@ public abstract class ActionModulePageSet<TInput, TOutput>(WikiAbstractionLayer 
 		}
 		catch (WikiException we) when (
 			we.Code?.StartsWith("too-many-", StringComparison.Ordinal) == true &&
-			TooManyFinder.Match(we.Info ?? string.Empty) is var match &&
+			Regexes.TooManyFinder.Match(we.Info ?? string.Empty) is var match &&
 			match.Success &&
 			PageSetInput.AllTypes.Contains(match.Groups["parameter"].Value, StringComparer.Ordinal))
 		{
@@ -222,7 +217,7 @@ public abstract class ActionModulePageSet<TInput, TOutput>(WikiAbstractionLayer 
 	{
 		ArgumentNullException.ThrowIfNull(text);
 		if (from.OrdinalEquals(this.Name) &&
-			TooManyFinder.Match(text) is var match &&
+			Regexes.TooManyFinder.Match(text) is var match &&
 			match.Success &&
 			PageSetInput.AllTypes.Contains(match.Groups["parameter"].Value, StringComparer.Ordinal))
 		{

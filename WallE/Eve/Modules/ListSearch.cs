@@ -80,7 +80,7 @@ internal sealed class ListSearch(WikiAbstractionLayer wal, SearchInput input, IP
 			if (ns != 0)
 			{
 				var siteInfoNamespace = this.Wal.Namespaces[ns];
-				redir = string.Concat(siteInfoNamespace.Name, ":", redir);
+				redir = $"{siteInfoNamespace.Name}:{redir}";
 			}
 
 			redir = redir?.Replace('_', ' ');
