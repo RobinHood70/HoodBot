@@ -68,7 +68,7 @@ public class ThrottledClient(IMediaWikiClient baseClient, TimeSpan readInterval,
 	}
 
 	/// <inheritdoc/>
-	public string? Get(Uri uri)
+	public string Get(Uri uri)
 	{
 		this.Throttle();
 		var retval = baseClient.Get(uri);
@@ -78,7 +78,7 @@ public class ThrottledClient(IMediaWikiClient baseClient, TimeSpan readInterval,
 	}
 
 	/// <inheritdoc/>
-	public string? Post(Uri uri, HttpContent content)
+	public string Post(Uri uri, HttpContent content)
 	{
 		this.Throttle();
 		var retval = baseClient.Post(uri, content);
